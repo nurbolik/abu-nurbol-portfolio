@@ -24,9 +24,10 @@ Uploaded files in `htdocs`:
 3. FINAL SOURCE COMMIT
 Git commit (v3 site release): 53f1332e0e5074bb5951a075e10f0f7aeff1e82d
 Previous release (v2 baseline): 63f21a75671195981fab50c06d645e325edebb13
-Repository: `02_Source.zip` includes the `.git/` folder of the v3 release, so
-the commit above can be checked with `git log`. A documentation-only commit
-(report, AI evidence, this file) follows it. No public GitHub URL is claimed.
+Repository: https://github.com/nurbolik/abu-nurbol-portfolio
+Complete source, tests and git history are published there; the site release
+commit is 53f1332e0e5074bb5951a075e10f0f7aeff1e82d. A documentation commit
+with the live URL and final report follows it.
 
 4. LOCAL RUN
   python -m http.server 8080 --directory site

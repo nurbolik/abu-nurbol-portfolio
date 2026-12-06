@@ -1,0 +1,92 @@
+TSIS #01 — SOFTWARE ENGINEERING
+Abu Nurbol — Information Systems, 3rd year, KBTU
+Prepared: 6 December 2026 (Asia/Qyzylorda) - updated for v3 redesign
+
+1. PUBLIC DEMO (HTTPS)
+Temporary public preview:
+https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en
+
+This is a live Cloudflare Quick Tunnel serving the static release from the
+project's local `site/` folder. The v2 release was tested through it at
+1440 x 1000 and 390 x 844 in KZ / RU / EN (evidence/v2-test-results-live.json).
+The v3 redesign is served once the local `site/` folder is replaced with the
+v3 files; re-run `python tests/run_checks.py <URL> live-` to record it.
+
+IMPORTANT: this is NOT the required InfinityFree deployment. The tunnel has
+no uptime guarantee and may expire when the session ends. The InfinityFree
+`htdocs` upload remains the open host step. No paid hosting or domain was
+purchased.
+
+2. REQUIRED INFINITYFREE URL
+Not available at submission time. The authenticated InfinityFree account
+session could not be re-established reliably for an automated upload, so no
+InfinityFree URL is claimed. The release is ready for `htdocs`:
+  index.html, styles.css, theme-init.js, translations.js, app.js, assets/
+See README.md -> "Deployment to InfinityFree" for the exact steps.
+
+3. FINAL SOURCE COMMIT
+Git commit (v3 site release): 7567d5c831a1ce9c1ce74dbd964d378d3a2a8330
+Previous release (v2 baseline): 63f21a75671195981fab50c06d645e325edebb13
+Repository: `02_Source.zip` includes the `.git/` folder of the v3 release, so
+the commit above can be checked with `git log`. A documentation-only commit
+(report, AI evidence, this file) follows it. No public GitHub URL is claimed.
+
+4. LOCAL RUN
+  python -m http.server 8080 --directory site
+  http://127.0.0.1:8080/?lang=en
+
+No build step, package install or server runtime is required.
+
+5. VERIFICATION EVIDENCE (v3, local release, Chromium 158 headless)
+  - 31/31 checks passed (tests/run_checks.py).
+  - 0 uncaught page errors, 0 console errors.
+  - 0 axe-core violations in 8 runs (3 languages x 2 viewports + 2 dark).
+  - Computed contrast sweep: min 5.56:1 (light), 6.54:1 (dark).
+  - All images load with alt text; every internal anchor resolves.
+  - 244 translation keys in each of en / ru / kk; identical key sets.
+  - v2 results kept for comparison: 26/26 local and on the public preview.
+Raw artifacts: evidence/test-results.json, axe-results.json,
+v2-test-results-live.json, v2-axe-results.json and evidence/screenshots/.
+
+6. TEST CREDENTIALS
+None. The site has no login, account, database or authenticated area.
+No hosting, email or account passwords are included anywhere.
+
+7. KNOWN LIMITATIONS
+  - InfinityFree deployment is not completed; the public preview is a
+    temporary Cloudflare tunnel, not the required host.
+  - One owner-supplied portrait is used as the hero portrait; the other
+    six photo slots remain original vector illustrations. The README lists
+    the exact replacement slots and the theatre consent/crop rule. No
+    third-party faces or student screenshots are published.
+  - Marvel Pulse and the Unity 6 study have no public demo; their source is
+    not public while the work is in development.
+  - No human peer test was possible. An independent AI first-time-visitor
+    review is documented in `ai_logs/exchange-06-final-qa.md`; it is
+    explicitly labelled as an AI proxy, not a human test.
+  - English is the no-JS fallback; language switching requires JavaScript.
+  - The self-hosted Inter font adds ~220 KB on first visit (cached later).
+  - The deep KBTU contact page is the most likely link to rot; the direct
+    institutional email is shown next to it.
+  - The public preview URL is temporary and should be replaced by the
+    InfinityFree HTTPS URL in the final submission.
+
+8. CONTACT ROUTE USED ON THE SITE
+Direct contact: n_abu@kbtu.kz
+Telegram: @kyonrb
+Instagram: @kyonrb
+(Official public contact page of the KBTU School of Information
+Technologies and Engineering; no personal phone/address is published.)
+The form validates in the browser and opens a mailto: draft. It does not
+transmit or store data.
+
+9. PRIVACY
+No GPA, grades, transcript, student ID, phone number, home address,
+passwords, third-party faces or classroom/Meet screenshots are published.
+No analytics, cookies or third-party trackers are used. localStorage holds
+only the language and colour-theme preferences.
+
+10. SUBMISSION
+Email: kibo.kz.contact.01@gmail.com
+Subject: Software Engineering - TSIS #01 - Abu Nurbol
+Do NOT send or CC to z.aldamuratov@kbtu.kz.

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TSIS #01 — Abu Nurbol — Report</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #171512;
+    background: #fff;
+    font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.52;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 600; color: #141414; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 34pt; line-height: 0.98; letter-spacing: -0.035em; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 21pt; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 4mm; }
+  h3 { font-size: 11.2pt; margin: 4mm 0 1.6mm; }
+  h4 { font-size: 9.6pt; margin: 3mm 0 1mm; }
+  p { margin: 0 0 2.4mm; }
+  ul, ol { margin: 0 0 2.5mm 0; padding-left: 5mm; }
+  li { margin-bottom: 0.9mm; }
+  a { color: #9e2f1c; text-decoration: none; }
+  strong { color: #141414; }
+  code, .mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.1pt; line-height: 1.35; }
+  th, td { border: 1px solid #cfc6b7; padding: 1.5mm 1.8mm; vertical-align: top; text-align: left; }
+  th { background: #ede6d8; font-weight: 600; }
+  tr:nth-child(even) td { background: #faf7f0; }
+  .small { font-size: 8.1pt; color: #5f584e; }
+  .tiny { font-size: 7.2pt; color: #6a6358; line-height: 1.35; }
+  .kicker { font-family: "Cascadia Mono", Consolas, monospace; font-size: 7.2pt; letter-spacing: 0.16em; text-transform: uppercase; color: #9e2f1c; margin-bottom: 2.2mm; }
+  .rule { height: 1px; background: #141414; margin: 3mm 0 4mm; }
+  .cover { page-break-after: always; min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #141414; padding-bottom: 4mm; }
+  .cover-mark { width: 17mm; height: 17mm; border-radius: 50%; background: #141414; color: #f3efe5; display: grid; place-items: center; font-family: Georgia, serif; font-size: 12pt; }
+  .cover-meta { text-align: right; font-family: "Cascadia Mono", Consolas, monospace; font-size: 7.3pt; letter-spacing: 0.08em; line-height: 1.7; color: #5f584e; }
+  .cover-main { padding: 20mm 0 8mm; }
+  .cover-main .accent { color: #9e2f1c; font-style: italic; }
+  .cover-sub { font-family: Georgia, serif; font-style: italic; font-size: 15pt; color: #5f584e; margin-top: 5mm; }
+  .cover-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10mm; border-top: 1px solid #cfc6b7; padding-top: 5mm; }
+  .cover-grid dt { font-family: "Cascadia Mono", Consolas, monospace; font-size: 6.7pt; letter-spacing: 0.12em; text-transform: uppercase; color: #9e2f1c; margin-top: 3mm; }
+  .cover-grid dd { margin: 0.7mm 0 0; font-size: 9.2pt; }
+  .cover-foot { font-family: "Cascadia Mono", Consolas, monospace; font-size: 7pt; letter-spacing: 0.05em; color: #5f584e; border-top: 1px solid #cfc6b7; padding-top: 3mm; display: flex; justify-content: space-between; gap: 5mm; }
+  .page { page-break-before: always; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .card { border: 1px solid #cfc6b7; background: #faf7f0; padding: 3mm 3.5mm; margin-bottom: 3mm; }
+  .card-dark { border: 1px solid #141414; background: #141414; color: #f3efe5; }
+  .card-dark h3, .card-dark strong { color: #f3efe5; }
+  .callout { border-left: 3px solid #9e2f1c; background: #fbf1ec; padding: 2.5mm 3.5mm; margin: 3mm 0 4mm; }
+  .callout p:last-child { margin-bottom: 0; }
+  .ok { color: #2e5f3b; font-weight: 700; }
+  .warn { color: #9e2f1c; font-weight: 700; }
+  .muted { color: #5f584e; }
+  .figure { margin: 3mm 0 4mm; page-break-inside: avoid; }
+  .figure img { width: 100%; display: block; border: 1px solid #cfc6b7; }
+  .figure figcaption { font-size: 7.5pt; color: #5f584e; margin-top: 1.2mm; }
+  .figure.tall img { max-height: 210mm; width: auto; margin: 0 auto; }
+  .figure.mid img { max-height: 160mm; width: auto; margin: 0 auto; }
+  .shot-pair { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3mm; align-items: start; }
+  .shot-pair img { width: 100%; border: 1px solid #cfc6b7; }
+  .shot-pair .caption { font-size: 7.2pt; color: #5f584e; margin-top: 1mm; }
+  .toc { columns: 2; column-gap: 10mm; font-size: 9pt; }
+  .toc div { break-inside: avoid; border-bottom: 1px dotted #cfc6b7; padding: 1.2mm 0; }
+  .toc span { float: right; color: #5f584e; }
+  .quote { font-family: Georgia, serif; font-style: italic; font-size: 12pt; line-height: 1.35; color: #3d372e; border-left: 2px solid #9e2f1c; padding-left: 4mm; margin: 3mm 0 4mm; }
+  .badge { display: inline-block; font-family: "Cascadia Mono", Consolas, monospace; font-size: 6.7pt; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid #9e2f1c; color: #9e2f1c; padding: 0.6mm 1.2mm; margin-right: 1mm; }
+  .badge.ok { border-color: #2e5f3b; color: #2e5f3b; }
+  .status-strip { display: flex; gap: 2mm; flex-wrap: wrap; margin: 3mm 0; }
+  .status-strip span { font-family: "Cascadia Mono", Consolas, monospace; font-size: 6.8pt; border: 1px solid #cfc6b7; padding: 1mm 1.6mm; background: #faf7f0; }
+  .avoid { page-break-inside: avoid; }
+  .footnote { font-size: 7.1pt; color: #6a6358; border-top: 1px solid #e2dacb; padding-top: 1.5mm; margin-top: 4mm; }
+  @media print { a { color: #9e2f1c; } }
+  .shot-pair img { max-height: 105mm; width: auto; max-width: 100%; margin: 0 auto; display: block; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="cover-mark">AN</div>
+    <div class="cover-meta">
+      Kazakh-British Technical University<br>
+      Software Engineering · TSIS #01<br>
+      Individual work · 6 December 2026
+    </div>
+  </div>
+
+  <div class="cover-main">
+    <p class="kicker">Teacher-Supervised Individual Study #01</p>
+    <h1>Systems.<br><span class="accent">Stories.</span><br>And the space between.</h1>
+    <p class="cover-sub">A trilingual, vibe-coded personal portfolio — from requirements to a static release.</p>
+  </div>
+
+  <div>
+    <div class="cover-grid">
+      <div>
+        <dl>
+          <dt>Student</dt><dd>Abu Nurbol</dd>
+          <dt>Programme</dt><dd>Information Systems · 3rd year</dd>
+          <dt>School</dt><dd>School of Information Technologies and Engineering</dd>
+          <dt>Deliverable</dt><dd>01_Report · 02_Source · 03_AI_Evidence · 04_Demo</dd>
+        </dl>
+      </div>
+      <div>
+        <dl>
+          <dt>Build</dt><dd>Static HTML5, CSS, vanilla JavaScript<br>KZ · RU · EN</dd>
+          <dt>Verification</dt><dd>31 automated checks · axe-core 4.10.2 · 8 runs (light + dark) · contrast sweep</dd>
+          <dt>Release status</dt><dd>Temporary public HTTPS preview live · InfinityFree upload open</dd>
+          <dt>Final commit</dt><dd><span class="mono">7567d5c831a1ce9c1ce74dbd964d378d3a2a8330</span><br><span class="small">v3 release · v2 baseline 63f21a7</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <span>Submission target: kibo.kz.contact.01@gmail.com</span>
+      <span>Email subject: Software Engineering - TSIS #01 - Abu Nurbol</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTENTS ============================== -->
+<section>
+  <p class="kicker">Reading guide</p>
+  <h2>Contents</h2>
+  <div class="toc">
+    <div>Executive summary <span>3</span></div>
+    <div>1. Requirements baseline and Agile plan <span>4</span></div>
+    <div>2. Content, privacy and ethics <span>8</span></div>
+    <div>3. Software design and UML <span>9</span></div>
+    <div>4. Implementation and AI workflow <span>15</span></div>
+    <div>5. Testing, security and quality <span>17</span></div>
+    <div>6. Deployment and launch <span>19</span></div>
+    <div>7. Reflection <span>23</span></div>
+    <div>Appendix A. Traceability summary <span>24</span></div>
+    <div>Appendix B. AI-use record <span>24</span></div>
+    <div>Appendix C. File inventory and licences <span>24</span></div>
+  </div>
+
+  <div class="callout" style="margin-top:8mm;">
+    <p><strong>Evidence rule used in this report.</strong> Every claim is tied to a file, a command result or a screenshot. Items that could not be completed in this environment are labelled as such rather than described as done. The largest such item is the InfinityFree deployment; its exact status is recorded in section 6 and in <span class="mono">04_Demo.txt</span>.</p>
+  </div>
+
+  <h3>How to read the identifiers</h3>
+  <table>
+    <tr><th style="width:16%">Prefix</th><th>Meaning</th><th style="width:32%">Example</th></tr>
+    <tr><td class="mono">FR</td><td>Functional requirement</td><td>FR-03 — publish completed coursework without grades</td></tr>
+    <tr><td class="mono">NFR</td><td>Non-functional requirement</td><td>NFR-02 — WCAG 2.1 AA baseline</td></tr>
+    <tr><td class="mono">US / AC</td><td>User story / acceptance criterion</td><td>US-04 / AC-04</td></tr>
+    <tr><td class="mono">ADR</td><td>Architecture decision record</td><td>ADR-01 — static single page</td></tr>
+    <tr><td class="mono">T</td><td>Executed test or review activity</td><td>T-11 — valid contact form</td></tr>
+    <tr><td class="mono">D</td><td>Defect found and corrected</td><td>D-03 — low-contrast secondary text</td></tr>
+  </table>
+</section>
+
+<!-- ============================== EXEC SUMMARY ============================== -->
+<section class="page">
+  <p class="kicker">Executive summary</p>
+  <h2>A small site, held to a full engineering process.</h2>
+
+  <p>This project delivers a personal portfolio for <strong>Abu Nurbol</strong>, a third-year Information Systems student at KBTU. The site presents education, selected coursework, experience, projects, hobbies, future plans and a privacy-safe contact route in <strong>Kazakh, Russian and English</strong>. It is implemented as a dependency-free static release: one semantic HTML document, one tokenised stylesheet with light and dark themes, one translation dictionary and one behaviour file (plus a three-line theme loader). That shape was chosen because the target host serves static files only and because the assignment values explainable engineering over framework theatre.</p>
+
+  <p>The work followed a full loop: requirements and acceptance criteria; a backlog delivered in three iterations; content and privacy review; sitemap, wireframes and two UML views; implementation; an agentic code review; a white/grey visual redesign in iteration 3; a 31-check browser suite; an axe-core audit with a computed contrast sweep; and release packaging. The seven AI exchanges are preserved in <span class="mono">03_AI_Evidence.pdf</span> and in <span class="mono">ai_logs/</span>.</p>
+
+  <div class="status-strip">
+    <span>31 / 31 automated checks passed</span>
+    <span>0 axe violations · 8 runs · contrast ≥ 5.56:1</span>
+    <span>3 complete language bundles · 244 keys each</span>
+    <span>0 runtime dependencies</span>
+    <span>0 secrets or third-party trackers</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>What is complete</h3>
+      <ul>
+        <li>All required portfolio content, written from the owner-provided brief.</li>
+        <li>Complete KZ / RU / EN interface, metadata, validation and lightbox strings.</li>
+        <li>White/grey monochrome design with an optional dark theme; responsive layout, keyboard navigation, visible focus, reduced-motion support.</li>
+        <li>Privacy-safe direct contact route: n_abu@kbtu.kz, Telegram @kyonrb and Instagram @kyonrb.</li>
+        <li>Source archive, AI evidence, test results and this report.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What is not complete</h3>
+      <ul>
+        <li><strong>InfinityFree deployment:</strong> the authenticated hosting session could not be re-established reliably in the automation environment. The release is ready for <span class="mono">htdocs</span>, but no live InfinityFree URL is claimed.</li>
+        <li><strong>Owner-supplied portrait:</strong> one owner-supplied portrait (<span class="mono">site/assets/abu-avatar.png</span>) is used as the hero portrait beside the introduction. The remaining personal-photo slots stay as original vector illustrations; no borrowed or fabricated photographs are used.</li>
+        <li><strong>Human peer test:</strong> an independent AI walkthrough was completed; a second human participant was not available.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Submission integrity note.</strong> The brief asked for Bolt.new. No authenticated Bolt.new session was available in this environment, so the vibe-coding loop was executed in the DeepSeek Harness coding agent instead (exchanges 01–06); the iteration-3 redesign used Claude (Anthropic, Claude Opus 5.5; exchange 07). This is disclosed in section 4 and in the AI evidence. The site itself does not depend on either tool: it is plain HTML, CSS and JavaScript.</p>
+  </div>
+
+  <h3>Definition-of-done check</h3>
+  <table>
+    <tr><th style="width:44%">Criterion</th><th style="width:14%">Status</th><th>Evidence / caveat</th></tr>
+    <tr><td>Public site opens over HTTPS with no broken essential links or missing assets</td><td class="warn">Partial</td><td>Local HTTPS-ready release verified; InfinityFree URL not published. All images load; every internal anchor resolves (T-04, T-07).</td></tr>
+    <tr><td>KZ / RU / EN complete and usable on desktop and mobile</td><td class="ok">Met</td><td>T-03, T-04, T-05, T-06; 244 keys per language; 390 px and 1440 px runs.</td></tr>
+    <tr><td>Evidence traces requirements through design, code, tests, review and deployment</td><td class="warn">Partial</td><td>Traceability table and test results included; deployment evidence section is explicit about the missing host step.</td></tr>
+    <tr><td>Student can explain code, architecture, AI decisions, security and limitations</td><td class="ok">Met</td><td>This report, ADR-01/02, section 5 and the reflection; code is small enough to walk through line by line.</td></tr>
+    <tr><td>Website without verifiable engineering evidence is incomplete</td><td class="ok">Met</td><td>Source archive, AI logs, test JSON, axe JSON, screenshots and commit hash included.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== T1 ============================== -->
+<section class="page">
+  <p class="kicker">T1 · Requirements baseline and Agile plan</p>
+  <h2>Define the audience before the interface.</h2>
+
+  <h3>Target audience and jobs to be done</h3>
+  <table>
+    <tr><th style="width:24%">Audience</th><th>Primary job</th><th style="width:28%">What success looks like</th></tr>
+    <tr><td>Internship recruiter / engineering lead</td><td>Decide in under two minutes whether to start a conversation.</td><td>Role, school, year, skill evidence and a contact route are all visible without hunting.</td></tr>
+    <tr><td>KBTU peer or student-support lead</td><td>Understand the person behind the CV and the UNT Center work.</td><td>Experience reads as concrete, human and appropriately modest.</td></tr>
+    <tr><td>Creative collaborator (theatre, comics, games)</td><td>See taste, discipline and a point of view beyond coursework.</td><td>Gallery and goals feel specific, not decorative.</td></tr>
+    <tr><td>The owner, Abu</td><td>Publish a truthful professional identity without exposing private data.</td><td>Every published fact is deliberate; no grades, IDs, phone, address or third-party faces.</td></tr>
+  </table>
+
+  <h3>Scope, constraints and exclusions</h3>
+  <div class="two">
+    <div class="card">
+      <h3>In scope</h3>
+      <ul>
+        <li>One responsive page with a hero and seven detailed sections (the v2 work/snapshot teasers were removed in iteration 3 as duplicates).</li>
+        <li>Three complete language bundles and a persistent selector.</li>
+        <li>Project/hobby lightbox with keyboard support.</li>
+        <li>Client-side contact validation and an email draft route.</li>
+        <li>Static release package, Git history, tests and documentation.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Out of scope / excluded</h3>
+      <ul>
+        <li>Authentication, accounts, database or CMS.</li>
+        <li>Analytics, advertising, cookies or third-party fonts.</li>
+        <li>Hosting payments, custom domain purchase, premium bolt tokens.</li>
+        <li>Publishing GPA, marks, transcript, student ID, phone, address or passwords.</li>
+        <li>Third-party student faces, classroom screenshots or copyrighted comic art.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Constraints and risk register</h3>
+  <table>
+    <tr><th style="width:24%">Risk / constraint</th><th style="width:12%">Likelihood</th><th style="width:12%">Impact</th><th>Mitigation in this build</th></tr>
+    <tr><td>Host only serves static files</td><td>High</td><td>High</td><td>No build step, no server runtime, no Node dependency. Upload `index.html`, CSS, JS, SVG.</td></tr>
+    <tr><td>Limited personal photography</td><td>Medium</td><td>Low</td><td>One owner-supplied portrait is used as the avatar; the other six photo slots stay as original SVG illustrations; no borrowed identities.</td></tr>
+    <tr><td>Machine translation sounds unnatural</td><td>Medium</td><td>High</td><td>Full human-authored bundles; independent KZ/RU audit; key-parity check; corrections applied.</td></tr>
+    <tr><td>Claims cannot be verified from the brief</td><td>Medium</td><td>High</td><td>Owner-provided facts only; no invented dates, employers, grades or affiliations; "aspiration" caveat on goals.</td></tr>
+    <tr><td>Host login / upload unavailable at the deadline</td><td>Medium</td><td>High</td><td>Release packaged for `htdocs`; explicit partial status; no fabricated live URL.</td></tr>
+    <tr><td>Link rot on the deep KBTU contact page</td><td>Low</td><td>Medium</td><td>Link is isolated in one contact block; a plain email fallback is shown next to it.</td></tr>
+    <tr><td>Translation drift after edits</td><td>Medium</td><td>Medium</td><td>Single dictionary, parity test, `data-i18n` keys, no hardcoded interface copy.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== FR/NFR ============================== -->
+<section class="page">
+  <h3>Functional requirements</h3>
+  <table>
+    <tr><th style="width:9%">ID</th><th style="width:31%">Requirement</th><th>Acceptance condition</th><th style="width:10%">Story</th></tr>
+    <tr><td class="mono">FR-01</td><td>Home page introduces Abu and offers a language selector.</td><td>First viewport names the person, programme, year and three language options; selector works from every section.</td><td>US-01</td></tr>
+    <tr><td class="mono">FR-02</td><td>Education section names KBTU, the Information Systems degree and the School of IT &amp; Engineering.</td><td>All three facts visible; previous school deliberately omitted with a reason.</td><td>US-02</td></tr>
+    <tr><td class="mono">FR-03</td><td>Selected completed coursework is shown without grades or transcript data.</td><td>Eight subject areas; explicit statement that no GPA/marks/transcript are published.</td><td>US-02</td></tr>
+    <tr><td class="mono">FR-04</td><td>Experience covers UNT Center, Marvel Pulse and Unity 6 coursework.</td><td>Each entry has role, organisation/context and three concrete responsibility/outcome lines.</td><td>US-03</td></tr>
+    <tr><td class="mono">FR-05</td><td>Selected work is presented as case studies with an image viewer.</td><td>Four projects; three project images open a keyboard-operable lightbox with title, context and caption.</td><td>US-04</td></tr>
+    <tr><td class="mono">FR-06</td><td>Hobbies and achievements are presented as a gallery.</td><td>Five entries: theatre/Abai, Barcelona, Ordabasy, Marvel comics, pencil sketching; each has alt text and a caption.</td><td>US-05</td></tr>
+    <tr><td class="mono">FR-07</td><td>Future plans distinguish career and personal goals, without claiming affiliation.</td><td>Marvel Games described as an aspiration; explicit "not a claim of affiliation" note.</td><td>US-06</td></tr>
+    <tr><td class="mono">FR-08</td><td>A privacy-safe contact route and short privacy statement are available.</td><td>Direct owner address (n_abu@kbtu.kz) plus @kyonrb handles; form validates locally and opens a mail draft; no data stored by the site.</td><td>US-06</td></tr>
+  </table>
+
+  <h3>Non-functional requirements</h3>
+  <table>
+    <tr><th style="width:9%">ID</th><th style="width:33%">Requirement</th><th>Target / verification</th></tr>
+    <tr><td class="mono">NFR-01</td><td>Responsive from 360 px to 1440 px without horizontal scrolling.</td><td>390 px and 1440 px tested in all three languages; `scrollWidth ≤ innerWidth`.</td></tr>
+    <tr><td class="mono">NFR-02</td><td>Accessibility baseline: WCAG 2.1 AA, semantic landmarks, keyboard access, visible focus, reduced motion.</td><td>axe-core 4.10.2: 0 violations in 8 runs (light + dark); computed contrast ≥ 4.5:1 for every text node; lightbox/menu keyboard tests pass.</td></tr>
+    <tr><td class="mono">NFR-03</td><td>Privacy by default: no grades, student ID, phone, address, passwords, third-party faces or trackers.</td><td>Content inventory, manual review, no network calls, no cookies/analytics.</td></tr>
+    <tr><td class="mono">NFR-04</td><td>Static security: HTTPS-ready, no secrets, no untrusted HTML injection, no runtime dependencies.</td><td>CSP meta; only `textContent`/`setAttribute`; `encodeURIComponent` for mailto; secret scan manual.</td></tr>
+    <tr><td class="mono">NFR-05</td><td>Performance: fast first render on a free host.</td><td>No framework; one self-hosted font family (Inter subset, 3 × ~72 KB WOFF, <code>font-display: swap</code>); local images only; single CSS/JS pair; zero third-party requests.</td></tr>
+    <tr><td class="mono">NFR-06</td><td>Maintainability: content separate from presentation; translation keys stay in parity.</td><td>244 keys in each language, identical key sets, 0 missing/empty; single stylesheet with design tokens; README and AGENTS.md.</td></tr>
+    <tr><td class="mono">NFR-07</td><td>Usability: a first-time visitor can find work and contact in one scroll path.</td><td>Sticky nav + active section state; mobile drawer; official email visible in contact panel.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== USER STORIES ============================== -->
+<section class="page">
+  <h3>User stories with Given / When / Then acceptance criteria</h3>
+
+  <div class="card avoid">
+    <p><span class="badge">US-01</span> <strong>As a recruiter</strong>, I want to understand who Abu is and switch language immediately, so that I can decide whether to keep reading.</p>
+    <p class="small"><strong>AC-01</strong> Given I open the home page, when it loads, then I see the name, Information Systems / KBTU / 3rd year, a one-sentence positioning statement and KZ/RU/EN controls in the first viewport. When I choose a language, the `&lt;html lang&gt;`, title, navigation and visible copy change without leaving the section.</p>
+  </div>
+
+  <div class="card avoid">
+    <p><span class="badge">US-02</span> <strong>As a recruiter</strong>, I want to verify education and relevant coursework without seeing private academic data, so that I can judge fit responsibly.</p>
+    <p class="small"><strong>AC-02</strong> Given I open Education, when I read it, then I see KBTU, the Information Systems degree and the School of IT &amp; Engineering; eight subject areas; and an explicit statement that no GPA, grades, transcript or student ID are published.</p>
+  </div>
+
+  <div class="card avoid">
+    <p><span class="badge">US-03</span> <strong>As a hiring lead</strong>, I want concrete examples of work with people and projects, so that I can ask a useful interview question.</p>
+    <p class="small"><strong>AC-03</strong> Given I open Experience, when I read an entry, then I see a role, an organisation/context and at least three specific responsibility or outcome statements; no entry claims employment dates or results that were not supplied.</p>
+  </div>
+
+  <div class="card avoid">
+    <p><span class="badge">US-04</span> <strong>As a visual visitor</strong>, I want to inspect project and hobby images closely, so that I can understand the work without downloading files.</p>
+    <p class="small"><strong>AC-04</strong> Given I activate an image button, when the lightbox opens, then focus moves into a labelled dialog, the image and caption are visible, arrow keys move between items, Escape closes it, and focus returns to the trigger. When I use a keyboard only, every control is reachable and visibly focused.</p>
+  </div>
+
+  <div class="card avoid">
+    <p><span class="badge">US-05</span> <strong>As a collaborator</strong>, I want to see the hobbies and achievements that shaped Abu, so that I can judge taste, discipline and personality.</p>
+    <p class="small"><strong>AC-05</strong> Given I open Beyond, when I browse the gallery, then I see theatre/Abai, Barcelona, Ordabasy, Marvel comics and pencil sketching, each with a translated caption and a statement that all visuals are original illustrations with no third-party faces or copyrighted artwork.</p>
+  </div>
+
+  <div class="card avoid">
+    <p><span class="badge">US-06</span> <strong>As a potential contact</strong>, I want a clear, low-risk way to start a conversation, so that I do not have to guess an address or expose my data to a form backend.</p>
+    <p class="small"><strong>AC-06</strong> Given I complete the contact form, when I submit invalid data, then localized errors appear next to the fields and focus moves to the first invalid field. When I submit valid data, then a success message appears and my email app opens a draft addressed to Abu Nurbol; the site itself transmits and stores nothing.</p>
+  </div>
+
+  <h3>Two-iteration backlog</h3>
+  <table>
+    <tr><th style="width:9%">ID</th><th style="width:34%">Backlog item</th><th style="width:9%">Priority</th><th style="width:8%">Points</th><th>Iteration / outcome</th></tr>
+    <tr><td class="mono">B-01</td><td>Content model and English copy deck from the brief</td><td>Must</td><td>3</td><td>Iteration 1 — done</td></tr>
+    <tr><td class="mono">B-02</td><td>Semantic single-page skeleton and design tokens</td><td>Must</td><td>5</td><td>Iteration 1 — done</td></tr>
+    <tr><td class="mono">B-03</td><td>KZ/RU/EN dictionary and runtime language switch</td><td>Must</td><td>5</td><td>Iteration 1 — done; parity check added in iteration 2</td></tr>
+    <tr><td class="mono">B-04</td><td>Hero, education, experience and privacy copy</td><td>Must</td><td>5</td><td>Iteration 1 — done</td></tr>
+    <tr><td class="mono">B-05</td><td>Responsive nav and mobile drawer</td><td>Must</td><td>3</td><td>Iteration 1 — done</td></tr>
+    <tr><td class="mono">B-06</td><td>Projects and gallery with lightbox</td><td>Should</td><td>5</td><td>Iteration 2 — done</td></tr>
+    <tr><td class="mono">B-07</td><td>Contact validation and localized messages</td><td>Must</td><td>3</td><td>Iteration 2 — done</td></tr>
+    <tr><td class="mono">B-08</td><td>Accessibility and contrast pass</td><td>Must</td><td>3</td><td>Iteration 2 — done after axe review</td></tr>
+    <tr><td class="mono">B-09</td><td>Automated browser suite and evidence capture</td><td>Must</td><td>5</td><td>Iteration 2 — done (26 checks); rewritten in iteration 3 (31 checks)</td></tr>
+    <tr><td class="mono">B-10</td><td>Source archive, README, AGENTS.md, licence</td><td>Must</td><td>2</td><td>Iteration 2 — done</td></tr>
+    <tr><td class="mono">B-11</td><td>InfinityFree upload and public HTTPS launch</td><td>Must</td><td>3</td><td>Open — owner upload; see section 6</td></tr>
+    <tr><td class="mono">B-12</td><td>White/grey monochrome visual system, self-hosted Inter</td><td>Should</td><td>5</td><td>Iteration 3 — done</td></tr>
+    <tr><td class="mono">B-13</td><td>Dark theme toggle with persisted preference</td><td>Could</td><td>3</td><td>Iteration 3 — done (T-17)</td></tr>
+    <tr><td class="mono">B-14</td><td>Motion: hero reveal, rotator, scroll progress, timeline, back-to-top</td><td>Should</td><td>3</td><td>Iteration 3 — done (T-19, T-20, T-21)</td></tr>
+    <tr><td class="mono">B-15</td><td>Copy-email button with localized toast</td><td>Could</td><td>1</td><td>Iteration 3 — done (T-18)</td></tr>
+    <tr><td class="mono">B-16</td><td>Contrast proof beyond axe "incomplete" (exchange 06, item 7)</td><td>Must</td><td>2</td><td>Iteration 3 — done (T-16)</td></tr>
+  </table>
+</section>
+
+<!-- ============================== CHECKPOINTS ============================== -->
+<section class="page">
+  <h3>Review checkpoints and what changed</h3>
+  <p class="small">The assignment describes five teacher-supervision checkpoints. No live instructor sign-off was available in this run, so the same gates were used as documented self-review checkpoints. They are not represented as teacher approvals.</p>
+  <table>
+    <tr><th style="width:18%">Gate</th><th style="width:28%">Decision at the gate</th><th>What changed afterwards</th></tr>
+    <tr><td><strong>C1 · Requirements</strong></td><td>Single-page scope; public/private inventory; six stories; 8 FR / 7 NFR.</td><td>Removed any ambition to publish a transcript or exact school name; added a privacy statement and a contact route through KBTU rather than a personal inbox.</td></tr>
+    <tr><td><strong>C2 · Design</strong></td><td>Static, no framework; one page; three language states via `?lang=` + localStorage.</td><td>Chose a single dictionary and `data-i18n` over three duplicated pages; added a lightbox and mobile drawer to the wireframes.</td></tr>
+    <tr><td><strong>C3 · Prototype</strong></td><td>First local build, real content, no placeholders.</td><td>One personal portrait became available, so the avatar uses that photo; the remaining photo plan became an original-illustration plan with a documented replacement path, and the theatre image no longer involves a teacher.</td></tr>
+    <tr><td><strong>C4 · Quality</strong></td><td>Traceability, tests, accessibility and review.</td><td>Fixed 5 contrast failures, a no-JS reveal failure, two ARIA naming issues, unreliable image-loading evidence and a cramped work-card layout. Added a CSP and removed test-only globals.</td></tr>
+    <tr><td><strong>C4b · Iteration 3</strong></td><td>Owner review of the v2 visual design: “far from professional — colour, animation and more modern features”; asked for white and grey.</td><td>Rebuilt the presentation layer as a monochrome token system with a dark theme; removed the duplicated teaser rows; added motion and small conveniences; rewrote the test suite and re-ran every check.</td></tr>
+    <tr><td><strong>C5 · Launch</strong></td><td>Public URL, final evidence, reflection, demonstration.</td><td>Local release re-verified; deployment status made explicit instead of claiming a host URL. Reflection written from the actual change log.</td></tr>
+  </table>
+
+  <h3>Requirements-to-design-to-test overview</h3>
+  <table>
+    <tr><th style="width:14%">Requirement</th><th style="width:30%">Design response</th><th style="width:24%">Implementation</th><th>Verification</th></tr>
+    <tr><td class="mono">FR-01 / NFR-07</td><td>Large-type hero, status pill, language switch, floating sticky nav</td><td>`#home`, `.hero`, `.lang-switch`, `.desktop-nav`</td><td>T-01, T-03, T-06</td></tr>
+    <tr><td class="mono">FR-02 / FR-03</td><td>Dark university card + course grid</td><td>`#education`, `.edu-primary`, `.course-grid`</td><td>T-02, T-03, content review</td></tr>
+    <tr><td class="mono">FR-04</td><td>Numbered experience list</td><td>`#experience`, `.experience-item`</td><td>T-01, content review</td></tr>
+    <tr><td class="mono">FR-05 / US-04</td><td>Wide case studies + lightbox</td><td>`#work`, `[data-lightbox]`, `#lightbox`</td><td>T-08</td></tr>
+    <tr><td class="mono">FR-06 / US-05</td><td>Mosaic gallery + captions</td><td>`#beyond`, `.gallery`, `.gallery-overlay`</td><td>T-04, T-08</td></tr>
+    <tr><td class="mono">FR-07</td><td>Two goal cards with aspiration note</td><td>`#goals`, `.goal-card`, `.goals-note`</td><td>T-02</td></tr>
+    <tr><td class="mono">FR-08 / NFR-03</td><td>Dark contact panel, official route, privacy card</td><td>`#contact`, `.contact-route`, `#contact-form`</td><td>T-10, T-11</td></tr>
+    <tr><td class="mono">NFR-01</td><td>Fluid grid + two breakpoints</td><td>`@media (max-width: 960px/700px/420px)`</td><td>T-05</td></tr>
+    <tr><td class="mono">NFR-02</td><td>Landmarks, focus, reduced motion, dialog</td><td>skip link, `aria-*`, `:focus-visible`, `prefers-reduced-motion`</td><td>T-08, T-09, T-15</td></tr>
+    <tr><td class="mono">NFR-04</td><td>No server, no secrets, CSP</td><td>`script-src 'self'`, text-only DOM writes, `encodeURIComponent`</td><td>T-12, T-13, security review</td></tr>
+  </table>
+</section>
+
+<!-- ============================== T2 PRIVACY ============================== -->
+<section class="page">
+  <p class="kicker">T2 · Content, privacy and ethics</p>
+  <h2>Publish the person, not the paperwork.</h2>
+
+  <h3>Content inventory</h3>
+  <table>
+    <tr><th style="width:20%">Item</th><th style="width:30%">Source / owner</th><th style="width:25%">Rights / status</th><th>Publication decision</th></tr>
+    <tr><td>Name, degree, year, school, roles, goals, hobbies</td><td>Owner brief supplied for this assignment</td><td>Personal facts; owner authorised publication</td><td>Published. No dates, grades, IDs or contact details added.</td></tr>
+    <tr><td>Coursework areas (8)</td><td>Owner brief; grouped by subject</td><td>Owner-provided academic summary; no transcript</td><td>Published as subject areas, not as an official record. No marks.</td></tr>
+    <tr><td>UNT Center curator / career counselor</td><td>Owner brief</td><td>Role description; no internal student data</td><td>Published without dates, manager name or private cases.</td></tr>
+    <tr><td>Marvel Pulse, GrantBot, Unity 6 coursework</td><td>Owner brief; GrantBot screenshot supplied by the owner</td><td>Student-owned project descriptions and interface screenshot</td><td>Published as case studies; no source or playable build is public.</td></tr>
+    <tr><td>Theatre / young Abai, football, comics, sketching</td><td>Owner brief</td><td>Personal interests; no third-party photo</td><td>Published as text + original illustration. No teacher or student faces.</td></tr>
+    <tr><td>Personal photo set</td><td>One portrait supplied by the owner; six other slots not supplied</td><td>Portrait release confirmed by the owner; any bystander would need consent</td><td><strong>Portrait published with owner consent.</strong> The other six slots remain original vector illustrations; replacement path documented in README.</td></tr>
+    <tr><td>Google Classroom / Meet screenshots</td><td>Explicitly excluded by the brief</td><td>Third-party student data</td><td><strong>Excluded.</strong> Never present in the repository.</td></tr>
+    <tr><td>Owner contact email and social handles</td><td>Owner confirmation</td><td>Owner-supplied public contact data</td><td>Published: n_abu@kbtu.kz, Telegram @kyonrb, Instagram @kyonrb.</td></tr>
+    <tr><td>Fonts, icons, illustrations</td><td>Inter font (The Inter Project Authors), self-hosted subset; original SVG artwork and inline icons</td><td>Inter: SIL OFL 1.1, notice in <code>assets/fonts/</code>; no other third-party licence</td><td>Published; code MIT, original artwork all rights reserved.</td></tr>
+    <tr><td>axe-core 4.10.2</td><td>Deque, MPL-2.0</td><td>Test-only dependency</td><td>Vendored under `tests/vendor/`; not shipped to the website.</td></tr>
+  </table>
+
+  <h3>Public / private / omitted</h3>
+  <div class="three">
+    <div class="card">
+      <h3>Public</h3>
+      <ul>
+        <li>Name, degree, university, year, school.</li>
+        <li>Roles, projects, hobbies, goals.</li>
+        <li>Official KBTU contact route.</li>
+        <li>Original illustrations and case-study copy.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Private</h3>
+      <ul>
+        <li>Exact grades, GPA, transcript.</li>
+        <li>Student ID, phone, home address.</li>
+        <li>Passwords, hosting credentials, private repos.</li>
+        <li>Names/faces of other students or teachers.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Omitted with reason</h3>
+      <ul>
+        <li>Previous school name: adds little, identifies unnecessarily.</li>
+        <li>Employment dates: not supplied; avoids invented precision.</li>
+        <li>Project demos: not public yet.</li>
+        <li>Third-party photos: consent not available.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Privacy and ethical risk assessment</h3>
+  <table>
+    <tr><th style="width:22%">Risk</th><th style="width:34%">Why it matters</th><th>Control in this release</th></tr>
+    <tr><td>Oversharing</td><td>A portfolio is public forever and can expose identifiers or family details.</td><td>Minimum viable identity; no GPA/ID/phone/address; school name omitted; contact via institutional inbox.</td></tr>
+    <tr><td>Third-party consent</td><td>Classmates and teachers did not consent to appear on a public site.</td><td>No classroom/Meet screenshots; no faces in illustrations; theatre scene is an original silhouette, not a photo.</td></tr>
+    <tr><td>Copyright</td><td>Marvel, FC Barcelona and Ordabasy marks/artwork are protected.</td><td>Names used descriptively; no logos, strips, panels or characters reproduced; all artwork original.</td></tr>
+    <tr><td>False claims</td><td>AI-generated copy can invent dates, titles or impact.</td><td>Only brief facts; goals labelled as aspirations; Marvel Games "not an affiliation" caveat; no invented metrics.</td></tr>
+    <tr><td>Bias in generated text</td><td>Generic AI prose can flatten identity or overclaim confidence.</td><td>First-person voice; specific details from the brief; human review of tone and translation; no "visionary" claims.</td></tr>
+    <tr><td>Account security</td><td>Hosting or email credentials could leak into source or logs.</td><td>No credentials in repo; no `.env`; no passwords in report; no screenshots of account screens included in the release.</td></tr>
+    <tr><td>Contact privacy</td><td>A form could collect and store a visitor's name/email without consent.</td><td>No backend; validation happens in-browser; a `mailto:` draft is handed to the visitor's own mail app.</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>Photo decision, stated plainly.</strong> The owner supplied one portrait, which is published as the hero portrait beside the introduction with consent. The other six photo slots in the brief were not supplied; using unrelated photos found on the machine would have misrepresented Abu and risked publishing third-party people without consent. Those slots therefore remain original vector illustrations. The replacement checklist in <span class="mono">README.md</span> names each intended file and the consent/crop requirement for the theatre image.</p>
+  </div>
+</section>
+
+<!-- ============================== T3 DESIGN ============================== -->
+<section class="page">
+  <p class="kicker">T3 · Software design and UML</p>
+  <h2>One document, three languages, no hidden runtime.</h2>
+
+  <h3>Architecture at a glance</h3>
+  <p>The site is a single static document enhanced by a base stylesheet, a theme override and one JavaScript file. `translations.js` is a data module, not a framework. The browser renders semantic HTML, applies the design system, then `app.js` swaps text through `data-i18n` keys, manages the mobile drawer and lightbox, validates the contact form and stores only the chosen language in `localStorage`. There is no API, database, build step, package manager or server-side runtime. The same folder can be uploaded to InfinityFree's `htdocs` unchanged.</p>
+
+  <div class="figure">
+    <img src="diagrams/component.png" alt="Component and deployment diagram showing static files on InfinityFree, the browser modules, localStorage and mailto draft.">
+    <figcaption><strong>Figure 2.</strong> Component and deployment view. The hosted artefact is only HTML, CSS, JS and SVG; all behaviour runs client-side. Mermaid source: <span class="mono">docs/diagrams/component.mmd</span>.</figcaption>
+  </div>
+
+  <h3>Page and component structure</h3>
+  <table>
+    <tr><th style="width:20%">Layer</th><th>Responsibility</th><th style="width:30%">Key elements</th></tr>
+    <tr><td>Structure</td><td>Semantic sections, headings, landmarks, alternate text.</td><td>`header`, `main`, `section`, `footer`, `nav`, `#lightbox` dialog</td></tr>
+    <tr><td>Presentation</td><td>Monochrome design tokens, light/dark themes, fluid grid, responsive breakpoints, motion and print styles.</td><td>`styles.css` (tokens in `:root` and `[data-theme="dark"]`), `theme-init.js`, 1100/960/700/420 px media queries</td></tr>
+    <tr><td>Content</td><td>Three full dictionaries; one source of truth for every user-facing string.</td><td>`translations.js` (244 keys × 3), `data-i18n`, `data-i18n-alt`</td></tr>
+    <tr><td>Behaviour</td><td>Language state, menu, lightbox, form validation, active-section nav.</td><td>`app.js` modules: i18n, menu, reveal, lightbox, contact</td></tr>
+    <tr><td>Assets</td><td>Original SVG illustrations, owner portrait, favicon, self-hosted Inter font; no external requests.</td><td>`assets/*.svg`, `assets/fonts/*.woff`, `og-card.png`</td></tr>
+  </table>
+
+  <h3>Navigation and language switching</h3>
+  <ul>
+    <li><strong>Navigation:</strong> seven anchors in a sticky header; the same list in a mobile drawer; IntersectionObserver marks the current section with `aria-current="location"`.</li>
+    <li><strong>Language state:</strong> URL `?lang=kk|ru|en` → `localStorage` → browser language → English fallback. Every switch updates `&lt;html lang&gt;`, `&lt;title&gt;`, meta description, all `data-i18n` text, placeholders, alt text, aria-labels and the lightbox captions without a reload.</li>
+    <li><strong>No lost visitor:</strong> switching language never changes scroll position or route; the selector is in the sticky header on every section and in the mobile drawer.</li>
+    <li><strong>Storage:</strong> one key, `sn-portfolio-lang`, containing only `kk`, `ru` or `en`. No personal data, no cookies, no analytics.</li>
+  </ul>
+
+  <h3>Design decisions and trade-offs</h3>
+  <div class="card">
+    <p><strong>ADR-01 · Static single page over a React/Vite build.</strong></p>
+    <p><strong>Decision:</strong> hand-code one HTML document, one stylesheet and one JS file; no bundler, no framework, no npm runtime. <strong>Alternatives:</strong> React + Vite + Tailwind (better component reuse, but a build step and a `dist/` upload), or three static pages (simpler language routing, but duplicated layout and navigation). <strong>Trade-off:</strong> less component abstraction and no hot reload; in exchange, the release is auditable, has zero runtime dependencies, loads fast on free hosting, and can be opened directly from `htdocs`. For a seven-section personal site, the framework cost is larger than the duplication it removes.</p>
+  </div>
+  <div class="card">
+    <p><strong>ADR-02 · Runtime translation dictionary over three separate pages.</strong></p>
+    <p><strong>Decision:</strong> one DOM, three dictionaries, client-side text replacement; persist the choice in `localStorage` and the URL. <strong>Alternatives:</strong> `/kk/`, `/ru/`, `/en/` static pages (better no-JS and per-language SEO) or a build-time generator. <strong>Trade-off:</strong> the runtime approach needs JavaScript and a parity check, and search engines see the English source first; it gives a single layout, one place to fix a bug, instant switching and a much smaller maintenance surface for a student project. The no-JS fallback keeps the English content readable and now remains visible if `app.js` fails.</p>
+  </div>
+
+  <h3>Visual system (v3, “Monochrome”)</h3>
+  <p>Iteration 3 replaced the v2 paper-and-ink theme (cream paper, yellow highlight, serif display, monospace body) after the owner judged it not professional enough and asked for white and grey. The v3 system is defined entirely by CSS custom properties: white <code>#ffffff</code> and greys <code>#f6f6f6</code> / <code>#ededed</code> for surfaces, <code>#e6e6e6</code> hairlines, near-black <code>#0f0f0f</code> text and two secondary greys chosen to stay above 4.5:1. A neutral dark theme redefines the same tokens under <code>[data-theme="dark"]</code>. Type is self-hosted Inter in three weights; a monospace stack is kept only for small labels. Components use generous radii (10–36 px), a floating pill header with backdrop blur, bento-style cards and soft layered shadows. Motion is purposeful and short: the name rises in, the portrait reveals with a clip-path, cards fade up with a stagger, project images move from grayscale to colour on hover or focus, a 2 px bar shows scroll progress and the experience rail fills as the reader scrolls. Every animation is disabled by <code>prefers-reduced-motion</code>, and none of it runs without JavaScript, so the no-JS page is fully visible. Colour remains in the content itself — the portrait and the illustrations — rather than in the interface.</p>
+</section>
+
+<!-- ============================== UML ============================== -->
+<section class="page">
+  <h3>UML view 1 — use cases</h3>
+  <div class="figure mid">
+    <img src="diagrams/use-case.png" alt="Use-case diagram with visitor and owner actors, nine portfolio use cases, and external email and KBTU exits.">
+    <figcaption><strong>Figure 1.</strong> Visitor and owner use cases. The system boundary is the static page; the only exits are the visitor's email client and the official KBTU contact page. Mermaid source: <span class="mono">docs/diagrams/use-case.mmd</span>.</figcaption>
+  </div>
+
+  <h3>UML view 2 — components</h3>
+  <p>The component view separates the <em>release</em> (files in `htdocs`) from the <em>runtime</em> (browser modules and browser storage). This makes the deployment constraint explicit: the host never executes `app.js`; the visitor's browser does. It also shows why a missing `app.js` degrades to readable English instead of a blank page.</p>
+  <div class="figure mid">
+    <img src="diagrams/component.png" alt="Component diagram showing static release files, browser modules, localStorage, mailto and KBTU external link.">
+    <figcaption><strong>Figure 2 (repeated for reading flow).</strong> Component and deployment view; the same diagram appears in section 3. Source: <span class="mono">docs/diagrams/component.mmd</span>.</figcaption>
+  </div>
+
+  <h3>Why these two views</h3>
+  <p>The use-case diagram answers <em>who does what</em> and exposes the only two external exits. The component diagram answers <em>what runs where</em>, which is the central architectural constraint of free static hosting. A class diagram would add little: there are no domain classes, inheritance or persistence models. The data structure is a flat translation dictionary and a small array of gallery records in `app.js`.</p>
+
+  <div class="callout">
+    <p><strong>Editable sources.</strong> Both diagrams are provided as Mermaid (<span class="mono">.mmd</span>) and rendered PNG. The sitemap and wireframes are editable SVG. No proprietary diagramming tool is required.</p>
+  </div>
+</section>
+
+<!-- ============================== SITEMAP / WIREFRAMES ============================== -->
+<section class="page">
+  <h3>Sitemap</h3>
+  <div class="figure">
+    <img src="diagrams/sitemap.svg" alt="Sitemap of the single-page portfolio with seven sections, language states and external exits.">
+    <figcaption><strong>Figure 3.</strong> One page: seven detailed sections; three language states and two external exits. (v1.0 sitemap; the work/snapshot teasers it shows under the hero were removed in iteration 3 because they duplicated Work and Beyond.) Editable source: <span class="mono">docs/diagrams/sitemap.svg</span>.</figcaption>
+  </div>
+
+  <h3>Desktop wireframe</h3>
+  <div class="figure mid">
+    <img src="wireframes/desktop.svg" alt="Low-fidelity desktop wireframe with header, split hero, about, education, work and footer blocks.">
+    <figcaption><strong>Figure 4.</strong> Wireframe v3, desktop composition at 1440 px: floating pill header, large-type hero with portrait, marquee, bento sections. Source: <span class="mono">docs/wireframes/desktop.svg</span>.</figcaption>
+  </div>
+</section>
+
+<section class="page">
+  <h3>Mobile wireframe</h3>
+  <div class="figure mid">
+    <img src="wireframes/mobile.svg" alt="Low-fidelity mobile wireframe showing stacked hero, menu drawer, experience, work, gallery and contact.">
+    <figcaption><strong>Figure 5.</strong> Wireframe v3, mobile composition at 390 px, including the open navigation drawer, mobile rules and motion notes. Source: <span class="mono">docs/wireframes/mobile.svg</span>.</figcaption>
+  </div>
+</section>
+
+<!-- ============================== T4 IMPLEMENTATION ============================== -->
+<section class="page">
+  <p class="kicker">T4 · Vibe-coded implementation</p>
+  <h2>Content first, behaviour second, decoration last.</h2>
+
+  <h3>Repository map</h3>
+  <table>
+    <tr><th style="width:30%">Path</th><th>Purpose</th></tr>
+    <tr><td class="mono">site/index.html</td><td>Semantic structure, landmarks, metadata, all sections, lightbox dialog, form.</td></tr>
+    <tr><td class="mono">site/styles.css</td><td>Base design tokens, layout, responsive rules, print rules, reduced motion.</td></tr>
+    <tr><td class="mono">site/theme-init.js</td><td>Applies the saved light/dark theme before first paint (external file because the CSP forbids inline scripts).</td></tr>
+    <tr><td class="mono">site/assets/fonts/</td><td>Inter Regular/Medium/SemiBold, Latin + Cyrillic subset (WOFF) and the OFL licence notice.</td></tr>
+    <tr><td class="mono">site/translations.js</td><td>244 keys × 3 languages; all user-facing copy, alt text, validation and metadata.</td></tr>
+    <tr><td class="mono">site/app.js</td><td>Language state, nav, mobile drawer, reveal, lightbox, contact validation, mailto.</td></tr>
+    <tr><td class="mono">site/assets/</td><td>8 original SVG illustrations, favicon, social card and one owner-supplied GrantBot screenshot. No third-party images.</td></tr>
+    <tr><td class="mono">docs/</td><td>Report source, Mermaid, sitemap, wireframes, AI evidence source.</td></tr>
+    <tr><td class="mono">evidence/</td><td>Playwright JSON, axe JSON, screenshots.</td></tr>
+    <tr><td class="mono">tests/</td><td><code>run_checks.py</code> (Python + Playwright, 31 checks) and vendored axe-core (test-only).</td></tr>
+    <tr><td class="mono">README.md · AGENTS.md · LICENSE</td><td>Run/deploy instructions, agent conventions, licence and content notice.</td></tr>
+  </table>
+
+  <h3>Content / presentation / behaviour separation</h3>
+  <p>Every visible string is a key in `translations.js`; HTML contains only fallback English and `data-i18n` markers. CSS owns all visual decisions and has no content selectors tied to copy. JavaScript owns state and interaction and never injects raw HTML: it uses `textContent` and `setAttribute` only. This is why the site can add a language without touching markup, and why an XSS review found no injection sink.</p>
+
+  <h3>Selected implementation details</h3>
+  <ul>
+    <li><strong>Language switching:</strong> `applyLanguage()` updates text, placeholders, alt text, aria-labels, title/meta, `aria-pressed` and `&lt;html lang&gt;`; it then persists the choice and rewrites `?lang=` with `history.replaceState`.</li>
+    <li><strong>Lightbox:</strong> native `&lt;div role="dialog" aria-modal="true"&gt;`; focus moves to Close, Tab is trapped, arrow keys change item, Escape closes and returns focus to the originating thumbnail.</li>
+    <li><strong>Form:</strong> `novalidate` + explicit rules; errors are localized, set `aria-invalid`, linked with `aria-describedby`, announced in a `role="alert"` summary; valid submit builds a `mailto:` URL with `encodeURIComponent` and hands it to the visitor's mail app.</li>
+    <li><strong>No-JS:</strong> reveal animations are opt-in via a `.js` class added by `app.js`; if the script is blocked or missing, all sections remain visible. A trilingual `&lt;noscript&gt;` note explains the limitation.</li>
+    <li><strong>Security:</strong> CSP meta (`default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'none'`), no inline scripts/styles, no third-party requests, no secrets, no `innerHTML`, no `eval`.</li>
+  </ul>
+
+  <h3>AI workflow</h3>
+  <p>Seven meaningful exchanges were preserved, each with the exact prompt and complete response. The log is evidence, not decoration: accepted findings changed the code, and the rejected suggestion is documented with a technical reason.</p>
+  <table>
+    <tr><th style="width:8%">#</th><th style="width:22%">Phase</th><th style="width:34%">Prompt focus</th><th>What changed in the release</th></tr>
+    <tr><td>01</td><td>Planning</td><td>Audience, IA, risks, privacy, two-iteration plan, testability.</td><td>Confirmed single-page architecture; sharpened the privacy/claims risks; added explicit testability gates.</td></tr>
+    <tr><td>02</td><td>Localization</td><td>KZ/RU audit against English; terminology, register, mobile overflow.</td><td>Reviewed 18 issues; applied the high-value corrections, including "Тағылымдамаға ашық", privacy "хаттың жобасы", removal of hardcoded "View ↗", and a shorter KZ contact label.</td></tr>
+    <tr><td>03</td><td>Accessibility</td><td>WCAG 2.1 AA, form, dialog, focus, labels, contrast.</td><td>Fixed placeholder/input contrast, duplicate dialog naming, accessible names, menu label state, focus outline and heading order.</td></tr>
+    <tr><td>04</td><td>Security/review</td><td>XSS, secrets, privacy, dependability, performance, maintainability.</td><td>Accepted no-JS guard, test-hook removal, CSP/meta hardening; rejected a bundler; corrected a mailto obfuscation idea.</td></tr>
+    <tr><td>05</td><td>Debugging</td><td>Work/gallery composition, sticky header, lightbox, CSS fragility.</td><td>Balanced the second case study, simplified the gallery mosaic, removed duplicated overlay labels, documented the trade-off.</td></tr>
+    <tr><td>06</td><td>Final QA</td><td>First-time visitor, trust, proof, trilingual credibility, release verdict.</td><td>Used as the independent review; residual limitations recorded rather than hidden.</td></tr>
+    <tr><td>07</td><td>Redesign (iteration 3)</td><td>Owner request for a professional white/grey look, motion and modern features; full v2 package supplied as context. Tool: Claude · Claude Opus 5.5.</td><td>New monochrome stylesheet and dark theme, hero/motion/scroll features, copy-email, removal of duplicated teasers, new 31-check suite with contrast sweep; closed exchange 06 item 7.</td></tr>
+  </table>
+
+  <h3>Agentic review decisions</h3>
+  <table>
+    <tr><th style="width:9%">Type</th><th style="width:38%">Suggestion</th><th>Decision and reasoning</th></tr>
+    <tr><td class="ok">Accepted</td><td>Make reveal animations opt-in so a missing JS file cannot hide the page.</td><td>Implemented `.js .reveal`; default is visible. This fixed a real failure mode and made the `&lt;noscript&gt;` claim true.</td></tr>
+    <tr><td class="ok">Accepted</td><td>Remove `__PORTFOLIO_TEST__` / `__lastMailto` from production.</td><td>Removed. Test evidence now verifies the visible success state and the owner contact link, not a debug global.</td></tr>
+    <tr><td class="ok">Accepted</td><td>Add CSP and harden form boundaries/focus.</td><td>Added a restrictive meta CSP, moved the noscript inline style to CSS, darkened input borders and restored a visible focus outline.</td></tr>
+    <tr><td class="ok">Accepted</td><td>Fix dialog naming and thumbnail accessible names.</td><td>Removed the competing `aria-label`; the dialog uses its visible `&lt;h3&gt;` via `aria-labelledby`. Removed thumbnail `aria-label` overrides so the visible title/meta are part of the name.</td></tr>
+    <tr><td class="warn">Corrected</td><td>Obfuscate the `mailto:` address in JavaScript to reduce spam.</td><td>Partially valid but not adopted as proposed: it would break the no-JS/plain-link fallback and provides no meaningful protection for an already-public institutional address. Kept a visible link plus a clear subject line.</td></tr>
+    <tr><td class="warn">Rejected</td><td>Add a bundler/minifier build step to reduce asset size.</td><td>Rejected: the release is already small, static hosting compresses text, and a build step adds supply-chain and reproducibility cost while contradicting the no-build deployment constraint.</td></tr>
+  </table>
+  <div class="callout">
+    <p><strong>Post-review addition.</strong> The GrantBot case study was added at the owner's request after the six AI exchanges were completed. Its screenshot and description are owner-supplied; no AI-generated claim was introduced. It is covered by the image and lightbox checks (T-04 and T-08) but is not part of the original AI-review transcripts.</p>
+  </div>
+</section>
+
+<!-- ============================== T5 TESTING ============================== -->
+<section class="page">
+  <p class="kicker">T5 · Testing, security and quality</p>
+  <h2>Evidence over assertion.</h2>
+
+  <h3>Test environment and method</h3>
+  <table>
+    <tr><th style="width:26%">Item</th><th>Value</th></tr>
+    <tr><td>Runtime</td><td>v3: Linux, Chromium 158 headless (Playwright for Python) · v2: Windows 11, Microsoft Edge 158</td></tr>
+    <tr><td>Automation</td><td><code>tests/run_checks.py</code>; local static server on 127.0.0.1:8080</td></tr>
+    <tr><td>Accessibility scanner</td><td>axe-core 4.10.2, WCAG 2.0/2.1 A + AA + best-practice tags</td></tr>
+    <tr><td>Viewports</td><td>1440 × 1000 desktop · 390 × 844 mobile</td></tr>
+    <tr><td>Languages</td><td>English, Russian, Kazakh — every viewport/language combination</td></tr>
+    <tr><td>Artifacts</td><td><span class="mono">evidence/test-results.json</span>, <span class="mono">evidence/axe-results.json</span>, screenshots</td></tr>
+  </table>
+
+  <h3>Requirements traceability and test matrix</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th style="width:24%">Requirement / AC</th><th style="width:30%">Test and expected result</th><th>Actual result</th><th style="width:8%">Status</th></tr>
+    <tr><td class="mono">T-01</td><td>FR-01, US-01</td><td>Load English page; assert `lang="en"`, title, ≥7 sections, non-empty i18n nodes.</td><td>`lang=en`; title correct; 8 sections; 0 empty nodes.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-02</td><td>FR-02/03, NFR-06</td><td>Compare every HTML key against all three dictionaries.</td><td>244 keys per language; identical key sets; 0 missing; 0 empty.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-03</td><td>FR-01, US-01</td><td>Open `?lang=ru` and `?lang=kk`; assert translated title, nav, hero; `html lang`.</td><td>RU and KK titles/nav correct; `&lt;html lang&gt;` correct.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-04</td><td>FR-05/06, NFR-02</td><td>Scroll all sections; every `&lt;img&gt;` must load and have meaningful alt text.</td><td>All images load in EN/RU/KK; localized alt text present.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-05</td><td>NFR-01</td><td>Measure `scrollWidth` vs `innerWidth` at 1440 and 390 in all three languages.</td><td>Exact match at both widths; no horizontal overflow.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-06</td><td>FR-01, US-01</td><td>Click RU then KK buttons; assert lang, title, `aria-pressed`, stored preference.</td><td>All update; `localStorage` stores `kk`.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-07</td><td>FR-01..08</td><td>Resolve every internal `#` anchor against a real target.</td><td>21/21 anchors resolve.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-08</td><td>US-04, NFR-02</td><td>Open lightbox, arrow to next, Escape; assert focus return.</td><td>Dialog opens; counter 2/8; Escape closes; focus returns to thumbnail.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-09</td><td>NFR-01/02</td><td>Mobile menu: open, lock scroll, Escape close.</td><td>`aria-expanded` toggles; body locked; Escape closes.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-10</td><td>FR-08, US-06</td><td>Submit empty form in EN/RU/KK; assert localized error, invalid state, focus.</td><td>All three show localized errors; focus moves to Name.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-11</td><td>FR-08, US-06</td><td>Fill valid form; assert success and the owner contact route.</td><td>Success message shown; `mailto:n_abu@kbtu.kz` link present; no invalid fields.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-12</td><td>NFR-04</td><td>Collect uncaught page errors during the run.</td><td>0 page errors.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-13</td><td>NFR-04</td><td>Collect console errors during the run.</td><td>0 console errors.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-14</td><td>NFR-02/04</td><td>Check no-JS notice and default visibility of content.</td><td>Notice present; reveal content visible when `.js` is absent.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-14b</td><td>NFR-01/02</td><td>390 × 568 viewport: open menu, scroll its own overflow, reach Contact.</td><td>Menu `overflow-y:auto` (505/515 px); Contact reached; menu closes.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-15</td><td>NFR-02</td><td>axe-core WCAG 2.1 A/AA + best-practice scan, light and dark themes.</td><td>8 runs (3 languages × 2 viewports + 2 dark-theme runs): 0 violations. axe lists `color-contrast` as incomplete where decorative pseudo-elements hide the background; resolved by T-16.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-16</td><td>NFR-02</td><td>Computed contrast sweep of every visible text node, light and dark themes.</td><td>190 nodes per theme; minimum 5.56:1 (light), 6.54:1 (dark); 0 below threshold.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-17</td><td>NFR-02/03</td><td>Toggle dark theme, reload, toggle back.</td><td>`data-theme`, `aria-pressed` and stored value update; persists across reload.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-18</td><td>FR-08</td><td>Click Copy in RU; read clipboard and toast.</td><td>Clipboard = n_abu@kbtu.kz; toast “Адрес почты скопирован.” shown in a status region.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-19</td><td>NFR-07</td><td>Scroll to the end of the page.</td><td>Progress bar scaleX(1); back-to-top visible; header elevated; nav marks Contact.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-20</td><td>FR-01</td><td>Watch the hero in KK for 3.5 s.</td><td>Rotator changes between Kazakh phrases; Almaty clock shows HH:MM.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-21</td><td>NFR-02</td><td>Emulate prefers-reduced-motion.</td><td>Rotator static, reveal content visible, marquee animation none.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-22</td><td>T6 peer review</td><td>Independent first-time visitor walkthrough; record confusion, trust and proof issues.</td><td>Independent AI review completed; human peer test still outstanding (see below).</td><td class="warn">Partial</td></tr>
+  </table>
+
+  <p class="small"><strong>Automated summary (v3):</strong> 31/31 checks passed in <code>tests/run_checks.py</code> (T-03, T-04 and T-05 are counted once per language or viewport). axe-core reported 0 violations in 8 runs, and the computed contrast sweep (T-16) closes the gap that axe leaves as “incomplete”. The v2 results (26/26 local and on the public preview) are kept as <code>evidence/v2-*.json</code>. D-01 from iteration 2 (lazy images not scrolled into view) is still handled by scrolling the full page before the image check.</p>
+</section>
+
+<!-- ============================== PEER / DEFECTS ============================== -->
+<section class="page">
+  <h3>Manual and peer testing</h3>
+  <p><strong>Peer test status:</strong> a second human participant was not available before the deadline. To avoid claiming a test that did not happen, an independent first-time-visitor walkthrough was run with a separate AI reviewer (exchange 06), and its findings are recorded. This is explicitly <em>not</em> a substitute for the assignment's human peer test; it is a documented proxy that still surfaced comprehension and trust issues.</p>
+  <table>
+    <tr><th style="width:22%">Reviewer</th><th style="width:24%">Method</th><th>Finding</th><th style="width:10%">Action</th></tr>
+    <tr><td>Independent AI reviewer</td><td>90-second first-visit simulation; read-only review of page, screenshots and test results.</td><td>Strong identity and visual system; wants more proof (public project demo or code sample) and a clearer distinction between completed and in-progress coursework.</td><td>Recorded as a limitation; no fabricated demo added.</td></tr>
+    <tr><td>Independent AI reviewer</td><td>Trust/privacy pass.</td><td>Earlier coordinator-address wording needed owner confirmation.</td><td>Resolved: owner supplied n_abu@kbtu.kz and @kyonrb handles; report and site updated.</td></tr>
+    <tr><td>Author</td><td>Manual desktop/mobile pass in Edge; keyboard-only pass; print preview.</td><td>Sticky-header overlap in element screenshots; gallery mosaic had empty cells; duplicate labels inside illustrations.</td><td>Fixed layout; screenshots retaken at viewport level; source labels removed.</td></tr>
+    <tr><td>Human peer</td><td>Not executed.</td><td>Requires a second person; must be completed before a real launch.</td><td class="warn">Open</td></tr>
+  </table>
+
+  <h3>Defects found and corrected</h3>
+  <table>
+    <tr><th style="width:8%">ID</th><th style="width:30%">Defect</th><th style="width:30%">Root cause</th><th>Correction / verification</th></tr>
+    <tr><td class="mono">D-01</td><td>Image test reported 7 unloaded images.</td><td>Lazy images below the fold were not scrolled into view by the test.</td><td>Test scrolls the full page; small SVGs load eagerly. Re-run: 15/15 pass.</td></tr>
+    <tr><td class="mono">D-02</td><td>Gallery overlay text collided with labels baked into the SVGs.</td><td>Illustration labels duplicated the HTML captions.</td><td>Removed source labels and rebuilt the mosaic; captions now live only in HTML.</td></tr>
+    <tr><td class="mono">D-03</td><td>13–20 contrast violations on small muted/red text.</td><td>Low-opacity text over dark panels; red too light on cream.</td><td>Darkened muted/red tokens and increased opacity; axe 0 violations.</td></tr>
+    <tr><td class="mono">D-04</td><td>All sections invisible if JavaScript failed.</td><td>`.reveal { opacity: 0 }` applied unconditionally.</td><td>Animations now require `.js`; default is visible. No-JS notice added.</td></tr>
+    <tr><td class="mono">D-05</td><td>Dialog announced as “Image viewer” instead of its title; menu label reset while open.</td><td>JS `aria-label` overrode `aria-labelledby`; language update overwrote the toggle label.</td><td>Removed competing label; reapply “Close menu” when `state.menuOpen`. Keyboard test passes.</td></tr>
+    <tr><td class="mono">D-06</td><td>Form test relied on production debug globals.</td><td>Test convenience leaked into the shipped script.</td><td>Removed globals; test now checks visible success and the owner contact link.</td></tr>
+    <tr><td class="mono">D-07</td><td>Portrait badge clipped after the entrance animation (v3).</td><td>`clip-path` reveal applied to the whole figure, cutting the overhanging badge.</td><td>Clip only `.portrait-frame`; badge fades with the figure. Verified in screenshots.</td></tr>
+    <tr><td class="mono">D-08</td><td>Gallery mosaic left empty cells (v3).</td><td>Wide tile spanned 8 of 12 columns on its own row.</td><td>3 + 2 arrangement with a two-row tall tile; 6-column spans below 960 px.</td></tr>
+    <tr><td class="mono">D-09</td><td>axe audit could not run (v3 test harness).</td><td>The site's own CSP blocks injected inline scripts.</td><td>Audit context uses `bypass_csp`; production CSP unchanged.</td></tr>
+    <tr><td class="mono">D-10</td><td>Short-viewport menu test read the Contact position too early.</td><td>Smooth scrolling had not finished.</td><td>Harness waits for the scroll to settle; T-14b passes.</td></tr>
+  </table>
+
+  <h3>Security and dependability review</h3>
+  <ul>
+    <li><strong>Injection:</strong> no `innerHTML` with user data, no `eval`, no `document.write`; all form values are interpolated into a `mailto:` body with `encodeURIComponent`.</li>
+    <li><strong>Secrets:</strong> no credentials, tokens, `.env`, hosting passwords or private repository URLs in the release. Screenshots of account pages are excluded from the submission.</li>
+    <li><strong>Transport:</strong> the site is HTTPS-ready; no mixed-content resources. InfinityFree supplies HTTPS on the free subdomain.</li>
+    <li><strong>Input:</strong> name/subject/message are trimmed and required; email uses a pragmatic format check; errors are visible and announced.</li>
+    <li><strong>Failure:</strong> missing JS leaves readable English; missing image would show its alt text; blocked `localStorage` falls back silently; mailto failure leaves the visible institutional address as a fallback.</li>
+    <li><strong>Privacy:</strong> no cookies, analytics, third-party fonts, trackers or server-side storage. Only two preferences are persisted locally: language and colour theme. The copy-email button uses the Clipboard API only on an explicit click.</li>
+  </ul>
+</section>
+
+<!-- ============================== DEPLOYMENT ============================== -->
+<section class="page">
+  <p class="kicker">T6 · Deployment, launch evidence and reflection</p>
+  <h2>Release-ready, with the host step stated honestly.</h2>
+
+  <div class="callout">
+    <p><strong>Deployment status: Temporary public HTTPS preview live · InfinityFree upload open.</strong> The static release is complete and locally verified. A temporary public HTTPS preview is live at <span class="mono">https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en</span> through a Cloudflare Quick Tunnel. It is useful for demonstration, but it is <strong>not</strong> the required InfinityFree host and has no uptime guarantee. The InfinityFree account session could not be re-authenticated reliably for automated upload, so this report does not claim a live InfinityFree URL. The exact upload steps and the remaining owner actions are listed below.</p>
+  </div>
+
+  <h3>Intended InfinityFree release procedure</h3>
+  <ol>
+    <li>Sign in at <span class="mono">dash.infinityfree.com</span> and create/open the free hosting account.</li>
+    <li>Choose an available free subdomain, e.g. <span class="mono">sukhrab-nurmatov.freedev.app</span> (availability must be checked; do not purchase a domain).</li>
+    <li>Open File Manager or connect over FTP; enter <span class="mono">htdocs</span> and remove the default placeholder files.</li>
+    <li>Upload the contents of <span class="mono">site/</span> — not the parent folder: <span class="mono">index.html</span>, <span class="mono">styles.css</span>, <span class="mono">theme-init.js</span>, <span class="mono">translations.js</span>, <span class="mono">app.js</span>, <span class="mono">assets/</span>.</li>
+    <li>Enable/confirm the free SSL certificate and open the <strong>HTTPS</strong> URL. Hard-refresh and verify every anchor, image, language, form state and mobile layout.</li>
+    <li>Capture the live URL, final commit hash and deployment screenshots; add them to <span class="mono">04_Demo.txt</span>.</li>
+  </ol>
+
+  <h3>What was verified locally</h3>
+  <table>
+    <tr><th style="width:28%">Check</th><th>Result</th></tr>
+    <tr><td>Static server, no build step</td><td>Site runs from `site/` over HTTP; no Node/PHP runtime required.</td></tr>
+    <tr><td>Desktop layout</td><td>1440 × 1000; hero, education, work, gallery, contact captured.</td></tr>
+    <tr><td>Mobile layout</td><td>390 × 844; stacked sections, drawer, form and gallery captured.</td></tr>
+    <tr><td>Languages</td><td>All three switch cleanly; title, nav, body, form errors and lightbox captions translated.</td></tr>
+    <tr><td>Assets</td><td>All images and the three font files load; favicon and OG card present.</td></tr>
+    <tr><td>Automated checks</td><td>v3: 31/31 on the local release; 0 console/page errors; 0 axe violations. v2: 26/26 on local and on the public HTTPS preview. The v3 suite must be re-run against the public URL after upload.</td></tr>
+  </table>
+
+  <div class="shot-pair">
+    <div>
+      <img src="../evidence/screenshots/desktop-hero-en.png" alt="Desktop English hero: floating header, large name, status pill, call-to-action buttons and grayscale portrait.">
+      <p class="caption"><strong>Figure 6.</strong> v3 desktop hero, English, light theme. Local release.</p>
+    </div>
+    <div>
+      <img src="../evidence/screenshots/mobile-hero-kk.png" alt="Mobile Kazakh hero with portrait, status pill, name and buttons.">
+      <p class="caption"><strong>Figure 7.</strong> Mobile hero, Kazakh. 390 px viewport.</p>
+    </div>
+  </div>
+
+  <div class="shot-pair" style="margin-top:4mm;">
+    <div>
+      <img src="../evidence/screenshots/desktop-contact-en.png" alt="Desktop contact panel with large email, copy button, social links, privacy note and form.">
+      <p class="caption"><strong>Figure 8.</strong> Contact panel and privacy statement, English.</p>
+    </div>
+    <div>
+      <img src="../evidence/screenshots/mobile-form-errors-kk.png" alt="Mobile Kazakh contact form showing localized validation errors.">
+      <p class="caption"><strong>Figure 9.</strong> Localized form validation, Kazakh, mobile.</p>
+    </div>
+  </div>
+
+  <div class="shot-pair" style="margin-top:4mm;">
+    <div>
+      <img src="../evidence/screenshots/desktop-hero-ru-dark.png" alt="Desktop Russian hero in the dark theme.">
+      <p class="caption"><strong>Figure 10.</strong> Optional dark theme, Russian, desktop.</p>
+    </div>
+    <div>
+      <img src="../evidence/screenshots/desktop-work-en.png" alt="Selected work section with bento project cards.">
+      <p class="caption"><strong>Figure 11.</strong> Selected work, bento cards, English. The v2 public-preview capture is superseded; the live site must be re-captured after upload.</p>
+    </div>
+  </div>
+
+  <h3>Known limitations</h3>
+  <ul>
+    <li><strong>No live InfinityFree URL</strong> in this submission; the release is prepared for `htdocs` and the deployment steps are complete.</li>
+    <li><strong>Temporary preview only.</strong> The Cloudflare Quick Tunnel URL has no uptime guarantee and is not the required host. It serves whatever is in the owner's local <code>site/</code> folder, so it shows v3 only after that folder is replaced.</li>
+    <li><strong>Self-hosted font weight.</strong> Inter adds about 220 KB on first visit; it is cached afterwards and falls back to system fonts while loading.</li>
+    <li><strong>One owner-supplied portrait.</strong> The avatar uses the supplied portrait; the other personal-photo slots remain original illustrations, and the consent rules are documented in the README.</li>
+    <li><strong>No public project demo</strong> for Marvel Pulse, GrantBot or Unity 6; the case studies describe the work without exposing private source.</li>
+    <li><strong>No human peer test</strong>; an independent AI review was performed instead and is recorded as such.</li>
+    <li><strong>Deep KBTU contact page</strong> is the most likely link to change; the direct email fallback is shown next to it.</li>
+    <li><strong>English is the no-JS fallback</strong> because the language switch is client-side; translated content requires JavaScript.</li>
+  </ul>
+
+  <h3>Final release identifiers</h3>
+  <table>
+    <tr><th style="width:28%">Field</th><th>Value</th></tr>
+    <tr><td>Final commit (v3 site release)</td><td class="mono">7567d5c831a1ce9c1ce74dbd964d378d3a2a8330</td></tr>
+    <tr><td>Previous release (v2 baseline)</td><td class="mono">63f21a75671195981fab50c06d645e325edebb13</td></tr>
+    <tr><td>Public HTTPS URL</td><td class="mono">https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en</td></tr>
+    <tr><td>Release archive</td><td>`02_Source.zip` (includes the `.git` history of the v3 release)</td></tr>
+    <tr><td>Launch date</td><td>6 December 2026 (local verification)</td></tr>
+    <tr><td>Submission email</td><td>`kibo.kz.contact.01@gmail.com` — subject `Software Engineering - TSIS #01 - Abu Nurbol`</td></tr>
+  </table>
+</section>
+
+<!-- ============================== REFLECTION ============================== -->
+<section class="page">
+  <p class="kicker">Reflection</p>
+  <h2>What changed between the first prompt and the release.</h2>
+
+  <p>My first mental draft of this portfolio was conventional: a large photograph, Tailwind from a CDN, and a sequence of sections borrowed from a template. The first real change came before any code. Writing the requirements forced me to separate what is impressive from what is true. I removed the school name, any hint of grades and every invented date. The site became smaller and more honest.</p>
+
+  <p>The second change was architectural. A React build would have given me components, but it would also have added a build step, a dependency tree and a `dist/` upload. The host only serves static files. I chose one semantic document, a base stylesheet with a small theme override, one translation dictionary and one behaviour file. That decision made the later reviews possible: I could read every line, explain every selector, and trace a user story to a specific test. It also made failure visible. When the accessibility audit found that the reveal animation hid the entire page if JavaScript failed, the fix was a single class on `&lt;html&gt;`, not a framework configuration.</p>
+
+  <p>The third change was visual. With one portrait and no other personal photographs, I could have borrowed images from the internet or generated fake scenes. Both would have misrepresented the person. I used the supplied portrait as the avatar and drew original vector scenes for everything else: a stage, a stadium, a comic page, a still life. They are not photographs, and the report says so. The constraint pushed the design toward a type-led system rather than a generic photo-led template.</p>
+
+  <p>The visual system then changed again. Looking at the v2 page as a visitor, I found the cream paper and yellow highlight charming but not professional. In iteration 3 I moved to white and grey, added a dark theme and gave motion a job: show progress, reveal structure, invite a click. Every animation switches off under reduced motion, and the tests now check contrast in both themes.</p>
+
+  <p>The fourth change came from testing. The first automated suite passed 26 checks, but axe-core still found contrast failures, and the independent reviewer found a different kind of problem: the page asserted experience without showing enough proof. I could not manufacture a public demo or a second human test. I could, however, stop hiding the gaps. The deployment status, the missing photos, the absent human peer test and the Bolt.new substitution are now stated in the report and in the demo file. That is less comfortable than a polished claim, but it is the only version I can defend in a demonstration.</p>
+
+  <p>What I would do next is concrete. First, publish to InfinityFree and re-run the same test matrix against the HTTPS URL. Second, replace the illustrations with owner-supplied photos, cropping the theatre image or recording written permission for the teacher. Third, run a human peer test with a first-time visitor and record the confusion points. Fourth, add a small public case study for Marvel Pulse with a screen recording, so the strongest project has evidence beyond a paragraph. The engineering lesson is that a static site can still be rigorous: the discipline lives in the requirements, the traceability and the willingness to leave a gap visible.</p>
+
+  <p class="small"><strong>Word count:</strong> 534 words (body text).</p>
+</section>
+
+<!-- ============================== APPENDIX ============================== -->
+<section class="page">
+  <p class="kicker">Appendix A</p>
+  <h2>Traceability summary</h2>
+  <table>
+    <tr><th style="width:10%">AC</th><th style="width:24%">Criterion (short)</th><th style="width:18%">Design / code</th><th style="width:22%">Test</th><th>Result</th></tr>
+    <tr><td class="mono">AC-01</td><td>Identity + language switch in first view</td><td>Hero, `.lang-switch`, `applyLanguage()`</td><td>T-01, T-03, T-06</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">AC-02</td><td>Education + coursework, no private data</td><td>`#education`, `.course-grid`</td><td>T-02, content review</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">AC-03</td><td>Roles with concrete outcomes</td><td>`#experience`, `.experience-item`</td><td>Manual content review</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">AC-04</td><td>Keyboard-operable lightbox with focus return</td><td>`#lightbox`, `showLightbox()`, focus trap</td><td>T-08</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">AC-05</td><td>Five hobby entries + original-art note</td><td>`#beyond`, `.gallery`</td><td>T-04, T-08</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">AC-06</td><td>Localized validation + mailto draft</td><td>`#contact-form`, `validateField()`</td><td>T-10, T-11</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">NFR-01</td><td>Responsive 360–1440</td><td>Fluid grid, breakpoints</td><td>T-05</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">NFR-02</td><td>WCAG 2.1 AA baseline</td><td>Semantics, focus, ARIA, contrast</td><td>T-15</td><td class="ok">Pass (0 violations)</td></tr>
+    <tr><td class="mono">NFR-03</td><td>Privacy by default</td><td>Content inventory + no trackers</td><td>Review + T-13</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">NFR-04</td><td>Static security</td><td>CSP, text-only DOM, no secrets</td><td>T-12, T-13, review</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">NFR-05</td><td>Performance</td><td>No frameworks/fonts; local SVGs</td><td>Manual network review</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">NFR-06</td><td>Maintainability / parity</td><td>Single dictionary, README, AGENTS.md</td><td>T-02</td><td class="ok">Pass</td></tr>
+  </table>
+
+  <p class="kicker" style="margin-top:8mm;">Appendix B</p>
+  <h3>AI-use record</h3>
+  <table>
+    <tr><th style="width:10%">#</th><th style="width:20%">Date / tool</th><th style="width:30%">Prompt summary</th><th>Output used / problems found / verification</th></tr>
+    <tr><td>01</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Planning and architecture review</td><td>Used to confirm scope and privacy risks. Found unverifiable claim risk. Verified against the implemented site.</td></tr>
+    <tr><td>02</td><td>6 Dec 2026 · DeepSeek Harness</td><td>KZ/RU localization audit</td><td>18 issues reviewed; high-value corrections applied, including "Тағылымдамаға ашық", "хаттың жобасы", and the untranslated "View ↗". Re-checked by key parity and browser runs.</td></tr>
+    <tr><td>03</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Accessibility/form review</td><td>Findings triaged; contrast, labels, heading order and focus fixes applied. axe-core re-run: 0 violations.</td></tr>
+    <tr><td>04</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Security/maintainability review</td><td>5 accepted, 1 corrected, 1 rejected. No XSS sink or secret found. Test hooks removed.</td></tr>
+    <tr><td>05</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Debugging/layout review</td><td>Used to rebalance work cards/gallery and remove duplicated labels; re-tested at 1440/390.</td></tr>
+    <tr><td>06</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Independent first-visit/release review</td><td>Used as an AI proxy for peer review; human peer test remains outstanding.</td></tr>
+    <tr><td>07</td><td>6 Dec 2026 · Claude (Claude Opus 5.5)</td><td>Iteration-3 redesign: white/grey look, motion, modern features; full v2 package as context</td><td>Applied: new stylesheet, dark theme, motion, copy-email, teaser removal, new test suite. Problems found and fixed: D-07…D-10. Verified: 31/31 checks, axe 0 violations, contrast sweep.</td></tr>
+  </table>
+  <p class="small"><strong>Tool disclosure:</strong> Bolt.new was not available with an authenticated session in this environment. Exchanges 01–06 were run in DeepSeek Harness and exchange 07 in Claude (Anthropic, Claude Opus 5.5); the output is plain static code and does not depend on the tool. Full prompts and responses are in <span class="mono">03_AI_Evidence.pdf</span> and <span class="mono">ai_logs/</span>.</p>
+
+  <p class="kicker" style="margin-top:8mm;">Appendix C</p>
+  <h3>File inventory and licences</h3>
+  <table>
+    <tr><th style="width:30%">File / folder</th><th>Role</th><th style="width:20%">Licence</th></tr>
+    <tr><td class="mono">site/*.html, *.css, *.js</td><td>Website source</td><td>MIT (code)</td></tr>
+    <tr><td class="mono">site/assets/*.svg, og-card.png</td><td>Original illustrations</td><td>All rights reserved; no reuse without permission</td></tr>
+    <tr><td class="mono">docs/*</td><td>Report, diagrams, wireframes</td><td>Original academic work</td></tr>
+    <tr><td class="mono">tests/vendor/axe.min.js</td><td>Test-only accessibility scanner</td><td>MPL-2.0 (Deque)</td></tr>
+    <tr><td class="mono">site/assets/fonts/inter-*.woff</td><td>Self-hosted Inter subset (Latin + Cyrillic)</td><td>SIL OFL 1.1 (The Inter Project Authors)</td></tr>
+    <tr><td class="mono">translations.js</td><td>Original KZ/RU/EN copy</td><td>MIT for code; text all rights reserved</td></tr>
+  </table>
+  <p class="footnote">This report was generated from the project's own source and test artifacts on 6 December 2026. Screenshots are local-release evidence, not host screenshots. The report deliberately records partial items rather than presenting them as complete.</p>
+</section>
+
+</body>
+</html>

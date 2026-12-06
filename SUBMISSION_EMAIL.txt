@@ -1,0 +1,50 @@
+TO:      kibo.kz.contact.01@gmail.com
+SUBJECT: Software Engineering - TSIS #01 - Abu Nurbol
+
+DO NOT SEND OR CC TO: z.aldamuratov@kbtu.kz
+
+ATTACHMENTS
+  01_Report.pdf
+  02_Source.zip
+  03_AI_Evidence.pdf
+  04_Demo.txt
+
+BODY (draft)
+
+Dear Teaching Team,
+
+Please find attached my submission for Software Engineering TSIS #01.
+
+Student: Abu Nurbol
+Programme: Information Systems, 3rd year
+School: School of Information Technologies and Engineering, KBTU
+
+The package contains:
+- 01_Report.pdf — requirements, two-iteration backlog, privacy/ethics review,
+  sitemap, desktop/mobile wireframes, two Mermaid UML views, two architecture
+  decisions, traceability and test matrix, deployment evidence and reflection.
+- 02_Source.zip — complete static source, README.md, AGENTS.md, Mermaid and
+  wireframe sources, tests, AI logs and licence information.
+- 03_AI_Evidence.pdf — seven AI exchanges with evaluation.
+- 04_Demo.txt — public HTTPS preview, final commit identifier, known
+  limitations and test credentials (none required).
+
+Public preview (temporary, not the required InfinityFree host):
+https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en
+
+Final commit: 7567d5c831a1ce9c1ce74dbd964d378d3a2a8330
+
+Known limitations are stated in 04_Demo.txt and section 6 of the report,
+including the InfinityFree upload status, the photo slots that use original
+illustrations,
+and the absence of a human peer test. No passwords or private account data are
+included.
+
+Thank you for your time.
+
+Best regards,
+Abu Nurbol
+
+NOTE: This file is a ready-to-send draft. Claude did not send email or
+access any personal email account. Attach the four deliverables listed above
+and send from the student's own email address before the deadline.

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>03_AI_Evidence — Abu Nurbol</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; color:#171512; background:#fff; font-family:"Aptos","Segoe UI",Arial,sans-serif; font-size:9.1pt; line-height:1.48; }
+  h1,h2,h3,h4 { margin:0; font-weight:600; color:#141414; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:31pt; line-height:1; letter-spacing:-0.03em; }
+  h2 { font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:20pt; line-height:1.06; letter-spacing:-0.02em; }
+  h3 { font-size:11pt; margin:4mm 0 1.4mm; }
+  h4 { font-size:9.4pt; margin:3mm 0 1mm; }
+  p { margin:0 0 2.3mm; }
+  ul,ol { margin:0 0 2.4mm 0; padding-left:5mm; }
+  li { margin-bottom:0.8mm; }
+  a { color:#9e2f1c; text-decoration:none; }
+  code { font-family:"Cascadia Mono",Consolas,monospace; font-size:7.8pt; background:#f4efe4; padding:0.2mm 0.7mm; }
+  pre { background:#171512; color:#f3efe5; padding:2.6mm 3mm; overflow:hidden; white-space:pre-wrap; word-break:break-word; font-size:7.2pt; line-height:1.38; margin:2mm 0 3mm; }
+  pre code { background:none; color:inherit; padding:0; font-size:inherit; }
+  table { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:7.9pt; line-height:1.34; }
+  th,td { border:1px solid #cfc6b7; padding:1.3mm 1.6mm; vertical-align:top; text-align:left; }
+  th { background:#ede6d8; font-weight:600; }
+  tr:nth-child(even) td { background:#faf7f0; }
+  blockquote { margin:2mm 0 3mm; padding:2mm 3mm; border-left:3px solid #9e2f1c; background:#fbf1ec; }
+  .cover { page-break-after:always; min-height:258mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .cover-top { display:flex; justify-content:space-between; border-bottom:1px solid #141414; padding-bottom:4mm; }
+  .mark { width:17mm; height:17mm; border-radius:50%; background:#141414; color:#f3efe5; display:grid; place-items:center; font-family:Georgia,serif; font-size:12pt; }
+  .meta { text-align:right; font-family:"Cascadia Mono",Consolas,monospace; font-size:7pt; letter-spacing:0.08em; line-height:1.7; color:#5f584e; }
+  .kicker { font-family:"Cascadia Mono",Consolas,monospace; font-size:6.9pt; letter-spacing:0.15em; text-transform:uppercase; color:#9e2f1c; margin-bottom:2mm; }
+  .cover-main { padding:22mm 0 8mm; }
+  .accent { color:#9e2f1c; font-style:italic; }
+  .cover-sub { font-family:Georgia,serif; font-style:italic; font-size:14pt; color:#5f584e; margin-top:5mm; }
+  .cover-foot { font-family:"Cascadia Mono",Consolas,monospace; font-size:6.8pt; color:#5f584e; border-top:1px solid #cfc6b7; padding-top:3mm; display:flex; justify-content:space-between; gap:5mm; }
+  .box { border:1px solid #cfc6b7; background:#faf7f0; padding:3mm 3.5mm; margin:3mm 0; }
+  .warn { border-left:3px solid #9e2f1c; background:#fbf1ec; padding:2.6mm 3.5mm; margin:3mm 0; }
+  .exchange { page-break-before:always; }
+  .exchange-head { display:flex; gap:4mm; align-items:flex-start; border-bottom:1px solid #141414; padding-bottom:3mm; margin-bottom:4mm; }
+  .exchange-num { font-family:Georgia,serif; font-size:34pt; line-height:0.8; color:#b63a23; }
+  .md h1 { font-size:20pt; margin-bottom:2mm; }
+  .md h2 { font-size:14pt; margin:5mm 0 2mm; border-bottom:1px solid #cfc6b7; padding-bottom:1mm; }
+  .md h3 { font-size:10pt; margin:4mm 0 1.5mm; }
+  .md hr { border:0; border-top:1px solid #cfc6b7; margin:3mm 0; }
+  .small { font-size:7.7pt; color:#5f584e; }
+  .page { page-break-before:always; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-top">
+    <div class="mark">SN</div>
+    <div class="meta">KBTU · Software Engineering<br>TSIS #01 · 6 December 2026<br>Student: Abu Nurbol</div>
+  </div>
+  <div class="cover-main">
+    <p class="kicker">Deliverable 03 · AI evidence</p>
+    <h1>Prompts, responses<br><span class="accent">and what survived review.</span></h1>
+    <p class="cover-sub">Seven meaningful AI exchanges across planning, localization, accessibility, security, debugging, release QA and the iteration-3 redesign.</p>
+  </div>
+  <div>
+    <div class="box">
+      <p><strong>Tool disclosure.</strong> The assignment named Bolt.new. No authenticated Bolt.new session was available in this environment. Exchanges 01–06 were executed with the <strong>DeepSeek Harness coding agent</strong> (model: <code>deepseek-flash</code>); exchange 07, the iteration-3 redesign, was executed in <strong>Claude</strong> (Anthropic, model: <code>Claude Opus 5.5</code>). All work took place on 6 December 2026. Every prompt and response below is reproduced from that work. The delivered site is plain HTML/CSS/JS and does not depend on any of the tools.</p>
+    </div>
+    <div class="cover-foot">
+      <span>Evidence source: ai_logs/exchange-01…07</span>
+      <span>Companion to 01_Report.pdf</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">How to read this document</p>
+  <h2>Seven exchanges, one traceable loop.</h2>
+  <p>Each section reproduces the exact prompt sent and the complete response returned. The text has not been cleaned up or reconstructed. Where a finding changed the release, the change is recorded in <span class="mono">01_Report.pdf</span> section 4 (agentic review decisions) and re-verified by the browser suite.</p>
+  <table>
+    <tr><th style="width:7%">#</th><th style="width:23%">Phase</th><th style="width:26%">Tool / model</th><th>What the exchange was used for</th></tr>
+    <tr><td>01</td><td>Planning</td><td>DeepSeek Harness · deepseek-flash</td><td>Audience, IA, content risks, privacy gates, two-iteration plan.</td></tr>
+    <tr><td>02</td><td>Localization</td><td>DeepSeek Harness · deepseek-flash</td><td>Kazakh/Russian audit; 18 concrete corrections, mostly applied.</td></tr>
+    <tr><td>03</td><td>Accessibility</td><td>DeepSeek Harness · deepseek-flash</td><td>WCAG/form findings; five high-priority fixes applied and re-tested.</td></tr>
+    <tr><td>04</td><td>Security/review</td><td>DeepSeek Harness · deepseek-flash</td><td>XSS, secrets, privacy, dependability; accepted/corrected/rejected decisions.</td></tr>
+    <tr><td>05</td><td>Debugging</td><td>DeepSeek Harness · deepseek-flash</td><td>Work/gallery composition, short-viewport menu, CSS fragility.</td></tr>
+    <tr><td>06</td><td>Release QA</td><td>DeepSeek Harness · deepseek-flash</td><td>Independent first-visit review; AI proxy, explicitly not a human peer test.</td></tr>
+    <tr><td>07</td><td>Redesign (iteration 3)</td><td>Claude · Claude Opus 5.5</td><td>White/grey monochrome redesign, dark mode, motion, copy-email; new 31-check test suite.</td></tr>
+  </table>
+
+  <div class="warn">
+    <p><strong>Verification, not deference.</strong> Every accepted AI statement was checked against the code, the browser, axe-core, or the supplied brief. Two suggestions were not adopted as written: a mailto obfuscation idea was corrected because it would break the plain-link fallback, and a bundler/minifier was rejected because it contradicts the no-build static constraint. The rejected items remain in the log.</p>
+    <p class="small"><strong>Historical note:</strong> exchange 02 counted 247 keys because the dictionary still contained 11 unused entries. After that review, the unused keys were removed, leaving 236 keys per language; that was the parity state at the time of exchange 02.</p>
+    <p class="small"><strong>Post-release visual and copy update (6 December 2026):</strong> the owner supplied a portrait, now used as the circular avatar, and asked for the full visible copy to be rewritten in a professional first-person voice across Kazakh, Russian and English. The contact route is now the owner's direct address, n_abu@kbtu.kz, with Telegram and Instagram links to @kyonrb. The exchanges below are preserved as written, so earlier key counts and the original informal copy are historical rather than current.</p>
+    <p class="small"><strong>Iteration 3 (exchange 07, 6 December 2026, evening):</strong> the visual layer was rebuilt as a white/grey monochrome system with a dark mode, and the duplicated teaser rows were removed. Current state: 244 keys per language with identical key sets; 31/31 checks pass in <span class="mono">tests/run_checks.py</span>; axe-core reports 0 violations in 8 runs; a computed contrast sweep resolves the nodes axe marks “incomplete” (minimum 5.56:1 light, 6.54:1 dark). This also closes must-fix item 7 of exchange 06.</p>
+    <p class="small">Note on the transcript: harness-internal routing lines (the parent-agent/send-message footer) were removed from the reproduced prompts; no substantive instruction or response was changed. Line breaks are preserved for readability.</p>
+  </div>
+
+  <h3>Code-review evaluation summary</h3>
+  <table>
+    <tr><th style="width:17%">Decision</th><th style="width:42%">Suggestion</th><th>Reason / evidence</th></tr>
+    <tr><td>Accepted</td><td>Make scroll reveals opt-in so a missing `app.js` cannot blank the page.</td><td>Implemented `.js .reveal`; the no-JS state now shows all content. Verified by T-14 and manual no-JS run.</td></tr>
+    <tr><td>Accepted</td><td>Remove `__PORTFOLIO_TEST__` / `__lastMailto` from production.</td><td>Removed. T-11 now checks the visible success message and official contact link instead of a debug global.</td></tr>
+    <tr><td>Accepted</td><td>Add CSP and strengthen form boundaries/focus.</td><td>CSP meta added; noscript inline style moved to CSS; input border darkened; visible focus outline restored. axe re-run: 0 violations.</td></tr>
+    <tr><td>Accepted</td><td>Fix dialog naming and thumbnail accessible names.</td><td>`aria-labelledby` now owns the dialog name; thumbnail label overrides removed so the visible title/meta are part of the name.</td></tr>
+    <tr><td>Accepted</td><td>Fix the short-viewport mobile menu.</td><td>Menu now has its own `max-height` and `overflow-y:auto`; T-14b passes at 390×568.</td></tr>
+    <tr><td>Corrected</td><td>Obfuscate the public `mailto:` address in JavaScript.</td><td>Partially valid, but it breaks the no-JS/plain-link fallback and offers no meaningful protection for an institutional address. Kept visible link + subject guidance.</td></tr>
+    <tr><td>Rejected</td><td>Add a bundler/minifier build step.</td><td>Rejected: the site is already small, static text compresses well, and a build step adds supply-chain/reproducibility cost while violating the no-build deployment constraint.</td></tr>
+  </table>
+</section>
+
+
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">001</span>
+        <div><p class="kicker">Exchange 01</p><h2>Planning and architecture review</h2></div>
+      </div>
+      <div class="md"><h2 id="prompt-sent">Prompt sent</h2>
+<p>You are a senior product engineer acting as the planning reviewer for a student portfolio project. This is AI exchange 1 of 6 for the project's AI evidence log.</p>
+<p>Read the brief in this prompt and inspect only the file <code>tsis01-abu-nurbol/site/index.html</code> if it exists; do not modify any code.</p>
+<p>BRIEF:<br />
+- Student: Abu Nurbol, 3rd-year Information Systems, Kazakh-British Technical University (KBTU), School of Information Technologies and Engineering.<br />
+- Build a personal portfolio website in Kazakh, Russian, and English, deployable as pure static HTML/CSS/JS (no Node server runtime).<br />
+- Content: education; completed subjects without grades; UNT Center curator/career counselor experience; Marvel Pulse news aggregator; Unity 6 coursework; 1st place playing young Abai in school theatre/choir; FC Barcelona and FC Ordabasy Shymkent fan; Marvel comics and pencil sketching; career goal Marvel Games; personal goal return to vocals/theatre.<br />
+- Hard constraints: no GPA/grades/student ID/phone/address/passwords; no third-party student faces or classroom screenshots; theatre photo with a teacher must be cropped or permission documented; no paid hosting/domain.<br />
+- Required engineering evidence: 8 FRs, 6 NFRs, 6 user stories with Given/When/Then, two-iteration backlog, privacy inventory, sitemap, wireframes, two UML diagrams, two architecture decisions, 12+ traceability tests, peer test, deployment evidence, 400-600 word reflection.</p>
+<p>Write a concise planning review (800-1100 words) with these sections:<br />
+1. Product framing: audience, primary jobs-to-be-done, and the one thing the site must communicate.<br />
+2. Recommended information architecture and component structure for a single-page static site.<br />
+3. Requirements risks and ambiguities in the brief, especially content that cannot be verified.<br />
+4. Privacy/ethics decisions that should be made before coding.<br />
+5. A minimal two-iteration delivery plan with concrete acceptance gates.<br />
+6. Five testability recommendations for the later QA pass.</p>
+<p>Do not invent facts about Abu. Clearly mark assumptions. Do not claim to have run the site or any test. End with "Reviewer verdict" and a short list of go/no-go conditions.</p>
+<p>Write the complete response to <code>tsis01-abu-nurbol/ai_logs/exchange-01-planning.md</code> with this exact header at the top:</p>
+<h1 id="ai-exchange-01-planning-and-architecture-review">AI exchange 01 — Planning and architecture review</h1>
+<ul>
+<li>Tool: DeepSeek Harness coding agent</li>
+<li>Model: deepseek-flash</li>
+<li>Date: 2026-12-06 (Asia/Qyzylorda)</li>
+<li>Prompt: see "Prompt sent" section below</li>
+<li>Status: response used in the build; recommendations checked against the implemented site</li>
+</ul>
+<p>Then include <code>## Prompt sent</code> with this prompt reproduced verbatim, and <code>## Complete AI response</code> with your full review. Reply to me with only a one-line confirmation.</p>
+<h2 id="complete-ai-response">Complete AI response</h2>
+<h3 id="1-product-framing">1. Product framing</h3>
+<p>Three readers, three patience levels: an internship screener with 60–90 seconds between tabs; a technical interviewer who clicks when a claim looks specific enough to test; the course assessor checking the evidence list. The fandom audience matters only because it makes the page feel authored.</p>
+<p>Jobs-to-be-done: decide within one screen whether this candidate deserves a conversation; verify claims through artifacts rather than adjectives; find one legitimate contact route that exposes nothing private; understand the systems-plus-stage range without concluding he is unserious about engineering.</p>
+<p>The one thing to communicate: <strong>this is a third-year student who finishes small things and can explain every decision inside them.</strong> Every section either supplies evidence for that sentence or should be cut.</p>
+<h3 id="2-information-architecture-and-components">2. Information architecture and components</h3>
+<p>Single page, seven anchors, linear: home → about → education → experience → work → beyond → goals → contact. The inspected markup already uses this order and it is correct — identity, credential, practice, personality, direction, action. A recruiter who reads only the hero and the work grid still gets the argument.</p>
+<p>Components: sticky header (brand, nav, language switch, contact CTA, menu button); hero with one claim and two actions; a section shell (index label, <code>h2</code>, optional intro) reused seven times; card primitives for course, experience, work, gallery, goal; a process strip; a contact split (routing, privacy note, form); footer; one dialog shared by the lightbox.</p>
+<p>Two fixes. The desktop and mobile navs are separate hand-maintained lists and will drift — derive both from one array. And treat the translation dictionaries as content source of truth, with English inline as the no-JS fallback and a key-parity check that fails loudly.</p>
+<h3 id="3-requirements-risks-and-ambiguities">3. Requirements risks and ambiguities</h3>
+<p><strong>Unverifiable claims.</strong> "1st place as young Abai" has no year, level (school, district, city), award name, or organizer; as written it invites inflation or dismissal. The UNT Center role has no dates or employment type, yet is marked "Current." <strong>Assumption:</strong> role ongoing, award school-level — confirm with Abu.</p>
+<p><strong>"Completed subjects without grades."</strong> The course list reads like a programme catalogue. Which of the eight areas were completed, in progress, or self-taught is unknown; grouping by subject is a good privacy move only if each card is honest about status.</p>
+<p><strong>Theatre photo.</strong> Original vector illustrations resolve the consent problem and remove the third-party-face risk — but they also remove the most human artifact on the page. Record that trade-off in an ADR.</p>
+<p><strong>Contact route.</strong> The page publishes <code>site_3course@kbtu.kz</code> as the official channel. <strong>Assumption:</strong> the student may publish it and it is monitored. If it is a shared department inbox, "3rd-year student coordinator" misdescribes its owner.</p>
+<p><strong>No verifiable artifacts.</strong> Marvel Pulse and the Unity build have no public demo; a short recording or static case study closes the gap.</p>
+<p><strong>Scope and hosting.</strong> FRs, UML, ADRs and the reflection belong in an evidence pack, not the page. Free static hosting satisfies the constraint; deployment evidence must show the live URL and settings, not a <code>file://</code> screenshot.</p>
+<h3 id="4-privacy-and-ethics-decisions-before-coding">4. Privacy and ethics decisions before coding</h3>
+<ol>
+<li>One owner-confirmed contact route; no phone, address, or ID anywhere, including metadata and alt text.</li>
+<li>No third-party faces: original illustrations or Abu's own photo only. Any group photo needs cropping plus a dated, scoped permission note (granter, use, storage).</li>
+<li>Asset-by-asset IP audit: naming Marvel, Barcelona, or Ordabasy as fandom is fine; crests, logos, and cover art are not. The "all visuals are original" note must be true of every file.</li>
+<li>No backend, no storage — keep the <code>mailto:</code> draft and the statement that nothing is transmitted to the site.</li>
+<li>No analytics, cookies, third-party fonts, or embeds. Any future measurement must be cookieless and disclosed.</li>
+<li>UNT Center confidentiality: zero student names, cases, or screenshots.</li>
+<li>Privacy text must exist in Kazakh and Russian too, or the claim is true for only one audience.</li>
+<li>Goals stay labelled as aspirations; the Marvel Games "no affiliation" caveat stays.</li>
+</ol>
+<h3 id="5-two-iteration-delivery-plan">5. Two-iteration delivery plan</h3>
+<p><strong>Iteration 1 — credible skeleton.</strong> Content inventory in three languages; section order; contact route confirmed; asset decisions; sitemap and wireframes; 8 FRs, 6 NFRs, 6 Given/When/Then stories; privacy inventory v1; two ADRs (static trilingual architecture; illustration over photo).<br />
+Gates: G1 key parity across kk/ru/en proven by a check. G2 every claim mapped to a source note or restated as aspiration. G3 mailbox ownership confirmed. G4 privacy inventory signed off, no forbidden data class present. G5 sitemap and wireframes match the anchor list.</p>
+<p><strong>Iteration 2 — hardening and evidence.</strong> Responsive polish; keyboard behaviour for menu, lightbox, form; validation copy in all three languages; 12+ traceability tests; peer test with 3–5 people; accessibility scan; free-host deployment; screenshots.<br />
+Gates: G6 all tests pass or have a recorded, justified known-failure. G7 peer notes list tasks, outcomes, and the change made. G8 keyboard-only pass — tab order, visible focus, focus containment in the dialog, Escape, skip link. G9 no horizontal scroll or clipped text at 320/768/1440 px, Kazakh checked first. G10 the deployed URL serves readable English with JS disabled. G11 reflection at 400–600 words plus deployment evidence filed.</p>
+<h3 id="6-five-testability-recommendations">6. Five testability recommendations</h3>
+<ol>
+<li><strong>Number requirements and cite numbers in tests.</strong> "Language switch works" is untestable; "FR-3: switching to Kazakh updates every visible string and sets <code>&lt;html lang&gt;</code> to <code>kk</code>" is a case.</li>
+<li><strong>Test the translation layer as data</strong> — key parity, empty values, leftover English, placeholder consistency. An authoring-time script is enough.</li>
+<li><strong>Publish a content contract</strong> (section IDs, key naming, form field IDs) and test against it, so refactoring cannot silently invalidate the suite.</li>
+<li><strong>Set measurable NFR thresholds now</strong>: page-weight budget, LCP/CLS targets, named browsers, WCAG 2.2 AA, 320 px minimum, defined no-JS behaviour. "Fast" and "accessible" cannot pass or fail.</li>
+<li><strong>Pre-register the peer test</strong>: three tasks, success criteria, severity scale, hesitation recorded verbatim. Otherwise it becomes a compliment session with no traceability value.</li>
+</ol>
+<h3 id="reviewer-verdict">Reviewer verdict</h3>
+<p><strong>Conditional go.</strong> The single-page trilingual architecture is right, needs no build step, and the inspected markup already honours the hardest constraints: no grades, no personal contact data, no third-party faces, no trackers. Remaining risks are evidentiary, not technical.</p>
+<p><strong>Go/no-go conditions</strong><br />
+- Mailbox confirmed by its owner; no phone, address, or ID anywhere.<br />
+- Every factual claim carries a source note or is rewritten as aspiration.<br />
+- Course cards separate completed from in-progress; no grade data anywhere.<br />
+- Asset audit passes; theatre permission documented or illustration retained.<br />
+- kk/ru/en key parity proven by a check, not by eye.<br />
+- 12+ tests with recorded results, peer notes, and a live free-host URL.<br />
+- Reflection present and within 400–600 words.</p></div>
+    </section>
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">002</span>
+        <div><p class="kicker">Exchange 02</p><h2>Kazakh / Russian localization audit</h2></div>
+      </div>
+      <div class="md"><h2 id="prompt-sent">Prompt sent</h2>
+<p>You are a trilingual editor and localization QA reviewer (Kazakh, Russian, English). This is AI exchange 2 of 6 for a student portfolio project's AI evidence log.</p>
+<p>Read <code>tsis01-abu-nurbol/site/translations.js</code> and <code>tsis01-abu-nurbol/site/index.html</code>. Do not modify any files. Audit the Kazakh and Russian versions against the English source.</p>
+<p>Focus on:<br />
+- natural, idiomatic Kazakh and Russian rather than literal machine translation;<br />
+- consistent terminology for "Information Systems", "School of Information Technologies and Engineering", "coursework", "internship", "career counselor", "lightbox", "privacy";<br />
+- any untranslated English left in a user-facing string, or strings whose meaning drifted;<br />
+- grammar, case government, typos, and awkward word order;<br />
+- register: professional but warm, first-person portfolio voice;<br />
+- whether Kazakh and Russian punctuation/quotation marks are used consistently;<br />
+- any UI string that would overflow or read badly on a 390px mobile screen.</p>
+<p>Write a precise review (900-1300 words) with:<br />
+1. Verdict and overall quality score for each language (1-5).<br />
+2. A table of at least 12 concrete issues: key, current text, problem, recommended replacement. Include exact keys from translations.js.<br />
+3. A shorter list of things that are already good and should not be changed.<br />
+4. Any remaining English fallback or placeholder text.<br />
+5. A final recommendation: ship, ship with fixes, or block.</p>
+<p>Do not rewrite the entire file. Do not invent new personal facts. Clearly separate objective errors from stylistic preferences.</p>
+<p>Write the complete response to <code>tsis01-abu-nurbol/ai_logs/exchange-02-localization.md</code> with this exact header:</p>
+<h1 id="ai-exchange-02-kazakhrussian-localization-audit">AI exchange 02 — Kazakh/Russian localization audit</h1>
+<ul>
+<li>Tool: DeepSeek Harness coding agent</li>
+<li>Model: deepseek-flash</li>
+<li>Date: 2026-12-06 (Asia/Qyzylorda)</li>
+<li>Prompt: see "Prompt sent" section below</li>
+<li>Status: findings reviewed; accepted corrections applied by the student/agent</li>
+</ul>
+<p>Then include <code>## Prompt sent</code> with this prompt verbatim and <code>## Complete AI response</code> with your full review. Reply to me with only a one-line confirmation.</p>
+<h2 id="complete-ai-response">Complete AI response</h2>
+<h3 id="1-verdict-and-scores">1. Verdict and scores</h3>
+<p><strong>Russian 4/5. Kazakh 3/5. Verdict: ship with fixes; nothing is a blocker.</strong></p>
+<p>Both languages are complete, readable, and clearly written by someone who read the English rather than pasting it into a translator. The long paragraphs — <code>about.p2</code>, <code>work.intro</code>, <code>exp.unt.body</code> — are idiomatic, and the register (first person, warm, never bureaucratic) is right.</p>
+<p>The defects cluster. Russian loses points for heading calques (<code>work.title</code>, <code>about.title</code>) and Latin words left mid-sentence. Kazakh loses more: grammar errors survive, a claim is dropped, and the false friend <code>жоба</code> recurs three times. A native reader catches these in ten seconds.</p>
+<p>I inspected the files only — no render, no test run. A programmatic comparison found <strong>247 keys in each of <code>en</code>, <code>ru</code>, <code>kk</code>, with zero missing or duplicated</strong>. That belongs in the evidence log.</p>
+<h3 id="2-issues">2. Issues</h3>
+<p><code>Error</code> = objective (grammar, meaning, untranslated text). <code>Style</code> = defensible preference.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Key</th>
+<th>Current text</th>
+<th>Class</th>
+<th>Problem</th>
+<th>Recommended replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>hero.lead</code> (kk)</td>
+<td>"…адамдардың <strong>онымен</strong> қалай жұмыс істейтінін зерттеймін…"</td>
+<td>Error</td>
+<td><code>бағдарламалар</code> is plural, <code>онымен</code> singular. Russian gets it right ("с ними").</td>
+<td>"…адамдардың <strong>олармен</strong> қалай жұмыс істейтінін…"</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>work.title</code> (ru / kk)</td>
+<td>"Небольшие <strong>сборки</strong> с реальными ограничениями." / "…шағын <strong>құрылымдар</strong>."</td>
+<td>Error</td>
+<td>Both mistranslate "builds": ru <code>сборка</code> = assembly/artifact, kk <code>құрылым</code> = structure.</td>
+<td>ru: "Небольшие <strong>проекты</strong> в реальных ограничениях." kk: "…шағын <strong>жобалар</strong>."</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>work.process3.body</code> (kk)</td>
+<td>"<strong>Тек</strong> ұнамсыз пиксельді <strong>емес</strong>, кідірген сәтті түзету."</td>
+<td>Error</td>
+<td>Kazakh needs <code>тек … ғана емес</code>; without <code>ғана</code> the negation reads "not the pixel".</td>
+<td>"Тек көзге түскен пиксельді <strong>ғана емес</strong>, адам кідірген сәтті түзету."</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>contact.privacyBody</code>, <code>form.note</code> (kk)</td>
+<td>"…пошта қолданбасында <strong>жоба</strong> ашады."</td>
+<td>Error</td>
+<td><code>жоба</code> alone = "project"; a mail draft is <code>хаттың жобасы</code>. The privacy note says the form opens a project.</td>
+<td>"…пошта қолданбасында <strong>хаттың жобасын</strong> ашады."</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>form.success</code> (kk)</td>
+<td>"ҚБТУ-дың 3-курс координаторына арналған <strong>жобамен</strong> пошта қолданбасы ашылуы керек."</td>
+<td>Error</td>
+<td>Inverted order; instrumental <code>жобамен</code>; label disagrees with <code>contact.emailLabel</code>.</td>
+<td>"Пошта қолданбасында ҚБТУ-дың 3-курс студенттерінің координаторына арналған хаттың жобасы ашылуы керек."</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>edu.kbtu.degree</code> (ru / kk)</td>
+<td>"Бакалавриат по информационным системам" / "…бакалавриаты"</td>
+<td>Error</td>
+<td>Names the programme, not the degree ("BSc").</td>
+<td>ru: "Бакалавр информационных систем"; kk: "Ақпараттық жүйелер бакалавры"</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>exp.unity.b3</code> (kk)</td>
+<td>"<strong>Құрылымды</strong> және көлемге қатысты ымыраларды құжаттадым."</td>
+<td>Error</td>
+<td>"the build" → <code>құрылым</code> ("structure"), same slip as #2.</td>
+<td>"<strong>Жинақтауды</strong> және көлемге қатысты ымыраларды құжаттадым."</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>edu.high.body</code> (ru / kk)</td>
+<td>"…и <strong>раскрывает</strong> личный идентификатор…" / "…<strong>жария етеді</strong>."</td>
+<td>Error</td>
+<td>English is conditional ("<strong>would</strong> publish"); both state it as fact, changing the ethics claim. ru also needs "мало что добавляет".</td>
+<td>ru: "…мало что добавляет… и <strong>раскрыло бы</strong> персональные данные…" kk: "…<strong>жария ететін еді</strong>."</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>edu.courses.label</code> (ru / kk)</td>
+<td>"<strong>Избранные</strong> пройденные дисциплины" / "<strong>Таңдаулы</strong> өтілген пәндер"</td>
+<td>Error</td>
+<td>In academic usage <code>избранные</code>/<code>таңдаулы</code> mean <strong>elective</strong>. English "selected" = a selection of.</td>
+<td>ru: "Пройденные дисциплины (выборка)"; kk: "Өтілген пәндердің іріктемесі"</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>work.p2.note</code>, <code>goals.career.b1</code> (ru)</td>
+<td>"Публичной <strong>playable</strong>-версии…" / "…в <strong>gameplay</strong>- или UI-инженерии."</td>
+<td>Error</td>
+<td>Untranslated English glued to Russian endings.</td>
+<td>"…<strong>сборки для запуска</strong>…" / "…в <strong>геймплей</strong>- или UI-инженерии."</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>contact.links</code> (ru / kk)</td>
+<td>"Контакты школы <strong>IT</strong> и инженерии" / "<strong>IT</strong> және инженерия мектебінің…"</td>
+<td>Error</td>
+<td>Named three ways across <code>edu.kbtu.meta</code>, <code>hero.cardMeta1Value</code>, here; "IT" untranslated.</td>
+<td>ru: "Контакты Школы информационных технологий и инженерии"; kk: "Ақпараттық технологиялар және инженерия мектебінің байланыстары"</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>hero.status</code> (+ <code>about.side3Value</code>, <code>contact.body</code>) (kk)</td>
+<td>"<strong>Тәжірибеге</strong> ашық"</td>
+<td>Error</td>
+<td><code>тәжірибе</code> = experience <strong>and</strong> internship, while <code>nav.experience</code> is already "Тәжірибе". Reads "open to experience".</td>
+<td>"<strong>Тағылымдамаға</strong> ашық"; "алғашқы <strong>тағылымдама</strong>"</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>nav.beyond</code> (kk)</td>
+<td>"<strong>Хобби</strong>"</td>
+<td>Error</td>
+<td>Narrows the section and contradicts its own label "Экраннан тыс".</td>
+<td>"Экраннан тыс"</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>work.p2.body</code> (kk)</td>
+<td>"Unity 6-дағы шағын сахна: ортаны құру…"</td>
+<td>Error</td>
+<td>Drops "built <strong>to understand the full loop</strong>" — the sentence's purpose.</td>
+<td>"Unity 6-дағы <strong>толық циклді түсіну үшін жасалған</strong> шағын сахна: …"</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>work.process2.body</code> (ru)</td>
+<td>"Слабая структура <strong>не спасётся</strong> цветом."</td>
+<td>Error</td>
+<td>Reflexive calque; needs an active clause.</td>
+<td>"Если структура слабая, <strong>цвет её не спасёт</strong>."</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>exp.unt.b3</code> (kk)</td>
+<td>"Қарым-қатынасты айқын, <strong>құпия</strong> және құрметпен ұстау."</td>
+<td>Error</td>
+<td><code>құпия</code> = secret; confidentiality as practice is <code>құпиялылық</code>.</td>
+<td>"…айқын әрі құрметпен ұстап, <strong>құпиялылықты сақтау</strong>."</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>about.side1</code> (kk)</td>
+<td>"<strong>Оқып жүрмін</strong>"</td>
+<td>Error</td>
+<td>Same verb as <code>about.side2</code> "Оқимын"; the pair stops contrasting.</td>
+<td>"<strong>Үйреніп жүрмін</strong>"</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>contact.emailLabel</code> (kk)</td>
+<td>"ҚБТУ · 3-курс студенттерінің координаторы"</td>
+<td>Error</td>
+<td>43 tracked uppercase characters in <code>.mini-label</code>; wraps mid-phrase at 390px and disagrees with <code>form.success</code>.</td>
+<td>"ҚБТУ · 3-курс координаторы"</td>
+</tr>
+</tbody>
+</table>
+<p>Two style items I would not block on: <code>about.title</code> (ru "с <strong>инстинктами</strong>…" → "с <strong>чутьём</strong>…"; kk "<strong>Театр баласының</strong> түйсігі бар <strong>инженер</strong>" — not a Kazakh collocation, and "builder" became "engineer"), and <code>work.p1.tag1</code> ru "Vanilla JS" beside "на чистом JavaScript" in the same card.</p>
+<h3 id="3-already-good-leave-alone">3. Already good — leave alone</h3>
+<ul>
+<li><strong>Key parity</strong>: 247/247/247, no gaps or duplicates. Keep the parity check in the test suite.</li>
+<li><strong>Russian prose</strong>: <code>about.p2</code>, <code>work.intro</code> ("Лучше закончить скромный проект…"), <code>exp.unt.body</code>. Native-quality.</li>
+<li><strong>Kazakh <code>work.intro</code></strong>: "Қорғай алмайтын әдемі макетті көрсеткенше…" — the best sentence in the file.</li>
+<li><strong>Punctuation and numbers</strong>: «» only in both languages, never straight quotes; em dashes correct ("…первое место, — этот опыт…"); ё consistent; kk hyphenated ordinals (<code>3-курс</code>, <code>1-орын</code>) and ru "3 курс" each internally consistent.</li>
+<li><strong>"Information Systems"</strong> holds everywhere: ru "Информационные системы", kk "Ақпараттық жүйелер" (<code>meta.title</code>, <code>brand.role</code>, <code>hero.cardSub</code>).</li>
+<li><strong>Accessibility strings translated</strong>: <code>lightbox.*</code>, <code>nav.open/close</code>, <code>external</code>, every <code>*.alt</code> and <code>*.open</code> — usually the first thing left in English.</li>
+</ul>
+<h3 id="4-english-fallback-and-placeholders">4. English fallback and placeholders</h3>
+<ol>
+<li><strong>"View ↗" ×5</strong> in <code>index.html</code> gallery overlays — hardcoded, never localized; kk/ru visitors see English on every card. Needs a key.</li>
+<li><strong><code>&lt;noscript&gt;</code> paragraph</strong> — English-only. Honest, since language switching needs JS, but document it as intentional.</li>
+<li><strong>Latin terms</strong>: keep <code>Vanilla JS</code>, <code>Unity 6</code>, <code>C#</code>, <code>UI</code>, <code>GPA</code>, <code>ID</code>; fix <code>playable</code>, <code>gameplay</code> (#10), <code>IT</code> (#11), <code>cookie</code> in <code>footer.note</code> (→ "cookie-файлы" / "cookie файлдары").</li>
+<li><strong>Dead keys</strong>: <code>contact.direct</code>, <code>contact.location</code>, <code>form.required</code>, <code>lang.short.*</code>. <code>form.required</code> implies a "required" marker that was never wired — use it or drop it. No placeholder or TODO text exists.</li>
+</ol>
+<h3 id="5-mobile-at-390px">5. Mobile at 390px</h3>
+<p>Only <code>contact.emailLabel</code> (kk) is a real risk: uppercase Cyrillic in tracked mono at ~300px against ~326px of card width breaks mid-phrase. <code>exp.unt.meta</code>, <code>gallery.*.meta</code>, <code>hero.eyebrow</code> and the <code>about.stat*.label</code> strings survive because they wrap in flexible grids at 0.53–0.6rem. <code>hero.line3</code> is longer in both target languages and takes an extra line inside the 11ch-capped <code>.hero-line-small</code>; shorten it if the hero reads tall.</p>
+<h3 id="6-recommendation">6. Recommendation</h3>
+<p><strong>Ship with fixes.</strong> Fix first #1, #4, #5, #16, #17 — grammar and ambiguity a native reader will catch. Then #12 and #2/#7 — the internship term and the "builds" mistranslation that recurs three times. Then #8, #9, #14 (meaning), #11, #13 (consistency), #3, #15 (idiom), and last #18 plus the five hardcoded "View ↗" labels. The Russian set (#6, #9, #10, #15) is polish, not repair.</p>
+<p>Do not re-translate the file: most fixes are single-token substitutions, and the paragraphs carrying the portfolio's voice are already its best localization work.</p></div>
+    </section>
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">003</span>
+        <div><p class="kicker">Exchange 03</p><h2>Accessibility and form-validation audit</h2></div>
+      </div>
+      <div class="md"><h2 id="prompt-sent">Prompt sent</h2>
+<p>You are a WCAG 2.1 AA accessibility reviewer and front-end QA engineer. This is AI exchange 3 of 6 for a student portfolio project's AI evidence log.</p>
+<p>Read these files only; do not modify them:<br />
+- <code>tsis01-abu-nurbol/site/index.html</code><br />
+- <code>tsis01-abu-nurbol/site/styles.css</code><br />
+- <code>tsis01-abu-nurbol/site/app.js</code></p>
+<p>Audit the implementation for:<br />
+1. Semantic structure and landmarks; heading order; skip link; language attributes.<br />
+2. Keyboard access: navigation, mobile menu, lightbox focus trap/restore, language switch, form.<br />
+3. ARIA correctness: labels, pressed state, dialog, live regions, aria-invalid/describedby, hidden content.<br />
+4. Form validation: empty/invalid/valid states, localized messages, focus management, mailto fallback, no data transmission.<br />
+5. Contrast, motion/reduced-motion, touch target sizes, zoom/reflow, and mobile layout at 390px.<br />
+6. Any mismatch between visible text, alt text, and accessible names.</p>
+<p>Write a review (900-1300 words) with:<br />
+- a prioritized findings table (Critical / High / Medium / Low) with exact selectors or line references, why it matters, and a concrete fix;<br />
+- at least 8 findings, but do not invent issues just to hit a count — mark anything you are unsure about as "needs runtime verification";<br />
+- a short list of strengths;<br />
+- a clear statement of what can only be verified in a browser;<br />
+- a final accessibility verdict.</p>
+<p>Do not claim to have run axe, a browser, or any automated test. This is a static code review.</p>
+<p>Write the complete response to <code>tsis01-abu-nurbol/ai_logs/exchange-03-accessibility.md</code> with this exact header:</p>
+<h1 id="ai-exchange-03-accessibility-and-form-validation-audit">AI exchange 03 — Accessibility and form-validation audit</h1>
+<ul>
+<li>Tool: DeepSeek Harness coding agent</li>
+<li>Model: deepseek-flash</li>
+<li>Date: 2026-12-06 (Asia/Qyzylorda)</li>
+<li>Prompt: see "Prompt sent" section below</li>
+<li>Status: findings triaged; runtime checks completed separately with axe-core and Playwright</li>
+</ul>
+<p>Then include <code>## Prompt sent</code> with this prompt verbatim and <code>## Complete AI response</code> with your full review.</p>
+<h2 id="complete-ai-response">Complete AI response</h2>
+<p><strong>Method.</strong> I read the three files and traced the code by hand. I did not load the page, run axe, Playwright or Lighthouse, or inspect <code>translations.js</code> (not in scope). Everything below is static inference; rendering- or announcement-dependent claims are marked <strong>needs runtime verification</strong>. The header's axe/Playwright line refers to checks the author ran separately, not to this review.</p>
+<p><strong>No Critical findings.</strong> Nothing blocks a core task for every user; the five High items are real AA failures, all small fixes.</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Finding (selector / line)</th>
+<th>Why it matters</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>Placeholder hint at 2.67:1 — <code>styles.css:882</code> (<code>#a59c8e</code> on <code>#fffdf8</code>); inputs <code>:872–880</code></td>
+<td>1.4.3 needs 4.5:1; the name/subject/message hints are unreadable for low vision and vanish on typing</td>
+<td>Darken to <code>#6b6357</code>; add a persistent hint via <code>aria-describedby</code></td>
+</tr>
+<tr>
+<td>High</td>
+<td>Field boundary 1.60:1, fill 1.13:1 — <code>styles.css:874–875</code>; <code>--line</code> <code>:12</code>, <code>--white</code> <code>:19</code></td>
+<td>1.4.11 needs 3:1; the inputs read as blank space rather than editable controls</td>
+<td>Border ≥3:1 (<code>#8a8172</code>) or a contrasting inset rule</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Thumbnail names replace visible overlay text — <code>index.html:354–373</code>; label <code>:354</code> vs visible <code>:356</code></td>
+<td>2.5.3: "View" and the meta line are missing from the name, so speech input cannot match what is seen; the KK/RU name may omit the title (<strong>needs runtime verification</strong>)</td>
+<td><code>aria-labelledby</code> on the meta/title spans plus an "opens viewer" suffix</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Dialog name overridden — <code>index.html:494</code> (<code>aria-labelledby</code>) vs <code>app.js:291</code> (<code>aria-label</code>)</td>
+<td><code>aria-label</code> wins, so the dialog is announced as "Image viewer", not the visible <code>&lt;h3&gt;</code> (4.1.2, 2.4.6)</td>
+<td>Remove the <code>aria-label</code> line; localise only the <code>&lt;h3&gt;</code></td>
+</tr>
+<tr>
+<td>High</td>
+<td>Menu label stale after a language switch — <code>index.html:51</code>; <code>app.js:139–141</code> re-applies <code>nav.open</code>, while only <code>:183</code> sets <code>nav.close</code></td>
+<td><code>aria-expanded="true"</code> paired with "Open menu" contradicts the state (4.1.2)</td>
+<td>Centralise the label choice in <code>setMenu()</code> and <code>applyLanguage()</code></td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Input focus ring suppressed — <code>styles.css:883</code> (<code>outline: none</code>) overrides <code>:74–77</code></td>
+<td>Only a 1px border change remains, weaker than the rest of the site (2.4.7 consistency)</td>
+<td>Restore the ring with <code>:focus-visible</code>; keep the shadow additive</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Heading skip — <code>index.html:335–342</code>: "How I work" is a <code>&lt;p class="mini-label"&gt;</code>, items are <code>&lt;h4&gt;</code></td>
+<td>h3→h4 with no owning h3; the group has no heading (1.3.1 / 2.4.6)</td>
+<td>Make "How I work" an <code>&lt;h3&gt;</code> styled like the label</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Counter hidden, focus jumps — <code>index.html:505</code> (<code>aria-hidden</code>); <code>app.js:326</code></td>
+<td>"3 / 7" is never announced and each step loses the pressed arrow (2.4.3)</td>
+<td>Expose the counter as text or a live region; keep focus on the arrow</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Background not contained — <code>app.js:302</code>; backdrop <code>&lt;div&gt;</code> at <code>:495</code></td>
+<td><code>aria-modal</code> is unenforced; the loop at <code>app.js:353–364</code> fires only on first/last; backdrop is mouse-only</td>
+<td><code>inert</code> on header/main/footer; backdrop as a button or <code>aria-hidden</code></td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Reveal fails closed — <code>styles.css:965</code>, <code>app.js:245–258</code></td>
+<td>A JS error leaves content at <code>opacity: 0</code>, invisible on screen but still read by AT (1.3.1)</td>
+<td>Gate on a <code>.js</code> class, or start visible</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Premature validation, unstated required — <code>app.js:441</code>; <code>index.html:443–462</code></td>
+<td>Untouched fields turn red while tabbing; 3.3.2 wants a visible required cue</td>
+<td>Validate on submit, then on input; add a required note</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Language buttons ~25×30 px — <code>styles.css:192–204</code>, <code>:1015</code>, <code>:1051</code></td>
+<td>No target-size SC in 2.1 AA (2.5.5 AAA, 2.5.8 is 2.2), so advisory — but three tiny targets mistap</td>
+<td>44×44 px minimum, or move the switch into the menu</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Decorative numbers — <code>index.html:202</code>, <code>:223</code>, <code>:338</code></td>
+<td>Stray "01/02/03" is read before each heading</td>
+<td><code>aria-hidden="true"</code> on the number spans</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Duplicate nav names — <code>index.html:30</code> and <code>:58</code></td>
+<td>Two "Primary navigation" landmarks are indistinguishable (1.3.1)</td>
+<td>"Primary" / "Mobile"</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>One <code>is-locked</code> class for two overlays — <code>app.js:185</code>, <code>:302</code>, <code>:312</code></td>
+<td>Closing the lightbox unlocks scrolling under a still-open menu</td>
+<td>Overlay count, or separate lock classes</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Test hooks and dead code — <code>app.js:481–484</code>, <code>:319–327</code></td>
+<td><code>__PORTFOLIO_TEST__</code> disables submit; <code>__lastMailto</code> exposes the typed name and email to page scripts; the step block is a no-op</td>
+<td>Remove, or guard behind a build flag</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Structure, keyboard and ARIA.</strong> The skeleton is solid: one <code>&lt;main id="main"&gt;</code>, one <code>&lt;h1&gt;</code>, real <code>&lt;header&gt;</code>/<code>&lt;nav&gt;</code>/<code>&lt;footer&gt;</code>, and every <code>&lt;section&gt;</code> named by <code>aria-labelledby</code> (<code>:72</code>, <code>:139</code>, <code>:171</code>, <code>:215</code>, <code>:281</code>, <code>:346</code>, <code>:381</code>, <code>:413</code>). <code>&lt;html lang="en"&gt;</code> is correct at rest, the switch updates <code>root.lang</code> (<code>app.js:129</code>), and each language button carries its own <code>lang</code> (<code>:41–43</code>). Tab order follows visual order, the skip link is first (<code>:18</code>), the menu opens onto its first link and restores focus on Escape (<code>app.js:186–201</code>), and the lightbox handles Escape, arrows, Tab cycling and restore (<code>app.js:294–317</code>). Caveats: <code>#main</code> is not focusable, so the skip link relies on the browser's sequential-focus starting point (<strong>needs runtime verification</strong>; <code>tabindex="-1"</code> makes it deterministic), and the trap cannot recover if focus is already outside. <code>aria-pressed</code> is consistent, <code>aria-invalid</code> is toggled correctly (<code>app.js:404–409</code>), and every input has a <code>&lt;label for&gt;</code> plus <code>aria-describedby</code>. Four polite error regions fire alongside a <code>role="alert"</code> summary, which may double-announce (<strong>needs runtime verification</strong>).</p>
+<p><strong>Form validation.</strong> Empty, invalid and valid branches exist: <code>form.err.*</code>, <code>form.err.emailInvalid</code>, then a composed <code>mailto:</code> with encoded subject and body plus a <code>role="status"</code> confirmation (<code>app.js:418–485</code>). No <code>action</code>, no <code>fetch</code>, no storage, and <code>preventDefault()</code> runs first, so the "nothing is transmitted" claim holds statically. Focus moves to the first invalid field (<code>:454–455</code>). Risks: the summary is populated before it is unhidden (<strong>needs runtime verification</strong>); a missing translation key renders raw, since <code>t()</code> returns it (<code>app.js:93–94</code>); and the success message claims a draft opened even with no mail client.</p>
+<p><strong>Contrast, motion, mobile.</strong> Most pairs pass: <code>--muted</code> on paper 5.84:1, <code>--red</code> on paper 5.05:1, paper on ink 16.04:1, <code>#e9a58f</code> on ink 8.99:1, white on the red button 5.71:1, error text on its tint 7.49:1. Only the placeholder and field boundary fail. The reduced-motion block (<code>styles.css:968–972</code>) is the strongest part of the stylesheet: it neutralises all animation and transition, forces <code>.reveal</code> visible, and disables smooth scrolling. The looping ticker is <code>aria-hidden</code> (<code>:122</code>), so it adds no noise. At 390 px everything reflows to one column; <code>overflow-x: clip</code> (<code>:60</code>) hides rather than reveals overflow, so the long contact email and the <code>96vw</code> panel inside <code>1rem</code> padding are the spots to check for clipping (<strong>needs runtime verification</strong>).</p>
+<p><strong>Strengths.</strong> Real focus management and restoration to the exact thumbnail; per-field <code>aria-describedby</code> plus a summary alert; a comprehensive reduced-motion block; a single, well-labelled landmark structure; localised <code>alt</code>, <code>aria-label</code>, <code>title</code> and meta description through one <code>data-i18n-*</code> layer (<code>app.js:131–149</code>); no autoplay, trackers or data transmission; and a visible focus style on links and buttons outside the form.</p>
+<p><strong>What only a browser can confirm.</strong> (1) Whether the skip link moves keyboard focus or just the scroll position. (2) The computed name of a dialog carrying both <code>aria-labelledby</code> and <code>aria-label</code>. (3) Announcement order and duplication between the polite regions and the <code>role="alert"</code> summary. (4) Real contrast over the gallery gradient, where 0.72-opacity cream sits on 0.82-opacity black over variable artwork. (5) Whether the <code>offsetParent !== null</code> filter keeps every control reachable under <code>position: fixed</code>. (6) 390 px reflow, the <code>96vw</code> panel, and whether <code>overflow-x: clip</code> masks a genuine overflow. (7) Whether the mailto handoff launches a client or silently fails. (8) Translation-key coverage in <code>translations.js</code>.</p>
+<p><strong>Verdict.</strong> Unusually thoughtful student work — the focus handling, labelling discipline and reduced-motion support beat most commercial portfolios — but <strong>not yet WCAG 2.1 AA conformant</strong> on static evidence. The blockers are 1.4.3 (placeholder), 1.4.11 (field boundary), 2.5.3 (thumbnail labels), 4.1.2 (dialog name and menu state) and 2.4.7 consistency in the form. Each is a few lines; once fixed, plus <code>inert</code> on the background and a real heading for "How I work", an AA claim would be defensible subject to the browser checks above.</p></div>
+    </section>
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">004</span>
+        <div><p class="kicker">Exchange 04</p><h2>Agentic code and security review</h2></div>
+      </div>
+      <div class="md"><h2 id="prompt-sent">Prompt sent</h2>
+<p>You are a senior software engineer and security auditor. This is AI exchange 4 of 6 for a student portfolio project's AI evidence log.</p>
+<p>Read the entire static site:<br />
+- <code>tsis01-abu-nurbol/site/index.html</code><br />
+- <code>tsis01-abu-nurbol/site/styles.css</code><br />
+- <code>tsis01-abu-nurbol/site/translations.js</code><br />
+- <code>tsis01-abu-nurbol/site/app.js</code><br />
+Do not modify any files.</p>
+<p>Review against these requirements:<br />
+- Pure static hosting (no server runtime), HTTPS-ready, no secrets or credentials in source.<br />
+- XSS safety: no untrusted HTML injection, no eval, no document.write, no unsafe URL construction.<br />
+- Privacy: no GPA/grades/student ID/phone/home address/passwords; no third-party trackers; contact form does not transmit or store data; language preference is the only local storage.<br />
+- Dependability: graceful degradation, broken-link risk, image failure behavior, mailto fallback, localStorage exceptions.<br />
+- Maintainability: separation of content/presentation/behaviour, translation key coverage, dead code, naming, duplication, CSS structure.<br />
+- Performance: static assets, render-blocking resources, font strategy, animation cost.<br />
+- Supply chain: external resources, licenses, third-party code.</p>
+<p>Write a review (1000-1400 words) with:<br />
+1. Executive verdict and risk rating.<br />
+2. Findings table with severity, evidence (file/selector/line), impact, and recommendation. Include at least 6 findings across security, privacy, dependability, performance, and maintainability.<br />
+3. At least 3 accepted suggestions (ones that should definitely be implemented), 1 suggestion that is plausible but needs correction/nuance, and 1 suggestion that should be rejected with technical reasoning. This mirrors the assignment's agentic-review requirement.<br />
+4. A secrets/dependency inventory.<br />
+5. Residual risks and a go/no-go recommendation for a free static host.</p>
+<p>Do not claim to have run scanners, a browser, or tests. Do not invent exposure of secrets. Clearly label assumptions.</p>
+<p>Write the complete response to <code>tsis01-abu-nurbol/ai_logs/exchange-04-security-review.md</code> with this exact header:</p>
+<h1 id="ai-exchange-04-agentic-code-and-security-review">AI exchange 04 — Agentic code and security review</h1>
+<ul>
+<li>Tool: DeepSeek Harness coding agent</li>
+<li>Model: deepseek-flash</li>
+<li>Date: 2026-12-06 (Asia/Qyzylorda)</li>
+<li>Prompt: see "Prompt sent" section below</li>
+<li>Status: findings verified manually; accepted/corrected/rejected decisions documented in the report</li>
+</ul>
+<p>Then include <code>## Prompt sent</code> with this prompt verbatim and <code>## Complete AI response</code> with your full review. Reply to me with only a one-line confirmation.</p>
+<p>Current runtime context. This snapshot supersedes earlier runtime-context snapshots.</p>
+<p>Current working directory: "C:\Users\abunu\Documents\deepseek-harness\default-workspace".</p>
+<p>Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.</p>
+<p>Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set <code>sandbox_permissions</code>).</p>
+<p>Delegation depth for <code>subagent_fork</code>: current 1, maximum 1, remaining levels 0. Do not call <code>subagent_fork</code> at this depth; carry out the work directly.</p>
+<p>You are a delegated subagent: your permission scope was fixed when you were started and cannot be widened from inside this session — operations that require approval are rejected automatically. When the task needs access beyond that scope, do not retry the denied operation; state the limitation in your reply so the delegating agent can handle it.</p>
+<p>Delegation depth for <code>subagent</code>: current 1, maximum 1, remaining levels 0. Do not call <code>subagent</code> at this depth; carry out the work directly.</p>
+<p>Current DeepSeek Harness implementation checkout: "C:\Users\abunu\AppData\Local\Programs\DeepSeek Harness\resources\app.asar\dsh\".</p>
+<p>Current DeepSeek Harness Web GUI URL: "http://127.0.0.1:50079".</p>
+<h2 id="complete-ai-response">Complete AI response</h2>
+<h3 id="1-executive-verdict">1. Executive verdict</h3>
+<p><strong>Overall risk: Low.</strong> Four deployed files, no build step, no runtime dependency, no post-load network request, no cookie, no analytics, no external font, and one <code>localStorage</code> key (<code>sn-portfolio-lang</code>, app.js:13). The XSS surface is small by construction: every dynamic write uses <code>textContent</code> or <code>setAttribute</code> on values from a first-party translation bundle plus a hard-coded image array; there is no <code>innerHTML</code>, <code>eval</code>, <code>new Function</code>, <code>document.write</code>, or string-built URL except the <code>mailto:</code> draft, which is <code>encodeURIComponent</code>-encoded (app.js:474). No secrets. The privacy claims hold: no GPA, grades, transcript, student ID, phone, or street address appears in any locale.</p>
+<p>Three gaps keep it from clean: the page is mostly invisible without JavaScript; a test backdoor ships to production and retains the visitor's composed message in a global; social previews and security headers are unconfigured. None is remotely exploitable, and all are cheap. <strong>Rating: Low, with three must-fixes.</strong></p>
+<p>Scope: I read the four files and listed <code>site/assets</code>; I did not run a browser, scanner, or tests, and did not serve the site. Host, mailbox ownership, and live headers are <strong>assumptions</strong>, flagged where they matter.</p>
+<h3 id="2-findings">2. Findings</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Severity</th>
+<th>Area</th>
+<th>Evidence (file:line)</th>
+<th>Impact</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><strong>High</strong></td>
+<td>Dependability</td>
+<td><code>styles.css:965</code> <code>.reveal { opacity: 0 }</code>, no <code>.js</code>/<code>.no-js</code> guard; <code>index.html:512-514</code> noscript claims English text stays readable</td>
+<td>JS blocked, broken, slow, or 404 blanks every section below the hero, and print output too; the noscript promise is false</td>
+<td>Visible by default; add <code>documentElement.classList.add('js')</code> inline in <code>&lt;head&gt;</code>; scope the rule to <code>.js .reveal</code>; add a print override</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Medium</td>
+<td>Privacy</td>
+<td><code>app.js:483-484</code> <code>window.__lastMailto</code> and the <code>__PORTFOLIO_TEST__</code> branch</td>
+<td>Composed name/email/message sit in a page global readable by extensions and console; a stray global silently skips the mailto handoff</td>
+<td>Delete both; stub <code>window.location</code> in the test harness</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Medium</td>
+<td>Performance / sharing</td>
+<td><code>index.html:13</code> relative <code>og:image</code>; no <code>og:url</code>, <code>twitter:card</code>, or dimensions</td>
+<td>Scrapers need absolute URLs, so previews return blank — losing the main share path for a portfolio (the 50 KB asset exists)</td>
+<td>Absolute HTTPS URLs at deploy; add dimensions and <code>summary_large_image</code></td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Medium</td>
+<td>Security</td>
+<td>No CSP, <code>nosniff</code>, or <code>Referrer-Policy</code>; no <code>_headers</code> config; inline <code>style</code> at <code>index.html:513</code></td>
+<td>Host defaults leave clickjacking, MIME sniffing, and referrer leakage open on a page that could carry a strict CSP nearly for free</td>
+<td>Ship <code>_headers</code>: <code>default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'</code>, plus nosniff, referrer policy, HSTS. Move the inline style into CSS first</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Medium</td>
+<td>Dependability</td>
+<td><code>index.html:424</code> deep <code>/en/schools/...</code> KBTU contacts URL</td>
+<td>Highest rot risk on the page: a 404 on the only official outbound link, and <code>/en/</code> is wrong for RU/KK readers</td>
+<td>Re-verify at release; prefer a stable school root; keep <code>mailto:</code> primary</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Low</td>
+<td>Dependability</td>
+<td><code>index.html:498</code> <code>src=""</code>; <code>app.js:313</code> resets it</td>
+<td>Empty <code>src</code> resolves to the document URL in some browsers (extra HTML fetch, broken-image affordance)</td>
+<td>Omit <code>src</code> in markup; <code>removeAttribute</code> on close</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Low</td>
+<td>Maintainability</td>
+<td><code>app.js:322-325</code> no-op; <code>.code-card</code> twice (<code>styles.css:755</code>, <code>:757</code>); <code>:nth-child(2)</code> layout (<code>:713-716</code>, <code>:996-999</code>); <code>app.js:204</code> <code>&gt; 960</code> vs <code>styles.css:986</code></td>
+<td>Reordering cards silently changes layout; the JS breakpoint duplicates a CSS magic number and drifts; dead code reads as unfinished</td>
+<td>Delete the no-op; explicit modifier classes; one documented breakpoint constant</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Low</td>
+<td>Maintainability</td>
+<td>Six unused keys (<code>translations.js:15-17</code>, <code>:247</code>, <code>:256</code>, <code>:257</code>); image list duplicated in <code>app.js:26-83</code> and the HTML triggers</td>
+<td>Translators maintain strings nobody renders; chips hard-code ҚАЗ/РУС/ENG while <code>lang.short.*</code> implies an abandoned design; two sources of truth for paths</td>
+<td>Delete or wire up the keys; derive the gallery from the DOM</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Low</td>
+<td>Privacy</td>
+<td><code>index.html:421-423</code> calls <code>site_3course@kbtu.kz</code> the "3rd-year student coordinator"; also <code>app.js:374</code> and <code>form.fallback</code> ×3</td>
+<td><strong>Assumption:</strong> ownership and consent are unverifiable. A shared inbox routes personal messages to unintended staff; a stale one loses contact. Not a secret</td>
+<td>Confirm with KBTU; soften the label; define the address once</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Low</td>
+<td>Accessibility</td>
+<td><code>index.html:494</code> <code>aria-labelledby</code> overwritten by <code>app.js:291</code> <code>aria-label</code>; <code>role="alert"</code> plus per-field <code>aria-live</code></td>
+<td>Dialog announced generically as "Image viewer"; each failed submit announced twice</td>
+<td>Drop the dialog <code>aria-label</code> or merge the labels; keep one live region</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Low</td>
+<td>Performance</td>
+<td><code>backdrop-filter</code> (<code>styles.css:111</code>, <code>:926</code>); 34 s ticker (<code>:485</code>); no <code>loading="lazy"</code> on seven SVGs</td>
+<td>Blur recomposes per frame while scrolling; ticker composites off-screen; images decode eagerly (only ~35 KB total)</td>
+<td>Gate blur; pause the off-screen ticker; lazy-load below the fold; <code>fetchpriority="high"</code> on the hero</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Low</td>
+<td>Dependability / SEO</td>
+<td><code>app.js:111-124</code> client-side meta; <code>index.html:2</code> <code>lang="en"</code> only</td>
+<td>Crawlers do not run app.js, so RU/KK previews stay English; no per-language metadata</td>
+<td>Document the limit, or pre-render <code>/ru/</code> and <code>/kk/</code> with <code>hreflang</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-accepted-suggestions-implement">3. Accepted suggestions (implement)</h3>
+<ol>
+<li><strong>No-JS reveal fallback (F1).</strong> One class toggle and a scoped selector restore the core static-hosting promise and fix print output simultaneously. Best value-to-effort ratio here.</li>
+<li><strong>Remove the test backdoor and the <code>__lastMailto</code> global (F2).</strong> A direct privacy and hygiene win; tests can stub navigation without a production branch.</li>
+<li><strong>Add static-host security headers (F4).</strong> With no inline scripts and one inline style to relocate, a strict CSP is realistic and costs nothing at runtime. Choose a host that serves headers: Cloudflare Pages or Netlify, not GitHub Pages.</li>
+<li><strong>Absolute <code>og:image</code>/<code>og:url</code> (F3).</strong> A deploy-time string, not an architectural change, and it protects the share path.</li>
+<li><strong>Delete the dead keys and the no-op block (F7, F8).</strong> Safe and mechanical; it keeps the "content lives in one place" claim honest.</li>
+</ol>
+<h3 id="4-plausible-but-needs-correction">4. Plausible, but needs correction</h3>
+<p><strong>"Obfuscate the contact address — assemble the <code>mailto:</code> in JavaScript — so scrapers cannot harvest it."</strong> Wrong remedy: it breaks exactly the users the fallback copy promises (no-JS, script blockers, restrictive corporate clients), pushes a string-built URL into the one place the codebase currently avoids one, and offers no durable protection because scrapers execute JS and entity obfuscation is trivially decoded. The address is already public institutional data, so the threat is spam volume, not disclosure. <strong>Correction:</strong> keep the plain accessible <code>mailto:</code> as primary, optionally add a "copy address" button with visible confirmation, and treat spam as an institutional filtering problem.</p>
+<h3 id="5-rejected">5. Rejected</h3>
+<p><strong>"Add a bundler/minifier step to shrink and concatenate the CSS and JS."</strong> Rejected. Compression on any static host already handles transfer size; the payload is roughly 42 KB CSS, 18 KB JS, and 74 KB translations, which parses in milliseconds, and the files cache independently. A build step would contradict the project's stated "no build step, runs from any static host" requirement, add a toolchain and lockfile (new supply-chain surface) for no measured user benefit, and make the evidence log harder to audit — a reviewer can currently read exactly what ships. If weight ever matters, inline critical hero CSS instead.</p>
+<h3 id="6-secrets-and-dependency-inventory">6. Secrets and dependency inventory</h3>
+<p><strong>Secrets: none found.</strong> No API keys, tokens, bearer strings, private keys, <code>.env</code> files, CI credentials, or credentials in URLs. The only credential-shaped string is the public address <code>site_3course@kbtu.kz</code> (index.html:422, app.js:374, <code>form.fallback</code> in three locales) — public contact data, not a secret, though duplicated in five places.</p>
+<p><strong>Personal data in source:</strong> none beyond what the site publishes intentionally (name, university, programme, year, city). The <code>evidence/</code> screenshots and <code>docs/</code> diagrams were not opened for this review; <strong>assumption:</strong> they contain only rendered site content.</p>
+<p><strong>Runtime dependencies: zero.</strong> No manifest, lockfile, CDN script, web font, icon library, analytics, or embed. Stylesheet and scripts are same-origin, so SRI is not applicable and no third-party code executes. The <code>http://www.w3.org/2000/svg</code> strings in the SVGs are XML namespace identifiers, not requests — not mixed content.</p>
+<p><strong>Test-only dependency:</strong> axe-core <strong>4.10.2</strong>, vendored at <code>tests/vendor/axe.min.js</code> (~553 KB, MPL-2.0). The license header is intact and <code>index.html</code> never references it, so it is not deployed. It is unpinned in any manifest and has no third-party notice; add one line to the README.</p>
+<h3 id="7-residual-risks-and-gono-go">7. Residual risks and go/no-go</h3>
+<p>After the must-fixes: mailbox ownership and spam handling sit outside the code; the outbound KBTU URL can rot; previews depend on the final host string; typography varies by OS because the stacks are system-only (<code>Aptos</code>, <code>Iowan Old Style</code>) — a visual risk, not a security one. Translation parity is currently perfect (247/247/247 keys, no duplicates or gaps) but nothing enforces it, so a future edit drifts silently with only a <code>console.warn</code>; a key-parity check belongs in the release checklist. Host-account compromise remains a larger real-world risk than anything found in the code.</p>
+<p><strong>Recommendation: GO for a free static host</strong>, conditional on F1, F2, and F3. F4 requires a host that serves custom headers, which is the one reason to prefer Cloudflare Pages or Netlify over GitHub Pages. With no server runtime, database, or secrets, the operational footprint is about as small as a portfolio can get; the remaining work is configuration and cleanup, not redesign.</p></div>
+    </section>
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">005</span>
+        <div><p class="kicker">Exchange 05</p><h2>Debugging and layout review</h2></div>
+      </div>
+      <div class="md"><h2 id="prompt-sent">Prompt sent</h2>
+<blockquote>
+<p>You are a front-end layout and debugging reviewer. This is AI exchange 5 of 6 for a student portfolio project. Work quickly and text-only.</p>
+<p>Read only:<br />
+- <code>tsis01-abu-nurbol/site/index.html</code><br />
+- <code>tsis01-abu-nurbol/site/styles.css</code><br />
+Do not read images, do not modify files.</p>
+<p>The site is a static single-page portfolio at 1440px desktop and 390px mobile. Relevant structures: <code>.work-grid</code> (one wide card, one horizontal card via <code>nth-child(2)</code>, one text/code card), <code>.gallery</code> (12-column mosaic only above 960px), sticky <code>.site-header</code>, <code>.mobile-menu</code> with <code>max-height</code>/<code>overflow-y</code>, and <code>#lightbox</code>.</p>
+<p>Write a concise review (600-900 words):<br />
+1. Three specific layout risks you can identify from the CSS/HTML alone, with exact selectors.<br />
+2. Three low-risk fixes ranked by user impact (before/after).<br />
+3. One CSS pattern you would not change, and why.<br />
+4. A short note on what can only be verified in the browser.</p>
+<p>Be honest about uncertainty; do not invent screenshots or test results.</p>
+<p>Write the complete response to <code>tsis01-abu-nurbol/ai_logs/exchange-05-debugging.md</code> with this exact header:</p>
+<h1 id="ai-exchange-05-debugging-and-layout-review">AI exchange 05 — Debugging and layout review</h1>
+<ul>
+<li>Tool: DeepSeek Harness coding agent</li>
+<li>Model: deepseek-flash</li>
+<li>Date: 2026-12-06 (Asia/Qyzylorda)</li>
+<li>Prompt: see "Prompt sent" section below</li>
+<li>Status: recommendations triaged; selected changes applied and re-tested</li>
+</ul>
+<p>Then <code>## Prompt sent</code> with this prompt verbatim and <code>## Complete AI response</code> with the review. Reply with one line only.</p>
+</blockquote>
+<h2 id="complete-ai-response">Complete AI response</h2>
+<p>Scope: I read <code>site/index.html</code> and <code>site/styles.css</code> only. I opened no images, ran no browser, and modified no file, so this is static reasoning, not a test result. The Status line above is the agreed template wording: the changes below were triaged and proposed, not executed.</p>
+<h3 id="1-three-layout-risks">1. Three layout risks</h3>
+<p><strong>R1 — the horizontal work card is styled by position, not meaning.</strong><br />
+<code>styles.css:713</code> — <code>.work-grid &gt; .work-card:nth-child(2)</code> — plus <code>.work-card-text { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }</code> (<code>:752</code>). Any insertion or reorder inside <code>.work-grid</code> silently retargets the horizontal treatment onto a different card. There is also a squeeze at medium widths: <code>.work-grid</code> only collapses at <code>max-width: 700px</code> (<code>:1035</code>), so between roughly 701 and 960 px <code>.work-card-text</code> keeps its <code>1.3fr / 0.7fr</code> split. The code column then gets the 0.7fr share minus <code>1.4–2.2rem</code> padding per side — on the order of 150 px at 720 px viewport for <code>.code-card pre</code> (<code>:758</code>, <code>0.72rem</code> monospace), which scrolls inside its own <code>overflow-x: auto</code>. Not a page-level break, since <code>body { overflow-x: clip }</code> (<code>:56</code>) masks the symptom, but a visibly cramped block.</p>
+<p><strong>R2 — <code>.mobile-menu</code> height is hard-coded against a guessed header height.</strong><br />
+<code>.mobile-menu { max-height: calc(100svh - 4.6rem); overflow-y: auto; }</code> (<code>:239</code>), overridden at <code>max-width: 700px</code> to <code>calc(100svh - 3.9rem)</code> (<code>:1017</code>). The actual header is <code>.header-inner</code> padding plus <code>.brand-mark</code>: <code>0.95rem × 2 + 2.6rem</code> ≈ 4.5rem, and <code>0.7rem × 2 + 2.35rem</code> ≈ 3.75rem below 700 px. Close, but not derived from anything, and it grows if the brand text wraps or the user's base font size is larger. Combine that with <code>body.is-locked { overflow: hidden }</code> (<code>:59</code>), which is unreliable for touch scrolling on iOS Safari. If the header ends up taller than the constant, the menu's bottom (last link plus <code>.mobile-menu-note</code>) drops below the viewport and becomes unreachable: the page is locked, and the menu itself does not need to scroll because its content still fits the overly generous <code>max-height</code>.</p>
+<p><strong>R3 — the lightbox caption can be clipped instead of scrolled.</strong><br />
+<code>.lightbox-panel</code> (<code>:926</code>) is a grid with <code>max-height: 92svh</code> and <code>overflow: hidden</code> but no explicit row sizing, so its implicit row is auto. <code>.lightbox-caption</code> does set <code>overflow-y: auto; min-height: 0</code> (<code>:938</code>), yet an auto row grows to fit its content, so the scroll container is never shorter than what it holds and the panel simply clips. <code>.lightbox-media img { max-height: 82svh }</code> (<code>:937</code>) leaves roughly 10svh for the caption at desktop, which a long Russian or Kazakh caption plus <code>.lightbox-nav</code> will exceed; the visible failure would be a missing or half-cut prev/next row. Below 700 px the panel becomes one column with <code>overflow-y: auto</code> (<code>:1044</code>), so this risk is desktop-biased. I have not reproduced it; it depends on caption length.</p>
+<p>A weaker fourth signal: <code>.gallery</code> above 960 px uses fixed <code>grid-auto-rows: 17rem</code> (<code>:793</code>) while <code>.gallery-overlay</code> fills each tile absolutely, so longer RU/KK strings can push the label block past the tile top and be cropped by <code>.gallery-item { overflow: hidden }</code>.</p>
+<h3 id="2-three-low-risk-fixes-ranked-by-user-impact">2. Three low-risk fixes, ranked by user impact</h3>
+<p><strong>Fix 1 — make the menu height follow the viewport, not a constant.</strong><br />
+Before: <code>max-height: calc(100svh - 4.6rem)</code> / <code>calc(100svh - 3.9rem)</code>.<br />
+After: add <code>--header-h: 4.6rem</code> to <code>:root</code>, override it to <code>3.9rem</code> in the <code>700px</code> query, and use <code>max-height: calc(100svh - var(--header-h))</code>; add <code>.mobile-menu nav a { padding-block: 0.68rem }</code> at <code>420px</code> for headroom. <code>100svh</code> stays deliberate: the small viewport is the conservative case when the URL bar is expanded. Impact: the last menu link and contact link stay reachable on a 390 × 844 phone. The durable version is a JS-measured header height written to the custom property, which I would not add in a layout-only pass.</p>
+<p><strong>Fix 2 — bound the lightbox row.</strong><br />
+Before: auto row, caption clipped by <code>overflow: hidden</code>.<br />
+After: <code>@media (min-width: 701px) { .lightbox-panel { grid-template-rows: minmax(0, 1fr); } .lightbox-media img { max-height: 76svh; } }</code>. Scoped to desktop so the single-column mobile override is untouched. Impact: <code>.lightbox-caption</code> actually scrolls and <code>.lightbox-nav</code> stays visible.</p>
+<p><strong>Fix 3 — stop styling the second card by index.</strong><br />
+Before: <code>.work-grid &gt; .work-card:nth-child(2)</code> and its descendant rules.<br />
+After: add a <code>work-card-horizontal</code> class to that article and rename the selectors; add <code>@media (max-width: 960px) { .work-card-text { grid-template-columns: 1fr; } }</code> so the text/code card stacks instead of squeezing the code column. Impact: structural rather than immediately visible, but it removes the trap for the next edit and fixes the 701–960 px block.</p>
+<h3 id="3-one-pattern-i-would-not-change">3. One pattern I would not change</h3>
+<p><code>.reveal</code> is visible by default and only gated behind <code>.js</code> (<code>:965</code>–<code>:967</code>): <code>.reveal { opacity: 1; transform: none; }</code>, then <code>.js .reveal { opacity: 0; }</code>, with a <code>prefers-reduced-motion</code> reset at <code>:973</code>. For a no-build static page this is the correct failure mode: if <code>app.js</code> 404s or the CSP rejects it, the content still renders. <code>body { overflow-x: clip }</code> belongs in the same category — a safety net, not a layout tool — and I would keep it while fixing the real overflow sources.</p>
+<h3 id="4-what-only-the-browser-can-settle">4. What only the browser can settle</h3>
+<p>Whether <code>.mobile-menu</code> genuinely needs to scroll at 390 × 844 with real font metrics (Segoe UI/Arial fallback, Kazakh diacritics) and whether the header exceeds 3.9rem; how <code>svh</code>/<code>dvh</code> behave with the iOS URL bar; whether sticky <code>.site-header</code> plus <code>backdrop-filter: blur(14px)</code> causes repaint jank on mid-range phones; whether RU/KK captions actually overflow the desktop lightbox or the 17rem gallery tiles; measured <code>scrollWidth</code> at 1440 and 390; and the focus trap, scroll lock and <code>aria-hidden</code> handling, which live in <code>app.js</code> and are outside this review. All of it needs a real render; I have not run one.</p></div>
+    </section>
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">006</span>
+        <div><p class="kicker">Exchange 06</p><h2>Independent first-time visitor and release QA</h2></div>
+      </div>
+      <div class="md"><h2 id="prompt-sent">Prompt sent</h2>
+<p>You are an independent first-time visitor and release QA reviewer. This is AI exchange 6 of 6 for a student portfolio project's AI evidence log. You are not the author. You are an AI reviewer, not a human peer tester — say so explicitly.</p>
+<p>Read and inspect:<br />
+- <code>tsis01-abu-nurbol/site/index.html</code><br />
+- <code>tsis01-abu-nurbol/site/translations.js</code><br />
+- <code>tsis01-abu-nurbol/evidence/test-results.json</code><br />
+- <code>tsis01-abu-nurbol/evidence/axe-results.json</code><br />
+- <code>tsis01-abu-nurbol/evidence/screenshots/desktop-hero-en.png</code><br />
+- <code>tsis01-abu-nurbol/evidence/screenshots/desktop-contact-en.png</code><br />
+- <code>tsis01-abu-nurbol/evidence/screenshots/mobile-hero-kk.png</code><br />
+- <code>tsis01-abu-nurbol/evidence/screenshots/mobile-menu-kk.png</code><br />
+Do not modify any file.</p>
+<p>Simulate a 90-second first visit as a recruiter or internship lead:<br />
+1. What is clear in the first screen? What is confusing or missing?<br />
+2. Does the page prove the claims (education, projects, experience) or merely assert them?<br />
+3. Are there trust, privacy, or tone problems?<br />
+4. Is the trilingual experience credible at a glance, or does anything look machine-translated?<br />
+5. Would you shortlist this student for a first internship? Why / why not?<br />
+6. Give a release verdict: ship, ship with fixes, or block. List any must-fix items with exact text/locations.</p>
+<p>Then explicitly record the limits of this review: no live deployment, no human participant, no manual screen-reader session, no real device lab.</p>
+<p>Write the complete response to <code>tsis01-abu-nurbol/ai_logs/exchange-06-final-qa.md</code> with this exact header:</p>
+<h1 id="ai-exchange-06-independent-first-time-visitor-and-release-qa">AI exchange 06 — Independent first-time visitor and release QA</h1>
+<ul>
+<li>Tool: DeepSeek Harness coding agent</li>
+<li>Model: deepseek-flash</li>
+<li>Date: 2026-12-06 (Asia/Qyzylorda)</li>
+<li>Prompt: see "Prompt sent" section below</li>
+<li>Status: independent AI review; human peer test remains outstanding</li>
+</ul>
+<p>Then include <code>## Prompt sent</code> with this prompt verbatim and <code>## Complete AI response</code> with your review (700-1000 words). Reply to me with only a one-line confirmation.</p>
+<h2 id="complete-ai-response">Complete AI response</h2>
+<p><strong>Reviewer disclosure.</strong> I am an AI reviewer (DeepSeek Harness, deepseek-flash), not a human recruiter, peer tester, or accessibility auditor. I read the source, the evidence artifacts, and four screenshots. This is a simulated first visit.</p>
+<p><strong>1. The first 90 seconds.</strong> In ten seconds I know this is a named third-year Information Systems student at KBTU, in Almaty, open to internships, with two clear actions and a distinctive identity. Name, institution, year, availability and location sit above the fold, and the hierarchy is strong — "Systems. / Stories." is memorable and the single red accent is disciplined. What is missing is what a recruiter scans for: proof I can click. No CV, GitHub, personal email, or project link appears on the first screen, and "See selected work" leads to three case studies that also have nothing clickable. The lead sentence conveys attitude, not capability; I cannot tell whether he writes front-end, back-end, or data. One line — "Front-end: HTML/CSS/JS, CV below" — would fix it.</p>
+<p><strong>2. Claims versus proof.</strong> Mostly assertion. Experience lists three roles, but only UNT Center is external and none is dated; "Current" is the page's only temporal anchor. Projects are original SVG illustrations, not screenshots of running software: "Source is private while the app is still in development," and "A playable upload is not public yet." No code, no demo, no build. Coursework is unverifiable by design, which is fine, but the page's promise to "explain every decision" is unbacked because the decision log is not linked. The only artifact that proves anything is the page itself, and it is the portfolio's strongest item: hand-coded, CSP-hardened, dependency-free, with a real focus trap and working validation. That should be the headline claim.</p>
+<p><strong>3. Trust, privacy, tone.</strong> Privacy is over-explained until it raises suspicion. The "no GPA, grades, transcript, student ID, phone number, or home address" disclaimer appears in Education, again in Contact, again in the footer; three repetitions of what is absent read defensive, and a recruiter may infer the transcript is the problem. Worse, two passages address the assessor rather than the visitor: index.html:194 explains that the school name "is intentionally omitted ... would publish a personal identifier"; index.html:326 ends "The full source and decision log are included in the submission"; footer:491 opens "This is an academic portfolio." Each breaks the professional frame. There is quiet inflation — a personal project titled "Founder &amp; Developer," a school play turned into a stat ("1st / school theatre award"), a course exercise listed under Experience — and Goals over-corrects with "not a claim of affiliation" and "These are aspirations." Finally, the footer credits the site solely to the student while the submission ships six AI exchange logs; one honest line about AI assistance would cost nothing. A shared coordinator inbox (site_3course@kbtu.kz) is a defensible privacy choice but adds friction and no direct reply path.</p>
+<p><strong>4. Trilingual credibility.</strong> At a glance, credible and better than most student work: all three versions render, lang and titles switch correctly, Kazakh uses real Cyrillic with correct diacritics (Абу Нұрбол, Әңгімелер), navigation and validation strings are localised, and no English leaks into the KK or RU screenshots. Under reading, the fingerprints of translation-by-transfer appear. "A builder with a theatre kid's instincts" is calqued literally in both languages — RU "Инженер с инстинктами театрального ребёнка" (translations.js:326) and KK "Театр баласының түйсігі бар инженер" (:578); a native editor would write "с театральной жилкой." Kazakh renders "Coursework build" as "Оқу құрылымы" — "study structure" — at :669, where "Курстық жұмыс" is meant. The Kazakh stat block also breaks parallelism ("3-курс" over "ҚБТУ-да," :583–584), and "the space between" becomes "between them." Nothing is embarrassing; several things are not native.</p>
+<p><strong>5. Shortlist?</strong> Yes, conditionally — for a front-end or web internship, not yet for a general software role. The craft is what a junior web team wants, and the writing has a point of view. But I cannot verify a single project, and there is no CV, no dates, no repository. I would shortlist for a screening call and open with "send me two links."</p>
+<p><strong>6. Verdict: ship with fixes.</strong> Nothing blocks publication; several things block it from doing its job.</p>
+<p>Must-fix:<br />
+1. index.html:194 — delete the school-omission justification; replace with one neutral line ("Secondary education, Kazakhstan"). Mirror in translations.js:355 (RU) and :607 (KK).<br />
+2. index.html:326 — remove "and decision log are included in the submission"; index.html:491 — remove "This is an academic portfolio."<br />
+3. translations.js:669 — "Оқу құрылымы" → "Курстық жұмыс"; re-edit the :326 and :578 section titles idiomatically.<br />
+4. Add date ranges to every experience entry (index.html:225–280) and a CV/repository link to the hero actions (index.html:85–91).<br />
+5. index.html:14 — og:image is a relative path; make it absolute and add og:url, or LinkedIn shares render without a card.<br />
+6. styles.css:239–269 with app.js:192 — the mobile menu is an in-flow panel while body is scroll-locked; on viewports around 568 px tall the final items become unreachable. Make the panel scrollable or fixed.<br />
+7. Re-measure contrast manually: axe recorded zero violations but marked color-contrast "incomplete" for every tested element in all six runs (axe-results.json), so WCAG contrast is unverified, not passed.</p>
+<p><strong>Limits of this review.</strong> No live deployment: I read static files and the saved screenshots; the only URL in the evidence is http://127.0.0.1:8080. No human participant: no recruiter, student, or peer tester took part, and the hiring judgement is simulated by an AI. No manual screen-reader session: I did not drive NVDA, JAWS, or VoiceOver, so focus order, announcements, and reading order are inferred from source and the author's test log rather than heard. No real device lab: mobile evidence is a 390×844 emulation, so touch targets, iOS Safari behaviour, low-end performance, and real network conditions are untested. I am also not a native Kazakh or Russian speaker; the translation findings need native confirmation. The 25/25 test results and axe output are the author's own artifacts and were not regenerated.</p></div>
+    </section>
+
+    <section class="exchange">
+      <div class="exchange-head">
+        <span class="exchange-num">007</span>
+        <div><p class="kicker">Exchange 07</p><h2>Iteration 3: visual redesign and modern features</h2></div>
+      </div>
+      <div class="md"><p>AI exchange 07 — Iteration 3: visual redesign and modern features
+Tool: Claude (claude.ai, Anthropic) — agentic workspace with file, shell and headless-browser tools
+Model: Claude Opus 5.5
+Date: 2026-12-06, 19:41–20:40 (Asia/Qyzylorda)
+Prompt: see "Prompt sent" section below
+Status: changes applied to site/; verified with tests/run_checks.py (31/31) and reviewed by the student before submission</p>
+<h2>Context supplied with the prompt</h2>
+<p>The student attached the full v2 submission so the model worked from real context rather than a vague request:
+<code>02_Source.zip</code> (site, docs, AI logs, evidence), <code>01_Report.pdf</code>, <code>03_AI_Evidence.pdf</code>, <code>04_Demo.txt</code>,
+the assignment brief <code>Lesson_14_-_Software_Engineering_-_TSIS_01.pdf</code>, and the public preview URL.</p>
+<h2>Prompt sent</h2>
+<p>(verbatim, original language: Russian)</p>
+<blockquote>
+<p>https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=ru, нам задали лабку сделать персональный
+профессиональный сайт, имеется у меня скелет сайта, но до профессионализма многого не хватает, цвет, анимация,
+функции более современнее надо, я бы использовал белые и серые цвета чтобы сайт выглядел более современным и
+минималистическим, будешь обновлять эти файлы с процессом так как для сдачи важны</p>
+</blockquote>
+<p>English translation (by the student): "We were assigned a lab to build a personal professional website. I have a
+skeleton of the site, but it is far from professional: colour, animation and more modern features are needed. I would
+use white and grey colours so the site looks more modern and minimalist. Please update these files along the way,
+because they matter for the submission."</p>
+<h2>Complete AI response</h2>
+<p>(The model wrote this change report into the repository itself during the session; it is reproduced unedited.)</p>
+<h3>Plan stated by the model</h3>
+<p>Read the brief, report, AI evidence and source; redesign in a white/grey minimal system; keep every existing
+guarantee (trilingual parity, CSP, no-JS fallback, privacy, no build step); add modern features; re-test; update
+report, AI evidence, demo file, README and AGENTS.md.</p>
+<h3>What the model changed (site/)</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Change</th>
+<th>Requirement link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual system</td>
+<td>Replaced <code>styles.css</code> + <code>theme-helena.css</code> (paper/yellow/serif) with one tokenised stylesheet: white <code>#ffffff</code>, greys <code>#f6f6f6</code>/<code>#ededed</code>, near-black text <code>#0f0f0f</code>, secondary greys chosen for ≥ 4.5:1.</td>
+<td>User request, NFR-06</td>
+</tr>
+<tr>
+<td>Dark mode</td>
+<td>Neutral grey dark theme via <code>[data-theme="dark"]</code>; toggle button with <code>aria-pressed</code>; saved in <code>localStorage</code> (<code>sn-portfolio-theme</code>). <code>theme-init.js</code> applies it before first paint because the CSP forbids inline scripts.</td>
+<td>NFR-02, NFR-04</td>
+</tr>
+<tr>
+<td>Typography</td>
+<td>Self-hosted Inter (Regular/Medium/SemiBold), Latin + Cyrillic subset in WOFF (~220 KB total), <code>font-display: swap</code>. Kazakh letters (ә ғ қ ң ө ұ ү һ і) render in the same face.</td>
+<td>T5 (UTF-8 / Kazakh)</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>Floating "pill" header with glass blur, active-section highlight, 2 px scroll-progress bar, elevation on scroll.</td>
+<td>NFR-07</td>
+</tr>
+<tr>
+<td>Hero</td>
+<td>Large name with rise-in animation, "Open to internships" status pill with pulse, rotating focus phrase (3 phrases × 3 languages, <code>aria-hidden</code>, stops under reduced motion), local Almaty time, portrait in a rounded frame (grayscale → colour on hover, clip-path reveal).</td>
+<td>FR-01</td>
+</tr>
+<tr>
+<td>Content structure</td>
+<td>Removed the duplicated "Selected work" teaser and "Snapshots" rows (the same items appear in Work and Beyond). Added a skills/interest marquee (decorative, <code>aria-hidden</code>).</td>
+<td>NFR-07, maintainability</td>
+</tr>
+<tr>
+<td>Sections</td>
+<td>Bento-style work cards with pointer spotlight, experience timeline that fills while scrolling, hover lift on course cards, dark/light goal cards, staggered reveal animations.</td>
+<td>FR-04/05/06</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>Large email with a "Copy" button and a localized status toast; the plain <code>mailto:</code> link stays primary (this follows the correction recorded in exchange 04).</td>
+<td>FR-08</td>
+</tr>
+<tr>
+<td>Floating UI</td>
+<td>Back-to-top button after one viewport.</td>
+<td>NFR-07</td>
+</tr>
+<tr>
+<td>Translations</td>
+<td>+10 keys (theme, hero focus/rotator, local time, copy/copied/copy-failed) in en/ru/kk; −21 keys made unused by the removed sections. Result: 244 keys per language, identical key sets.</td>
+<td>T5, NFR-06</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>New <code>tests/run_checks.py</code> (Python + Playwright + vendored axe-core): 31 checks, including dark-mode axe runs and a computed contrast sweep.</td>
+<td>T6</td>
+</tr>
+</tbody>
+</table>
+<h3>Verification reported by the model</h3>
+<ul>
+<li>31/31 checks pass on the local release (Chromium 158 headless, Linux).</li>
+<li>axe-core 4.10.2: 0 violations in 8 runs (3 languages × 2 viewports, plus 2 dark-theme runs).</li>
+<li>axe still lists <code>color-contrast</code> as <em>incomplete</em> on ~50 nodes. Cause investigated: decorative pseudo-elements
+  (<code>.work-card::before</code> spotlight, timeline <code>::before/::after</code>) stop axe from resolving the background. A computed
+  contrast sweep (T-16) was added: 190 text nodes per theme, minimum ratio 5.56:1 (light) and 6.54:1 (dark).</li>
+<li>0 page errors and 0 console errors.</li>
+</ul>
+<h3>Defects found during the exchange and fixed</h3>
+<ul>
+<li>D-07 — the portrait's KBTU badge was clipped after the entrance animation (<code>clip-path</code> applied to the whole figure).
+  Fix: animate <code>clip-path</code> on <code>.portrait-frame</code> only.</li>
+<li>D-08 — the gallery's 12-column mosaic left empty cells (wide tile spanning 8 columns on row 3).
+  Fix: 3 + 2 arrangement with the tall tile spanning two rows; 6-column spans below 960 px.</li>
+<li>D-09 — the axe audit could not inject its script because of the site's own CSP (<code>script-src 'self'</code>).
+  Fix in the test harness only (<code>bypass_csp=True</code> for the audit context); the production CSP is unchanged.</li>
+<li>D-10 — the short-viewport menu test measured the Contact position before smooth scrolling finished.
+  Fix in the test harness: wait for the scroll to settle.</li>
+</ul>
+<h3>Limits stated by the model</h3>
+<ul>
+<li>It could not reach the student's InfinityFree account or the Cloudflare tunnel machine; the public preview keeps
+  serving v2 until the student replaces the local <code>site/</code> folder, and live re-testing must be run by the student.</li>
+<li>The original git history was not in the archive, so a new repository was initialised with the v3 release commit;
+  the v2 commit <code>63f21a75…</code> is cited as the baseline.</li>
+<li>No human peer test was performed in this exchange either.</li>
+</ul>
+<h2>Student evaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Suggestion</th>
+<th>Reason / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepted</td>
+<td>White/grey monochrome system with a neutral dark mode</td>
+<td>Matches my stated goal; contrast verified by T-16 and axe in both themes.</td>
+</tr>
+<tr>
+<td>Accepted</td>
+<td>Remove the duplicated teaser rows</td>
+<td>They repeated Work and Beyond; the page is shorter and every item now has one home.</td>
+</tr>
+<tr>
+<td>Accepted</td>
+<td>Copy-email button with toast, keeping <code>mailto:</code> primary</td>
+<td>Useful on desktop where no mail client is configured; does not break the no-JS route.</td>
+</tr>
+<tr>
+<td>Accepted</td>
+<td>Self-hosted Inter instead of system fonts</td>
+<td>Consistent Kazakh/Russian rendering across devices; OFL licence recorded; no third-party request.</td>
+</tr>
+<tr>
+<td>Accepted</td>
+<td>Light theme as the default, dark mode opt-in</td>
+<td>The model kept light as the default instead of following the OS setting, because the brief I gave was "white and grey"; the choice is remembered per visitor.</td>
+</tr>
+</tbody>
+</table>
+<p>The required accepted / corrected / rejected review evidence remains in exchange 04; this exchange is recorded as an
+implementation exchange. Any further edits I make to the AI-written copy before submission are my own responsibility.</p></div>
+    </section>
+
+<section class="page">
+  <p class="kicker">Closing note</p>
+  <h2>What the evidence does not prove.</h2>
+  <p>These exchanges are genuine AI assistance, but they are not proof of correctness on their own. The evidence that matters is downstream: the tests, the axe results, the screenshots, the commit history and the limitations recorded in the report. The human peer test, native-speaker sign-off, live InfinityFree deployment and owner photo consent remain open. They are listed as open in <span class="mono">04_Demo.txt</span>, not hidden in an appendix.</p>
+  <div class="box">
+    <p><strong>Evaluation method used for this document:</strong> compare each recommendation to the current source, implement only what is technically sound, run the browser suite (26 checks in v2, 31 in v3) and the axe scan after changes, and keep the rejected/corrected suggestions visible. This is the standard the report asks the reader to apply to the site itself.</p>
+  </div>
+</section>
+
+</body>
+</html>

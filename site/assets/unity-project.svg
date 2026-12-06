@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Unity 6 interaction study</title>
+  <desc id="desc">Isometric 3D scene with a grid terrain, block buildings, lighting rays, and a small character controller.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1720"/><stop offset="1" stop-color="#23313a"/></linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f4a45"/><stop offset="1" stop-color="#172824"/></linearGradient>
+    <radialGradient id="light"><stop offset="0" stop-color="#ffd79a" stop-opacity="0.8"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="18.5" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path d="M0 0h32M0 0v18.5" stroke="#7ea89a" stroke-width="0.7" opacity="0.25"/></pattern>
+  </defs>
+  <rect width="900" height="700" fill="url(#sky)"/>
+  <circle cx="718" cy="120" r="72" fill="#f3efe5" opacity="0.08"/>
+  <circle cx="718" cy="120" r="40" fill="#f3efe5" opacity="0.09"/>
+  <g opacity="0.65">
+    <path d="M0 450 450 250l450 200v250H0Z" fill="url(#ground)"/>
+    <path d="M0 450 450 250l450 200v250H0Z" fill="url(#grid)"/>
+    <path d="M0 450 450 250l450 200" fill="none" stroke="#84ada0" stroke-width="1.2" opacity="0.5"/>
+  </g>
+  <g stroke="#0d1715" stroke-width="2">
+    <g transform="translate(350 338)">
+      <path d="m0 0 74-37 74 37-74 37Z" fill="#6f9b8c"/>
+      <path d="M0 0v72l74 37V37Z" fill="#3b5d53"/>
+      <path d="m148 0v72l-74 37V37Z" fill="#51796c"/>
+    </g>
+    <g transform="translate(230 405)">
+      <path d="m0 0 54-27 54 27-54 27Z" fill="#c9963c"/>
+      <path d="M0 0v48l54 27V27Z" fill="#7a5922"/>
+      <path d="m108 0v48l-54 27V27Z" fill="#9d7430"/>
+    </g>
+    <g transform="translate(548 420)">
+      <path d="m0 0 42-21 42 21-42 21Z" fill="#c8442b"/>
+      <path d="M0 0v56l42 21V21Z" fill="#7e2a1a"/>
+      <path d="m84 0v56l-42 21V21Z" fill="#a73824"/>
+    </g>
+    <g transform="translate(610 305)">
+      <path d="m0 0 30-15 30 15-30 15Z" fill="#d9d2c3"/>
+      <path d="M0 0v36l30 15V15Z" fill="#8d877d"/>
+      <path d="m60 0v36l-30 15V15Z" fill="#b1aa9c"/>
+    </g>
+  </g>
+  <g>
+    <ellipse cx="388" cy="534" rx="118" ry="40" fill="#0c1412" opacity="0.55"/>
+    <g transform="translate(374 430)">
+      <circle cx="14" cy="6" r="10" fill="#e6b18e"/>
+      <path d="M4 18h20l7 34H-3Z" fill="#1f4e79"/>
+      <path d="M7 52h6v26H7Zm12 0h6v26h-6Z" fill="#141414"/>
+      <path d="m28 24 16 12" stroke="#e6b18e" stroke-width="6" stroke-linecap="round"/>
+      <path d="m43 35 8-7" stroke="#c9963c" stroke-width="3"/>
+    </g>
+    <rect x="438" y="402" width="48" height="52" rx="3" fill="#101820" stroke="#84ada0" stroke-width="1.5"/>
+    <rect x="446" y="410" width="32" height="30" fill="#c8442b" opacity="0.55"/>
+    <path d="M452 458v14M472 458v14" stroke="#84ada0" stroke-width="2"/>
+    <path d="M438 402h48" stroke="#84ada0" stroke-width="4"/>
+  </g>
+  <g>
+    <path d="M710 80 560 500 740 560 830 170Z" fill="url(#light)" opacity="0.7"/>
+    <path d="M710 80v90M710 202v86M710 320v88M710 440v90" stroke="#ffe6bd" stroke-width="1" opacity="0.2" stroke-dasharray="4 8"/>
+  </g>
+  <g font-family="'Cascadia Mono', Consolas, monospace" fill="#c9d6ce">
+    <text x="36" y="48" font-size="11" letter-spacing="3">SCENE / 03</text>
+    <text x="36" y="68" font-size="9" letter-spacing="2" fill="#829c92">UNITY 6 · INTERACTION STUDY</text>
+    <g transform="translate(36 610)">
+      <rect width="260" height="54" fill="#101820" opacity="0.78" stroke="#3d5a50"/>
+      <text x="14" y="22" font-size="8" letter-spacing="1.5" fill="#84ada0">PLAYER CONTROLLER</text>
+      <text x="14" y="40" font-size="9" fill="#f3efe5">WASD · LOOK · INTERACT</text>
+    </g>
+  </g>
+  <g transform="translate(760 600)" fill="none" stroke="#84ada0" stroke-width="1" opacity="0.5">
+    <circle cx="0" cy="0" r="38"/><path d="M-58 0h116M0-58v116"/>
+    <text x="0" y="5" font-family="'Cascadia Mono', Consolas, monospace" font-size="9" fill="#84ada0" stroke="none" text-anchor="middle">CAM 01</text>
+  </g>
+</svg>

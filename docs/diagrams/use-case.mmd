@@ -1,0 +1,36 @@
+%% Use-case diagram for the Abu Nurbol portfolio
+%% Render with Mermaid 11+ (flowchart used for a dependency-free use-case view)
+flowchart LR
+  classDef actor fill:#141414,color:#f3efe5,stroke:#141414,stroke-width:1px
+  classDef usecase fill:#f7f3e9,color:#141414,stroke:#b63a23,stroke-width:1.2px
+  classDef external fill:#fff7f4,color:#141414,stroke:#625b50,stroke-dasharray: 4 3
+
+  V(["Visitor<br/>desktop or mobile"]):::actor
+  O(["Abu<br/>site owner"]):::actor
+
+  subgraph SYS["Portfolio system · static single page"]
+    direction TB
+    U1(["Read introduction and profile"]):::usecase
+    U2(["Browse education and coursework"]):::usecase
+    U3(["Review projects and experience"]):::usecase
+    U4(["Explore hobbies in the gallery"]):::usecase
+    U5(["Switch KZ / RU / EN"]):::usecase
+    U6(["Read privacy statement"]):::usecase
+    U7(["Draft a contact message"]):::usecase
+    U8(["Open official KBTU contact route"]):::usecase
+    U9(["Maintain content and translations"]):::usecase
+  end
+
+  V --> U1
+  V --> U2
+  V --> U3
+  V --> U4
+  V --> U5
+  V --> U6
+  V --> U7
+  V --> U8
+  O --> U9
+  U7 -. "opens mail client" .-> MAIL(["Email draft<br/>outside the site"]):::external
+  U8 -. "HTTPS link" .-> EXT(["kbtu.edu.kz"]):::external
+
+  style SYS fill:#f3efe5,stroke:#141414,stroke-width:1.2px

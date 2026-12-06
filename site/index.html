@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title data-i18n="meta.title">Abu Nurbol — Information Systems, KBTU</title>
+  <meta name="description" content="My portfolio: Information Systems at KBTU, Almaty. Selected work across software, data and interface design." data-i18n-attr="content:meta.description">
+  <meta name="author" content="Abu Nurbol">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abu Nurbol — Information Systems, KBTU" data-i18n-attr="content:meta.ogTitle">
+  <meta property="og:description" content="My trilingual portfolio of information systems work, project case studies and contact details." data-i18n-attr="content:meta.ogDescription">
+  <meta property="og:image" content="assets/og-card.png">
+  <meta property="og:site_name" content="Abu Nurbol">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Abu Nurbol — home" data-i18n-aria-label="brand.home">
+        <span class="brand-mark" aria-hidden="true">AN</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">Abu Nurbol</span>
+          <span class="brand-role" data-i18n="brand.role">Information Systems · KBTU</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria-label="nav.label">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#beyond" data-i18n="nav.beyond">Beyond</a>
+        <a href="#goals" data-i18n="nav.goals">Goals</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="lang.label">
+          <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-label="Қазақша" data-i18n-aria-label="lang.kk" aria-pressed="false">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-label="Русский" data-i18n-aria-label="lang.ru" aria-pressed="false">РУС</button>
+          <button type="button" class="lang-btn is-active" data-lang="en" lang="en" aria-label="English" data-i18n-aria-label="lang.en" aria-pressed="true">ENG</button>
+        </div>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Dark theme" data-i18n-aria-label="theme.label">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu" data-i18n-aria-label="nav.open">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="site-menu" hidden>
+      <nav aria-label="Mobile navigation" data-i18n-aria-label="nav.mobileLabel">
+        <a href="#about"><span>01</span><span data-i18n="nav.about">About</span></a>
+        <a href="#education"><span>02</span><span data-i18n="nav.education">Education</span></a>
+        <a href="#experience"><span>03</span><span data-i18n="nav.experience">Experience</span></a>
+        <a href="#work"><span>04</span><span data-i18n="nav.work">Work</span></a>
+        <a href="#beyond"><span>05</span><span data-i18n="nav.beyond">Beyond</span></a>
+        <a href="#goals"><span>06</span><span data-i18n="nav.goals">Goals</span></a>
+        <a href="#contact"><span>07</span><span data-i18n="nav.contact">Contact</span></a>
+      </nav>
+      <p class="mobile-menu-note" data-i18n="mobile.note">Almaty, Kazakhstan · KZ / RU / EN</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to internships</span></p>
+          <h1 id="hero-title" class="hero-title"><span class="hero-title-line" data-i18n="brand.name">Abu Nurbol</span></h1>
+          <p class="hero-focus" aria-hidden="true"><span data-i18n="hero.focusLabel">Focused on</span> <span class="hero-rotator" id="hero-rotator" data-i18n="hero.rotate1">clear interfaces</span></p>
+          <p class="hero-intro-text" data-i18n="hero.intro">I am Abu Nurbol, an Information Systems student at KBTU in Almaty.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work"><span data-i18n="hero.ctaWork">View selected work</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost" href="#contact"><span data-i18n="hero.ctaContact">Contact me</span></a>
+          </div>
+          <dl class="hero-meta">
+            <div><dt data-i18n="hero.cardMeta1Label">School</dt><dd data-i18n="hero.cardMeta1Value">IT &amp; Engineering</dd></div>
+            <div><dt data-i18n="hero.cardMeta2Label">Languages</dt><dd data-i18n="hero.cardMeta2Value">KZ · RU · EN</dd></div>
+            <div><dt data-i18n="hero.timeLabel">Local time</dt><dd><span class="hero-clock" id="hero-clock">—</span> <span class="hero-clock-city" data-i18n="hero.timeCity">Almaty</span></dd></div>
+          </dl>
+        </div>
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="assets/abu-avatar.png" width="700" height="700" alt="Portrait of Abu Nurbol in a white shirt and dark waistcoat." data-i18n-alt="hero.portraitAlt" fetchpriority="high">
+          </div>
+          <figcaption class="portrait-badge"><strong>KBTU</strong><span data-i18n="edu.year">3rd year · 2026</span></figcaption>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#about"><span data-i18n="hero.scroll">Scroll to explore</span><span class="scroll-cue-line" aria-hidden="true"></span></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span data-i18n="ticker.1">Software engineering</span><span>Python</span><span data-i18n="ticker.2">Information systems</span><span>SQL</span><span data-i18n="ticker.3">Career guidance</span><span>JavaScript</span><span data-i18n="ticker.4">Theatre</span><span>Unity 6 · C#</span><span data-i18n="ticker.5">Marvel comics</span><span>Java</span><span data-i18n="ticker.6">Pencil sketching</span><span>HTML &amp; CSS</span>
+        <span data-i18n="ticker.1">Software engineering</span><span>Python</span><span data-i18n="ticker.2">Information systems</span><span>SQL</span><span data-i18n="ticker.3">Career guidance</span><span>JavaScript</span><span data-i18n="ticker.4">Theatre</span><span>Unity 6 · C#</span><span data-i18n="ticker.5">Marvel comics</span><span>Java</span><span data-i18n="ticker.6">Pencil sketching</span><span>HTML &amp; CSS</span>
+      </div>
+    </div>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="section-head reveal">
+        <p class="section-label" data-i18n="about.label">01 / About</p>
+        <h2 id="about-title" data-i18n="about.title">A builder with a theatre kid's instincts.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <p data-i18n="about.p1">I am in my third year of Information Systems at the Kazakh-British Technical University. My interest in software started with a simple question: how does a screen turn a messy problem into something a person can actually use?</p>
+          <p data-i18n="about.p2">That question has taken me through programming, databases, web development, and software engineering. It has also made me care about the parts of a product that are harder to measure: whether the words make sense, whether the flow feels calm, and whether someone can find what they need without asking for help.</p>
+          <p data-i18n="about.p3">Outside the lab, I work with students as a curator and career counselor at the UNT Center, build small web projects, and keep a sketchbook close. I played young Abai in a school theatre production that won first place — an experience that still shapes how I think about confidence, timing, and telling a story clearly.</p>
+          <blockquote class="pull-quote" data-i18n="about.pull">Good software is a form of hospitality: it makes room for the person on the other side.</blockquote>
+        </div>
+
+        <div class="about-aside" role="group" aria-label="Quick facts">
+          <div class="about-stats reveal">
+            <div><strong data-i18n="about.stat1.value">3rd</strong><span data-i18n="about.stat1.label">year at KBTU</span></div>
+            <div><strong data-i18n="about.stat2.value">3</strong><span data-i18n="about.stat2.label">working languages</span></div>
+            <div><strong data-i18n="about.stat3.value">1st</strong><span data-i18n="about.stat3.label">school theatre award</span></div>
+            <div><strong data-i18n="about.stat4.value">∞</strong><span data-i18n="about.stat4.label">reasons to keep learning</span></div>
+          </div>
+          <div class="currently-card reveal">
+            <p class="mini-label" data-i18n="about.sideLabel">Currently</p>
+            <dl>
+              <div><dt data-i18n="about.side1">Learning</dt><dd data-i18n="about.side1Value">Software engineering, database design, and product thinking.</dd></div>
+              <div><dt data-i18n="about.side2">Reading</dt><dd data-i18n="about.side2Value">Marvel runs, design systems, and anything about how teams make things.</dd></div>
+              <div><dt data-i18n="about.side3">Looking for</dt><dd data-i18n="about.side3Value">A first internship where I can ship, ask good questions, and learn from review.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="section-head reveal">
+        <p class="section-label" data-i18n="edu.label">02 / Education</p>
+        <h2 id="education-title" data-i18n="edu.title">Formal training, practical curiosity.</h2>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-primary reveal">
+          <div class="edu-top">
+            <span class="edu-badge">KBTU</span>
+            <span class="edu-year" data-i18n="edu.year">3rd year · 2026</span>
+          </div>
+          <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University</h3>
+          <p class="edu-degree" data-i18n="edu.kbtu.degree">BSc in Information Systems</p>
+          <p class="edu-meta" data-i18n="edu.kbtu.meta">3rd year · School of Information Technologies and Engineering</p>
+          <p data-i18n="edu.kbtu.body">KBTU's English-taught programme combines computer science foundations with applied information systems. I am most interested in the point where clean data models meet an interface that feels obvious.</p>
+        </article>
+
+        <article class="edu-secondary reveal">
+          <p class="mini-label" data-i18n="edu.high.title">Previous education</p>
+          <p data-i18n="edu.high.body">Secondary education completed in Kazakhstan. The school name is intentionally omitted: it adds little to the professional story and would publish a personal identifier that is not needed here.</p>
+          <p class="privacy-inline"><span aria-hidden="true">◉</span><span data-i18n="edu.note">No GPA, grades, transcript, student ID, phone number, or home address is published on this site.</span></p>
+        </article>
+      </div>
+
+      <div class="courses reveal">
+        <div class="courses-head">
+          <h3 data-i18n="edu.courses.label">Selected completed coursework</h3>
+          <p data-i18n="edu.courses.note">Course areas are grouped by subject. No grades, marks, or transcript data are included.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card"><span class="course-num" aria-hidden="true">01</span><h4 data-i18n="course.1.title">Programming I–II</h4><p data-i18n="course.1.desc">Python and C++ fundamentals: control flow, functions, files, and problem decomposition.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">02</span><h4 data-i18n="course.2.title">Object-Oriented Programming</h4><p data-i18n="course.2.desc">Java, encapsulation, inheritance, interfaces, and small object-oriented designs.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">03</span><h4 data-i18n="course.3.title">Data Structures &amp; Algorithms</h4><p data-i18n="course.3.desc">Lists, stacks, queues, trees, graphs, searching, sorting, and complexity analysis.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">04</span><h4 data-i18n="course.4.title">Database Systems</h4><p data-i18n="course.4.desc">Relational modelling, SQL, normalisation, transactions, and query design.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">05</span><h4 data-i18n="course.5.title">Web Application Development</h4><p data-i18n="course.5.desc">Semantic HTML, CSS layout, JavaScript, responsive design, and browser debugging.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">06</span><h4 data-i18n="course.6.title">Software Engineering</h4><p data-i18n="course.6.desc">Requirements, Agile planning, testing, code review, and maintainable delivery.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">07</span><h4 data-i18n="course.7.title">Computer Networks</h4><p data-i18n="course.7.desc">Protocols, addressing, routing, and the client-server model behind the web.</p></article>
+          <article class="course-card"><span class="course-num" aria-hidden="true">08</span><h4 data-i18n="course.8.title">Operating Systems</h4><p data-i18n="course.8.desc">Processes, memory, file systems, concurrency, and the cost of abstraction.</p></article>
+        </div>
+        <p class="courses-footnote" data-i18n="edu.transcript">Coursework shown as subject areas, not an official transcript.</p>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-head reveal">
+        <p class="section-label" data-i18n="exp.label">03 / Experience</p>
+        <h2 id="experience-title" data-i18n="exp.title">Roles where people come first.</h2>
+      </div>
+
+      <div class="experience-list">
+        <article class="experience-item reveal">
+          <div class="exp-marker"><span>01</span></div>
+          <div class="exp-head">
+            <div>
+              <h3 data-i18n="exp.unt.role">Curator &amp; Career Counselor</h3>
+              <p class="exp-org" data-i18n="exp.unt.org">UNT Center</p>
+            </div>
+            <p class="exp-meta" data-i18n="exp.unt.meta">Student support · Current</p>
+          </div>
+          <div class="exp-body">
+            <p data-i18n="exp.unt.body">I work with students on the practical side of moving forward: understanding options, preparing for conversations, and turning a vague worry into a next step.</p>
+            <ul>
+              <li data-i18n="exp.unt.b1">Guide students through university and career questions.</li>
+              <li data-i18n="exp.unt.b2">Help translate opportunities into realistic, personal action plans.</li>
+              <li data-i18n="exp.unt.b3">Keep communication clear, confidential, and respectful.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-item reveal">
+          <div class="exp-marker"><span>02</span></div>
+          <div class="exp-head">
+            <div>
+              <h3 data-i18n="exp.marvel.role">Founder &amp; Developer</h3>
+              <p class="exp-org" data-i18n="exp.marvel.org">Marvel Pulse</p>
+            </div>
+            <p class="exp-meta" data-i18n="exp.marvel.meta">Personal project · Web app</p>
+          </div>
+          <div class="exp-body">
+            <p data-i18n="exp.marvel.body">A news aggregator for Marvel readers: a dark, editorial interface for browsing headlines, filtering stories, and keeping up without opening ten tabs.</p>
+            <ul>
+              <li data-i18n="exp.marvel.b1">Designed the information hierarchy and responsive layout.</li>
+              <li data-i18n="exp.marvel.b2">Built the interface in vanilla JavaScript with a content-first data model.</li>
+              <li data-i18n="exp.marvel.b3">Iterated on readability, empty states, and mobile navigation.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-item reveal">
+          <div class="exp-marker"><span>03</span></div>
+          <div class="exp-head">
+            <div>
+              <h3 data-i18n="exp.unity.role">Unity 6 Coursework</h3>
+              <p class="exp-org" data-i18n="exp.unity.org">3D interaction study</p>
+            </div>
+            <p class="exp-meta" data-i18n="exp.unity.meta">Course project</p>
+          </div>
+          <div class="exp-body">
+            <p data-i18n="exp.unity.body">A small 3D scene used to practise Unity 6 workflows: scene setup, components, C# scripts, lighting, and first-person interaction.</p>
+            <ul>
+              <li data-i18n="exp.unity.b1">Built and lit a playable environment.</li>
+              <li data-i18n="exp.unity.b2">Wrote C# scripts for movement and object interaction.</li>
+              <li data-i18n="exp.unity.b3">Documented the build and the trade-offs behind the scope.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="section-head reveal">
+        <p class="section-label" data-i18n="work.label">04 / Selected work</p>
+        <h2 id="work-title" data-i18n="work.title">Small builds, real constraints.</h2>
+        <p class="section-intro" data-i18n="work.intro">I would rather finish a modest project and explain every decision than show a polished mock-up I cannot defend. These are the pieces I can walk through in detail.</p>
+      </div>
+
+      <div class="work-grid">
+        <article data-spotlight class="work-card work-card-wide reveal" id="work-marvel">
+          <button class="work-visual" type="button" data-lightbox="marvel-pulse">
+            <img src="assets/marvel-pulse.svg" width="1200" height="760" alt="Illustration of a dark news dashboard with a lead story, story cards, and category filters." data-i18n-alt="work.p1.alt" decoding="async">
+            <span class="work-open" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M7 13 13 7M8 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="work-copy">
+            <p class="work-kicker" data-i18n="work.p1.kicker">News aggregator · Web app</p>
+            <h3 data-i18n="work.p1.title">Marvel Pulse</h3>
+            <p data-i18n="work.p1.body">A reader-first news hub for Marvel fans. The interface prioritises scanning: a clear lead story, compact story cards, category filters, and a dark palette that stays comfortable for long sessions.</p>
+            <ul class="tag-list"><li data-i18n="work.p1.tag1">Vanilla JS</li><li data-i18n="work.p1.tag2">Responsive UI</li><li data-i18n="work.p1.tag3">Content curation</li></ul>
+            <p class="work-note" data-i18n="work.p1.note">Personal project. Source is private while the app is still in development.</p>
+          </div>
+        </article>
+
+        <article data-spotlight class="work-card work-card-horizontal reveal" id="work-grantbot">
+          <button class="work-visual" type="button" data-lightbox="grantbot">
+            <img src="assets/grantbot.png" width="1567" height="934" alt="Screenshot of GrantBot's Kazakh interface: a three-step grant and university matching flow with subject and study-format selectors." data-i18n-alt="work.grantbot.alt" decoding="async">
+            <span class="work-open" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M7 13 13 7M8 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="work-copy">
+            <p class="work-kicker" data-i18n="work.grantbot.kicker">University matching · Web app</p>
+            <h3 data-i18n="work.grantbot.title">GrantBot</h3>
+            <p data-i18n="work.grantbot.body">A guided tool for applicants in Kazakhstan: choose your subjects and study format, compare programmes that fit your score profile, and turn a catalogue of options into a shortlist.</p>
+            <ul class="tag-list"><li data-i18n="work.grantbot.tag1">Guided flow</li><li data-i18n="work.grantbot.tag2">KZ / RU</li><li data-i18n="work.grantbot.tag3">Decision support</li></ul>
+            <p class="work-note" data-i18n="work.grantbot.note">Student project. Screenshot from the working prototype.</p>
+          </div>
+        </article>
+
+        <article data-spotlight class="work-card work-card-horizontal reveal" id="work-unity">
+          <button class="work-visual" type="button" data-lightbox="unity-project">
+            <img src="assets/unity-project.svg" width="900" height="700" alt="Isometric illustration of a 3D scene under construction with terrain, lighting, and a character controller." data-i18n-alt="work.p2.alt" decoding="async">
+            <span class="work-open" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M7 13 13 7M8 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="work-copy">
+            <p class="work-kicker" data-i18n="work.p2.kicker">3D coursework · Unity 6</p>
+            <h3 data-i18n="work.p2.title">Interaction Study</h3>
+            <p data-i18n="work.p2.body">A compact Unity 6 scene built to understand the full loop: model or assemble the environment, add a controller, tune lighting, test the feel, and cut what does not earn its place.</p>
+            <ul class="tag-list"><li data-i18n="work.p2.tag1">Unity 6</li><li data-i18n="work.p2.tag2">C#</li><li data-i18n="work.p2.tag3">Level design</li></ul>
+            <p class="work-note" data-i18n="work.p2.note">Coursework build. A playable upload is not public yet.</p>
+          </div>
+        </article>
+
+        <article data-spotlight class="work-card work-card-text reveal" id="work-portfolio">
+          <div class="work-copy">
+            <p class="work-kicker" data-i18n="work.p3.kicker">Static site · KZ / RU / EN</p>
+            <h3 data-i18n="work.p3.title">This portfolio</h3>
+            <p data-i18n="work.p3.body">A hand-coded, dependency-light static site with three complete language versions, a lightbox, accessible navigation, and client-side form validation. It is designed to run from any static host without a build step.</p>
+            <ul class="tag-list"><li data-i18n="work.p3.tag1">Semantic HTML</li><li data-i18n="work.p3.tag2">Modern CSS</li><li data-i18n="work.p3.tag3">Accessibility</li></ul>
+            <p class="work-note" data-i18n="work.p3.note">You are looking at it. The full source and decision log are included in the submission.</p>
+          </div>
+          <div class="code-card" aria-hidden="true">
+            <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+            <pre><code>&lt;html lang="kk"&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;main id="main"&gt;…&lt;/main&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+        </article>
+      </div>
+
+      <div class="process reveal">
+        <p class="mini-label" data-i18n="work.processLabel">How I work</p>
+        <div class="process-grid">
+          <div><span aria-hidden="true">01</span><h3 data-i18n="work.process1.title">Frame the problem</h3><p data-i18n="work.process1.body">Write down who it is for, what success looks like, and what is deliberately out of scope.</p></div>
+          <div><span aria-hidden="true">02</span><h3 data-i18n="work.process2.title">Make it visible</h3><p data-i18n="work.process2.body">Sketch the flow before styling it. If the structure is weak, colour will not save it.</p></div>
+          <div><span aria-hidden="true">03</span><h3 data-i18n="work.process3.title">Test with people</h3><p data-i18n="work.process3.body">Watch someone use it. Fix the moment they hesitate, not just the pixel that looks off.</p></div>
+          <div><span aria-hidden="true">04</span><h3 data-i18n="work.process4.title">Ship and learn</h3><p data-i18n="work.process4.body">Keep the release small enough to explain, then document what you would change next.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section beyond" id="beyond" aria-labelledby="beyond-title">
+      <div class="section-head reveal">
+        <p class="section-label" data-i18n="beyond.label">05 / Beyond the screen</p>
+        <h2 id="beyond-title" data-i18n="beyond.title">The parts of me that don't compile.</h2>
+        <p class="section-intro" data-i18n="beyond.intro">Football, comics, graphite, and a stage. These are not side notes to the engineering story — they are where I practise observation, rhythm, and taste.</p>
+      </div>
+
+      <div class="gallery">
+        <button class="gallery-item gallery-item-tall reveal" type="button" data-lightbox="abai-theater">
+          <img src="assets/abai-theater.svg" width="700" height="900" alt="Stage illustration with a single silhouette in a spotlight and deep red curtains." data-i18n-alt="gallery.theater.alt" decoding="async">
+          <span class="gallery-overlay"><span class="gallery-meta" data-i18n="gallery.theater.meta">School theatre · 1st place</span><strong data-i18n="gallery.theater.title">Young Abai</strong><span class="gallery-open" data-i18n="gallery.view">View ↗</span></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-lightbox="barca-childhood">
+          <img src="assets/barca-childhood.svg" width="800" height="700" alt="Illustration of blaugrana football stripes, a worn ball, and a childhood bedroom wall." data-i18n-alt="gallery.barca.alt" decoding="async">
+          <span class="gallery-overlay"><span class="gallery-meta" data-i18n="gallery.barca.meta">FC Barcelona · Since the beginning</span><strong data-i18n="gallery.barca.title">A childhood in blaugrana</strong><span class="gallery-open" data-i18n="gallery.view">View ↗</span></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-lightbox="ordabasy-stadium">
+          <img src="assets/ordabasy-stadium.svg" width="900" height="600" alt="Illustration of a local stadium at dusk with blue and yellow stands." data-i18n-alt="gallery.ordabasy.alt" decoding="async">
+          <span class="gallery-overlay"><span class="gallery-meta" data-i18n="gallery.ordabasy.meta">FC Ordabasy Shymkent · Local pride</span><strong data-i18n="gallery.ordabasy.title">Home end</strong><span class="gallery-open" data-i18n="gallery.view">View ↗</span></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-lightbox="marvel-comics">
+          <img src="assets/marvel-comics.svg" width="700" height="900" alt="Illustration of a comic page with bold panels, halftone dots, and a speech bubble." data-i18n-alt="gallery.comics.alt" decoding="async">
+          <span class="gallery-overlay"><span class="gallery-meta" data-i18n="gallery.comics.meta">Marvel comics · Collection &amp; study</span><strong data-i18n="gallery.comics.title">Panel by panel</strong><span class="gallery-open" data-i18n="gallery.view">View ↗</span></span>
+        </button>
+        <button class="gallery-item gallery-item-wide reveal" type="button" data-lightbox="pencil-sketch">
+          <img src="assets/pencil-sketch.svg" width="1200" height="700" alt="Illustration of a pencil drawing in progress, with graphite marks and an eraser." data-i18n-alt="gallery.sketch.alt" decoding="async">
+          <span class="gallery-overlay"><span class="gallery-meta" data-i18n="gallery.sketch.meta">Pencil sketching · Ongoing</span><strong data-i18n="gallery.sketch.title">Graphite practice</strong><span class="gallery-open" data-i18n="gallery.view">View ↗</span></span>
+        </button>
+      </div>
+      <div class="beyond-foot reveal">
+        <p class="gallery-note" data-i18n="gallery.note">All visuals on this page are original vector illustrations. No third-party faces, student screenshots, or copyrighted artwork are reproduced.</p>
+        <blockquote class="beyond-quote" data-i18n="beyond.quote">The stage and the code review ask for the same thing: know your intention, then make it legible to someone else.</blockquote>
+      </div>
+    </section>
+
+    <section class="section goals" id="goals" aria-labelledby="goals-title">
+      <div class="section-head reveal">
+        <p class="section-label" data-i18n="goals.label">06 / What's next</p>
+        <h2 id="goals-title" data-i18n="goals.title">A career at the intersection of play and craft.</h2>
+      </div>
+
+      <div class="goals-grid">
+        <article class="goal-card goal-card-dark reveal">
+          <p class="goal-kicker" data-i18n="goals.career.kicker">Career</p>
+          <h3 data-i18n="goals.career.title">Marvel Games — or a team like it.</h3>
+          <p data-i18n="goals.career.body">My long-term goal is to work on games: the systems behind them, the interfaces around them, and the moments that make a player feel capable. Marvel Games is the aspiration that keeps the direction clear, not a claim of affiliation.</p>
+          <ul class="goal-list">
+            <li data-i18n="goals.career.b1">Grow into gameplay or UI engineering.</li>
+            <li data-i18n="goals.career.b2">Build tools that help creative teams move faster.</li>
+            <li data-i18n="goals.career.b3">Work on products with a story worth caring about.</li>
+          </ul>
+        </article>
+
+        <article class="goal-card goal-card-light reveal">
+          <p class="goal-kicker" data-i18n="goals.personal.kicker">Personal</p>
+          <h3 data-i18n="goals.personal.title">Back to the stage.</h3>
+          <p data-i18n="goals.personal.body">I want to return to vocal training and community theatre. Not as a career pivot — as a way to keep the part of me that listens for rhythm, breath, and an audience.</p>
+          <ul class="goal-list">
+            <li data-i18n="goals.personal.b1">Restart regular vocal practice.</li>
+            <li data-i18n="goals.personal.b2">Join a local theatre group.</li>
+            <li data-i18n="goals.personal.b3">Keep the Abai story in my repertoire.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="goals-note reveal" data-i18n="goals.note">These are aspirations. They are written as direction, not as achievements.</p>
+    </section>
+
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <p class="section-label" data-i18n="contact.label">07 / Contact</p>
+          <h2 id="contact-title" data-i18n="contact.title">Let’s discuss an internship or a project.</h2>
+          <p class="contact-lead" data-i18n="contact.body">I am seeking a first internship.</p>
+
+          <div class="contact-route">
+            <p class="mini-label" data-i18n="contact.emailLabel">Email</p>
+            <div class="email-row">
+              <a class="contact-email" href="mailto:n_abu@kbtu.kz?subject=Portfolio%20enquiry%20%E2%80%94%20Abu%20Nurbol">n_abu@kbtu.kz</a>
+              <button type="button" class="btn btn-small copy-btn" id="copy-email" data-copy="n_abu@kbtu.kz">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 4.5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v7A1.5 1.5 0 0 0 5 12.5h.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span data-i18n="contact.copy">Copy</span>
+              </button>
+            </div>
+            <p class="contact-route-note" data-i18n="contact.emailNote">Direct contact.</p>
+            <div class="contact-social">
+              <a href="https://t.me/kyonrb" target="_blank" rel="noopener noreferrer">
+                <span>Telegram</span><span class="mono">@kyonrb</span>
+                <span class="sr-only">(<span data-i18n="external">opens in a new tab</span>)</span>
+              </a>
+              <a href="https://instagram.com/kyonrb" target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span><span class="mono">@kyonrb</span>
+                <span class="sr-only">(<span data-i18n="external">opens in a new tab</span>)</span>
+              </a>
+            </div>
+            <a class="text-link" href="https://kbtu.edu.kz/en/schools/school-of-information-technology-and-engineering/contacts-of-the-school-of-information-technology-and-engineering" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="contact.links">KBTU · IT &amp; Engineering contacts</span>
+              <span class="sr-only">(<span data-i18n="external">opens in a new tab</span>)</span>
+              <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="privacy-card">
+            <p class="mini-label" data-i18n="contact.privacyTitle">Privacy note</p>
+            <p data-i18n="contact.privacyBody">Nothing is sent to or stored by this website.</p>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <div class="form-header">
+            <h3 data-i18n="contact.formTitle">Send a message</h3>
+            <span class="form-badge" aria-hidden="true">KZ · RU · EN</span>
+          </div>
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="name" data-i18n="form.name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Name" data-i18n-placeholder="form.namePlaceholder" aria-describedby="name-error" required>
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email" data-i18n="form.email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" data-i18n-placeholder="form.emailPlaceholder" aria-describedby="email-error" required>
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="subject" data-i18n="form.subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Internship, collaboration, or a question" data-i18n-placeholder="form.subjectPlaceholder" aria-describedby="subject-error" required>
+              <p class="field-error" id="subject-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="message" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="A little context helps me reply well." data-i18n-placeholder="form.messagePlaceholder" aria-describedby="message-error" required></textarea>
+              <p class="field-error" id="message-error" aria-live="polite"></p>
+            </div>
+            <p class="form-summary" id="form-summary" role="alert" hidden></p>
+            <button class="btn btn-primary btn-submit" type="submit">
+              <span data-i18n="form.submit">Open email draft</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-note" data-i18n="form.note">This form opens a draft in the email app. Nothing is sent or stored by this site.</p>
+            <p class="form-success" id="form-success" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">AN</span>
+        <div>
+          <p class="footer-name" data-i18n="brand.name">Abu Nurbol</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">Information systems, clear interfaces and considered delivery.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p data-i18n="footer.built">Designed and built by me, Abu Nurbol.</p>
+        <p><span data-i18n="footer.updated">Last updated December 2026</span> · <a href="#contact" data-i18n="footer.privacy">Privacy</a></p>
+        <p class="footer-note" data-i18n="footer.note">No analytics, cookies, or third-party trackers are used.</p>
+      </div>
+      <a class="footer-top" href="#top"><span data-i18n="footer.top">Back to top</span><span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="footer.top">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image viewer" data-i18n-aria-label="lightbox.close">×</button>
+      <div class="lightbox-media"><img id="lightbox-image" alt=""></div>
+      <div class="lightbox-caption">
+        <p class="lightbox-meta" id="lightbox-meta"></p>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-text"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" aria-label="Previous image" data-i18n-aria-label="lightbox.prev">←</button>
+          <span id="lightbox-count" aria-live="polite"></span>
+          <button type="button" id="lightbox-next" aria-label="Next image" data-i18n-aria-label="lightbox.next">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="nojs-note" lang="en">This portfolio uses JavaScript for language switching and the image viewer. The English content remains readable without it.</p>
+    <p class="nojs-note" lang="ru">Для переключения языка и просмотра изображений нужен JavaScript. Английская версия остаётся доступной.</p>
+    <p class="nojs-note" lang="kk">Тілді ауыстыру және суреттерді қарау үшін JavaScript қажет. Ағылшын нұсқасы қолжетімді болып қалады.</p>
+  </noscript>
+
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

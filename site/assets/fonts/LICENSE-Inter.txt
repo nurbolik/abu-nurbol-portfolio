@@ -1,0 +1,10 @@
+Inter font family — subset files inter-regular.woff, inter-medium.woff, inter-semibold.woff
+
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The full licence text is available at https://openfontlicense.org/open-font-license-official-text/
+
+The files in this folder are unmodified glyph subsets (Latin + Cyrillic) of the
+original Inter fonts, converted to WOFF for self-hosting. They are distributed
+with the portfolio under the same licence and are not sold by themselves.

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1400" height="820" fill="#f3efe5"/>
+  <text x="50" y="58" font-family="'Cascadia Mono', Consolas, monospace" font-size="13" letter-spacing="3" fill="#b63a23">FIGURE 3 / INFORMATION ARCHITECTURE</text>
+  <text x="50" y="100" font-family="Georgia, serif" font-size="34" fill="#141414">One page, seven deliberate stops.</text>
+  <text x="50" y="128" font-size="14" fill="#625b50">Single static document · anchor navigation · three language states · no separate routes to maintain.</text>
+
+  <rect x="520" y="158" width="360" height="62" fill="#141414"/>
+  <text x="700" y="184" text-anchor="middle" font-family="'Cascadia Mono', Consolas, monospace" font-size="11" letter-spacing="2" fill="#f3efe5">ENTRY / index.html</text>
+  <text x="700" y="204" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#f3efe5">Portfolio home</text>
+
+  <g stroke="#625b50" stroke-width="1.2" fill="none">
+    <path d="M700 220v44M700 264H145M700 264h0M700 264h185M700 264h370M700 264h555M700 264h740M700 264h925M700 264h1110"/>
+    <path d="M145 264v34M330 264v34M515 264v34M700 264v34M885 264v34M1070 264v34M1255 264v34"/>
+  </g>
+
+  <g font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="1" fill="#b63a23">
+    <text x="145" y="320" text-anchor="middle">01 / ABOUT</text>
+    <text x="330" y="320" text-anchor="middle">02 / EDUCATION</text>
+    <text x="515" y="320" text-anchor="middle">03 / EXPERIENCE</text>
+    <text x="700" y="320" text-anchor="middle">04 / WORK</text>
+    <text x="885" y="320" text-anchor="middle">05 / BEYOND</text>
+    <text x="1070" y="320" text-anchor="middle">06 / GOALS</text>
+    <text x="1255" y="320" text-anchor="middle">07 / CONTACT</text>
+  </g>
+
+  <g fill="#f7f3e9" stroke="#d4cab8">
+    <rect x="55" y="336" width="180" height="134"/>
+    <rect x="240" y="336" width="180" height="134"/>
+    <rect x="425" y="336" width="180" height="134"/>
+    <rect x="610" y="336" width="180" height="134"/>
+    <rect x="795" y="336" width="180" height="134"/>
+    <rect x="980" y="336" width="180" height="134"/>
+    <rect x="1165" y="336" width="180" height="134"/>
+  </g>
+
+  <g font-size="12" fill="#141414">
+    <g transform="translate(68 358)">
+      <text>Narrative</text><text y="22">Quick facts</text><text y="44">“Currently” panel</text><text y="66" fill="#625b50">No private data</text>
+    </g>
+    <g transform="translate(253 358)">
+      <text>KBTU / IS degree</text><text y="22">Previous education*</text><text y="44">8 course areas</text><text y="66" fill="#625b50">No grades/transcript</text>
+    </g>
+    <g transform="translate(438 358)">
+      <text>UNT Center</text><text y="22">Marvel Pulse</text><text y="44">Unity 6 coursework</text><text y="66" fill="#625b50">Role + outcomes</text>
+    </g>
+    <g transform="translate(623 358)">
+      <text>Marvel Pulse</text><text y="22">Unity 6 study</text><text y="44">This portfolio</text><text y="66" fill="#625b50">Lightbox case studies</text>
+    </g>
+    <g transform="translate(808 358)">
+      <text>Theatre / Abai</text><text y="22">FC Barcelona</text><text y="44">Ordabasy / comics</text><text y="66" fill="#625b50">Pencil gallery</text>
+    </g>
+    <g transform="translate(993 358)">
+      <text>Marvel Games goal</text><text y="22">Vocals + theatre</text><text y="44">Aspiration note</text><text y="66" fill="#625b50">No affiliation claim</text>
+    </g>
+    <g transform="translate(1178 358)">
+      <text>Official KBTU email</text><text y="22">Contact form → mailto</text><text y="44">Privacy note</text><text y="66" fill="#625b50">No transmission</text>
+    </g>
+  </g>
+
+  <g transform="translate(55 520)">
+    <rect width="560" height="106" fill="#e9e2d3" stroke="#d4cab8"/>
+    <text x="18" y="26" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#b63a23">LANGUAGE STATE</text>
+    <text x="18" y="50" font-size="13">One document, three complete bundles:</text>
+    <text x="18" y="72" font-family="'Cascadia Mono', Consolas, monospace" font-size="12">/?lang=kk  ·  /?lang=ru  ·  /?lang=en</text>
+    <text x="18" y="91" font-size="11" fill="#625b50">Switch persists in localStorage; URL stays shareable.</text>
+  </g>
+
+  <g transform="translate(635 520)">
+    <rect width="330" height="106" fill="#e9e2d3" stroke="#d4cab8"/>
+    <text x="18" y="26" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#b63a23">PERSISTENT ELEMENTS</text>
+    <text x="18" y="50" font-size="13">Sticky header + language switch</text>
+    <text x="18" y="70" font-size="13">Skip link · mobile drawer</text>
+    <text x="18" y="90" font-size="13">Footer + privacy statement</text>
+  </g>
+
+  <g transform="translate(985 520)">
+    <rect width="360" height="106" fill="#141414"/>
+    <text x="18" y="26" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#e9a58f">EXTERNAL EXITS</text>
+    <text x="18" y="50" font-size="13" fill="#f3efe5">KBTU contact page (new tab)</text>
+    <text x="18" y="70" font-size="13" fill="#f3efe5">Visitor’s email client (mailto)</text>
+    <text x="18" y="90" font-size="11" fill="#bdb6a8">No other outbound journeys.</text>
+  </g>
+
+  <text x="55" y="684" font-size="11" fill="#625b50">* Previous school name is intentionally omitted; the page explains why. All sections are reachable from the header, mobile drawer and footer.</text>
+  <line x1="55" y1="708" x2="1345" y2="708" stroke="#d4cab8"/>
+  <text x="55" y="736" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="1" fill="#625b50">SITEMAP V1.0 · 2026-12-06 · SOURCE: docs/diagrams/sitemap.svg</text>
+</svg>

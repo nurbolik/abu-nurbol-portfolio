@@ -1,0 +1,19 @@
+# Build artifacts (generated after the source release commit)
+*.pdf
+
+# Local tools and caches
+.tools/
+.deps/
+node_modules/
+__pycache__/
+*.pyc
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+evidence/ai_pages/
+evidence/report_pages/
+docs/diagrams/*-raw.png
+

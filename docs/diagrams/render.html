@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagram render</title>
+  <style>
+    body { margin: 0; background: #fff; font-family: Georgia, serif; }
+    .diagram { padding: 28px; background: #fff; }
+    .diagram + .diagram { border-top: 1px solid #ddd; }
+    h2 { font: 600 18px Arial, sans-serif; color: #141414; margin: 0 0 14px; }
+    .mermaid { background: #fff; }
+  </style>
+</head>
+<body>
+  <section class="diagram" id="use-case">
+    <h2>Figure 1 — Use-case view</h2>
+    <pre class="mermaid" id="use-case-source"></pre>
+  </section>
+  <section class="diagram" id="component">
+    <h2>Figure 2 — Component and deployment view</h2>
+    <pre class="mermaid" id="component-source"></pre>
+  </section>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'Arial, sans-serif',
+        fontSize: '14px',
+        primaryColor: '#f7f3e9',
+        primaryTextColor: '#141414',
+        primaryBorderColor: '#b63a23',
+        lineColor: '#625b50',
+        secondaryColor: '#e9e2d3',
+        tertiaryColor: '#fff7f4'
+      },
+      flowchart: { curve: 'basis', nodeSpacing: 34, rankSpacing: 48, padding: 18 }
+    });
+    const pairs = [
+      ['use-case-source', 'use-case.mmd'],
+      ['component-source', 'component.mmd']
+    ];
+    for (const [id, file] of pairs) {
+      const source = await (await fetch(file)).text();
+      const el = document.getElementById(id);
+      el.textContent = source;
+      const { svg } = await mermaid.render(id.replace('-source', '-svg'), source);
+      el.innerHTML = svg;
+      el.dataset.ready = 'true';
+    }
+  </script>
+</body>
+</html>

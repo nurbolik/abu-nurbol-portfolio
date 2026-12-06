@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Marvel Pulse interface illustration</title>
+  <desc id="desc">A dark editorial news dashboard with a red lead story, compact story cards, a search bar, and category filters.</desc>
+  <defs>
+    <linearGradient id="lead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#df533e"/><stop offset="1" stop-color="#7e1d16"/>
+    </linearGradient>
+    <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#f3efe5" opacity="0.22"/>
+    </pattern>
+    <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000" flood-opacity="0.4"/></filter>
+  </defs>
+  <rect width="1200" height="760" fill="#101014"/>
+  <g filter="url(#shadow)">
+    <rect x="70" y="54" width="1060" height="652" rx="4" fill="#17171c" stroke="#2d2d34"/>
+  </g>
+  <rect x="70" y="54" width="1060" height="48" fill="#1d1d23"/>
+  <circle cx="96" cy="78" r="4" fill="#df533e"/><circle cx="110" cy="78" r="4" fill="#c9963c"/><circle cx="124" cy="78" r="4" fill="#4f8060"/>
+  <g font-family="'Cascadia Mono', Consolas, monospace" fill="#6f6f7a" font-size="11" letter-spacing="1.5">
+    <text x="150" y="82">MARVELPULSE.APP</text>
+    <text x="1062" y="82" text-anchor="end">LIVE / 2026</text>
+  </g>
+  <g>
+    <rect x="70" y="102" width="176" height="604" fill="#131318" stroke="#28282f"/>
+    <text x="96" y="150" font-family="'Iowan Old Style', Georgia, serif" font-size="27" fill="#f3efe5">MP<tspan fill="#df533e">.</tspan></text>
+    <text x="96" y="172" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="2" fill="#777781">MARVEL PULSE</text>
+    <g font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9aa4">
+      <rect x="88" y="206" width="140" height="32" rx="3" fill="#df533e" opacity="0.14"/>
+      <text x="104" y="226" fill="#f3efe5">●  Today</text>
+      <text x="104" y="266">◆  Comics</text>
+      <text x="104" y="304">◆  Film &amp; TV</text>
+      <text x="104" y="342">◆  Games</text>
+      <text x="104" y="380">◆  Culture</text>
+      <text x="104" y="418">◇  Saved</text>
+    </g>
+    <line x1="96" y1="476" x2="220" y2="476" stroke="#2b2b33"/>
+    <text x="96" y="502" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.5" fill="#6f6f7a">YOUR BRIEFING</text>
+    <text x="96" y="546" font-family="'Iowan Old Style', Georgia, serif" font-size="38" fill="#f3efe5">07</text>
+    <text x="96" y="564" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#6f6f7a">STORIES TO READ</text>
+    <rect x="96" y="612" width="124" height="1" fill="#2b2b33"/>
+    <text x="96" y="642" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#6f6f7a">DARK MODE / ON</text>
+  </g>
+  <g>
+    <text x="282" y="146" font-family="'Iowan Old Style', Georgia, serif" font-size="38" fill="#f3efe5">Good morning, reader.</text>
+    <text x="282" y="170" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#85858f">The stories worth your coffee break.</text>
+    <rect x="850" y="124" width="242" height="34" rx="17" fill="#202027" stroke="#2f2f38"/>
+    <circle cx="868" cy="141" r="5" fill="none" stroke="#6f6f7a" stroke-width="1.5"/><path d="m872 145 5 5" stroke="#6f6f7a" stroke-width="1.5"/>
+    <text x="888" y="145" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#6f6f7a">Search stories</text>
+  </g>
+  <g>
+    <rect x="282" y="196" width="560" height="300" rx="4" fill="url(#lead)"/>
+    <rect x="282" y="196" width="560" height="300" rx="4" fill="url(#halftone)"/>
+    <path d="M730 196h112v300H650Z" fill="#141414" opacity="0.16"/>
+    <circle cx="744" cy="262" r="88" fill="none" stroke="#f3efe5" stroke-width="1" opacity="0.3"/>
+    <circle cx="744" cy="262" r="54" fill="none" stroke="#f3efe5" stroke-width="1" opacity="0.22"/>
+    <g font-family="'Cascadia Mono', Consolas, monospace" fill="#f3efe5">
+      <text x="310" y="234" font-size="9" letter-spacing="2">LEAD STORY / COMICS</text>
+      <text x="310" y="436" font-size="9" letter-spacing="1.5" opacity="0.72">8 MIN READ</text>
+    </g>
+    <text x="310" y="338" font-family="'Iowan Old Style', Georgia, serif" font-size="53" fill="#fff8ed">The panel</text>
+    <text x="310" y="390" font-family="'Iowan Old Style', Georgia, serif" font-size="53" font-style="italic" fill="#fff8ed">that changed</text>
+    <text x="310" y="442" font-family="'Iowan Old Style', Georgia, serif" font-size="53" fill="#fff8ed">the page.</text>
+    <text x="310" y="474" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#f7d9cf">A close read of pacing, silence, and the art of the reveal.</text>
+  </g>
+  <g>
+    <rect x="858" y="196" width="234" height="142" rx="3" fill="#1e1e25" stroke="#2d2d35"/>
+    <rect x="858" y="196" width="234" height="4" fill="#c9963c"/>
+    <text x="876" y="224" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.5" fill="#c9963c">FILM &amp; TV</text>
+    <text x="876" y="260" font-family="'Iowan Old Style', Georgia, serif" font-size="23" fill="#f3efe5">A quieter kind</text>
+    <text x="876" y="286" font-family="'Iowan Old Style', Georgia, serif" font-size="23" fill="#f3efe5">of spectacle.</text>
+    <text x="876" y="318" font-family="'Segoe UI', Arial, sans-serif" font-size="9" fill="#85858f">6 min read</text>
+    <rect x="858" y="354" width="234" height="142" rx="3" fill="#1e1e25" stroke="#2d2d35"/>
+    <rect x="858" y="354" width="234" height="4" fill="#4f8060"/>
+    <text x="876" y="382" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.5" fill="#78a887">GAMES</text>
+    <text x="876" y="418" font-family="'Iowan Old Style', Georgia, serif" font-size="23" fill="#f3efe5">Why the controller</text>
+    <text x="876" y="444" font-family="'Iowan Old Style', Georgia, serif" font-size="23" fill="#f3efe5">feels like a story.</text>
+    <text x="876" y="476" font-family="'Segoe UI', Arial, sans-serif" font-size="9" fill="#85858f">4 min read</text>
+  </g>
+  <g>
+    <text x="282" y="544" font-family="'Cascadia Mono', Consolas, monospace" font-size="9" letter-spacing="2" fill="#777781">LATEST / ALL STORIES</text>
+    <g>
+      <rect x="282" y="564" width="248" height="112" rx="3" fill="#1c1c22" stroke="#2c2c34"/>
+      <rect x="282" y="564" width="5" height="112" fill="#df533e"/>
+      <text x="304" y="590" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#df533e">COMICS</text>
+      <text x="304" y="620" font-family="'Iowan Old Style', Georgia, serif" font-size="20" fill="#f3efe5">Ink, shadow,</text>
+      <text x="304" y="644" font-family="'Iowan Old Style', Georgia, serif" font-size="20" fill="#f3efe5">and intent.</text>
+      <text x="304" y="666" font-family="'Segoe UI', Arial, sans-serif" font-size="8" fill="#777781">5 min read</text>
+    </g>
+    <g>
+      <rect x="546" y="564" width="248" height="112" rx="3" fill="#1c1c22" stroke="#2c2c34"/>
+      <rect x="546" y="564" width="5" height="112" fill="#c9963c"/>
+      <text x="568" y="590" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#c9963c">CULTURE</text>
+      <text x="568" y="620" font-family="'Iowan Old Style', Georgia, serif" font-size="20" fill="#f3efe5">The midnight</text>
+      <text x="568" y="644" font-family="'Iowan Old Style', Georgia, serif" font-size="20" fill="#f3efe5">release queue.</text>
+      <text x="568" y="666" font-family="'Segoe UI', Arial, sans-serif" font-size="8" fill="#777781">7 min read</text>
+    </g>
+    <g>
+      <rect x="810" y="564" width="282" height="112" rx="3" fill="#1c1c22" stroke="#2c2c34"/>
+      <rect x="810" y="564" width="5" height="112" fill="#4f8060"/>
+      <text x="832" y="590" font-family="'Cascadia Mono', Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#78a887">GAMES</text>
+      <text x="832" y="620" font-family="'Iowan Old Style', Georgia, serif" font-size="20" fill="#f3efe5">Small systems,</text>
+      <text x="832" y="644" font-family="'Iowan Old Style', Georgia, serif" font-size="20" fill="#f3efe5">big feelings.</text>
+      <text x="832" y="666" font-family="'Segoe UI', Arial, sans-serif" font-size="8" fill="#777781">9 min read</text>
+    </g>
+  </g>
+</svg>

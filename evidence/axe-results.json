@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-06T14:58:45.008877+00:00",
+  "axeVersion": "4.10.2",
+  "runs": [
+    {
+      "lang": "en",
+      "viewport": "1440x1000",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 52
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "en",
+      "viewport": "390x844",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 49
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "ru",
+      "viewport": "1440x1000",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 50
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "ru",
+      "viewport": "390x844",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 49
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "kk",
+      "viewport": "1440x1000",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 52
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "kk",
+      "viewport": "390x844",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 49
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "en",
+      "viewport": "1440x1000",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 52
+        }
+      ],
+      "passes": 49
+    },
+    {
+      "lang": "kk",
+      "viewport": "390x844",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 49
+        }
+      ],
+      "passes": 49
+    }
+  ]
+}

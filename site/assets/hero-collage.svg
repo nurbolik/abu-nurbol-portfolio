@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Abu Nurbol — typographic portrait card</title>
+  <desc id="desc">Cream and black editorial composition with the initials AN, a red sun, halftone dots, and a Kazakh ram-horn ornament.</desc>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.35" fill="#f3efe5" opacity="0.28"/>
+    </pattern>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#f3efe5" stroke-width="0.7" opacity="0.08"/>
+    </pattern>
+    <clipPath id="card"><rect x="0" y="0" width="720" height="900"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="720" height="900" fill="#141414"/>
+    <rect width="720" height="900" fill="url(#grid)"/>
+    <circle cx="586" cy="154" r="118" fill="#c8442b"/>
+    <circle cx="586" cy="154" r="96" fill="none" stroke="#141414" stroke-width="1.2" opacity="0.35"/>
+    <path d="M0 576C126 528 228 606 354 560s226-24 366 28v312H0Z" fill="#f3efe5"/>
+    <path d="M0 652c132-44 226 42 354 2s236-20 366 26v220H0Z" fill="#e5ddcd"/>
+    <rect x="0" y="0" width="720" height="900" fill="url(#dots)" opacity="0.5"/>
+    <g fill="none" stroke="#f3efe5" stroke-width="1" opacity="0.55">
+      <path d="M56 64h608M56 836h608"/>
+      <path d="M56 64v772M664 64v772"/>
+    </g>
+    <g font-family="'Cascadia Mono', Consolas, monospace" fill="#f3efe5">
+      <text x="56" y="104" font-size="17" letter-spacing="4">PORTFOLIO / 2026</text>
+      <text x="664" y="104" font-size="17" letter-spacing="2" text-anchor="end">ALMATY · KZ</text>
+      <text x="56" y="770" font-size="15" letter-spacing="4" fill="#8f887c">INFORMATION SYSTEMS</text>
+      <text x="664" y="770" font-size="15" letter-spacing="2" text-anchor="end" fill="#8f887c">KBTU · 3RD YEAR</text>
+      <text x="56" y="810" font-size="14" letter-spacing="2" fill="#8f887c">43.2389° N / 76.8897° E</text>
+      <text x="664" y="810" font-size="14" letter-spacing="2" text-anchor="end" fill="#8f887c">KZ · RU · EN</text>
+    </g>
+    <text x="42" y="450" font-family="'Iowan Old Style', Georgia, serif" font-size="330" font-weight="500" letter-spacing="-28" fill="#f3efe5">AN</text>
+    <path d="M42 490h366" stroke="#f3efe5" stroke-width="1.5"/>
+    <text x="44" y="532" font-family="'Iowan Old Style', Georgia, serif" font-style="italic" font-size="43" fill="#f3efe5">Systems. Stories.</text>
+    <g transform="translate(590 690)" fill="none" stroke="#c8442b" stroke-width="6" stroke-linecap="round">
+      <path d="M0 44c18-42 44-42 56-16 9 20-8 36-25 28-18-8-12-34 9-46 22-13 44 0 52 20"/>
+      <path d="M118 44c-18-42-44-42-56-16-9 20 8 36 25 28 18-8 12-34-9-46"/>
+    </g>
+    <circle cx="722" cy="884" r="120" fill="none" stroke="#c8442b" stroke-width="1.5" opacity="0.7"/>
+    <rect x="14" y="14" width="692" height="872" fill="none" stroke="#f3efe5" stroke-width="1" opacity="0.25"/>
+  </g>
+</svg>

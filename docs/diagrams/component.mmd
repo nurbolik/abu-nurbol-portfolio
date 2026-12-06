@@ -1,0 +1,37 @@
+%% Component diagram for the static portfolio
+%% Render with Mermaid 11+
+flowchart TB
+  classDef browser fill:#f7f3e9,color:#141414,stroke:#b63a23,stroke-width:1.2px
+  classDef file fill:#e9e2d3,color:#141414,stroke:#625b50
+  classDef external fill:#fff7f4,color:#141414,stroke:#625b50,stroke-dasharray: 4 3
+  classDef host fill:#141414,color:#f3efe5,stroke:#141414
+
+  subgraph HOST["Static release · InfinityFree /htdocs"]
+    direction LR
+    H1["index.html"]:::file
+    H2["styles.css"]:::file
+    H3["translations.js"]:::file
+    H4["app.js"]:::file
+    H5["assets/*.svg"]:::file
+    H1 ~~~ H2 ~~~ H3 ~~~ H4 ~~~ H5
+  end
+
+  subgraph BROWSER["Visitor's browser"]
+    direction TB
+    UI["Rendered page<br/>semantic HTML + CSS"]:::browser
+    I18N["translations.js<br/>KZ / RU / EN bundles"]:::browser
+    APP["app.js<br/>language, menu, lightbox, form"]:::browser
+    LS[("localStorage<br/>language preference only")]:::file
+    DRAFT["mailto: draft<br/>no server transmission"]:::external
+  end
+
+  HOST --> UI
+  UI --> I18N
+  UI --> APP
+  APP --> LS
+  APP --> DRAFT
+  UI --> KBTU["KBTU contact page<br/>HTTPS"]:::external
+  DRAFT --> MAIL["Visitor's email client"]:::external
+  HOST -. "documents" .-> DOCS["README.md · AGENTS.md · LICENSE"]:::file
+
+  style HOST fill:#141414,color:#f3efe5

@@ -1,0 +1,214 @@
+{
+  "generatedAt": "2026-12-06T14:30:51.258Z",
+  "siteUrl": "https://thomson-nissan-reliable-convenience.trycloudflare.com",
+  "results": [
+    {
+      "id": "T-01",
+      "name": "English page loads with correct language and metadata",
+      "passed": true,
+      "detail": "{\"lang\":\"en\",\"title\":\"Abu Nurbol — Information Systems, KBTU\",\"sections\":10}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:14.496Z"
+    },
+    {
+      "id": "T-02",
+      "name": "All data-i18n elements have visible text",
+      "passed": true,
+      "detail": "0 empty",
+      "severity": "major",
+      "at": "2026-12-06T14:30:14.497Z"
+    },
+    {
+      "id": "T-03-ru",
+      "name": "RU language version renders localized title/navigation",
+      "passed": true,
+      "detail": "{\"htmlLang\":\"ru\",\"title\":\"Абу Нурбол — Информационные системы, КБТУ\",\"nav\":\"\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:15.610Z"
+    },
+    {
+      "id": "T-03-kk",
+      "name": "KK language version renders localized title/navigation",
+      "passed": true,
+      "detail": "{\"htmlLang\":\"kk\",\"title\":\"Абу Нұрбол — Ақпараттық жүйелер, ҚБТУ\",\"nav\":\"\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:16.664Z"
+    },
+    {
+      "id": "T-03-en",
+      "name": "EN language version renders localized title/navigation",
+      "passed": true,
+      "detail": "{\"htmlLang\":\"en\",\"title\":\"Abu Nurbol — Information Systems, KBTU\",\"nav\":\"\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:17.597Z"
+    },
+    {
+      "id": "T-04-en",
+      "name": "EN all images load with alt text",
+      "passed": true,
+      "detail": "16 images OK",
+      "severity": "major",
+      "at": "2026-12-06T14:30:20.372Z"
+    },
+    {
+      "id": "T-04-ru",
+      "name": "RU all images load with alt text",
+      "passed": true,
+      "detail": "16 images OK",
+      "severity": "major",
+      "at": "2026-12-06T14:30:23.159Z"
+    },
+    {
+      "id": "T-04-kk",
+      "name": "KK all images load with alt text",
+      "passed": true,
+      "detail": "16 images OK",
+      "severity": "major",
+      "at": "2026-12-06T14:30:25.013Z"
+    },
+    {
+      "id": "T-05-desktop-en",
+      "name": "desktop EN has no horizontal overflow",
+      "passed": true,
+      "detail": "{\"scroll\":1440,\"inner\":1440,\"body\":1440}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:26.079Z"
+    },
+    {
+      "id": "T-05-desktop-ru",
+      "name": "desktop RU has no horizontal overflow",
+      "passed": true,
+      "detail": "{\"scroll\":1440,\"inner\":1440,\"body\":1440}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:27.005Z"
+    },
+    {
+      "id": "T-05-desktop-kk",
+      "name": "desktop KK has no horizontal overflow",
+      "passed": true,
+      "detail": "{\"scroll\":1440,\"inner\":1440,\"body\":1440}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:27.960Z"
+    },
+    {
+      "id": "T-05-mobile-en",
+      "name": "mobile EN has no horizontal overflow",
+      "passed": true,
+      "detail": "{\"scroll\":390,\"inner\":390,\"body\":390}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:28.935Z"
+    },
+    {
+      "id": "T-05-mobile-ru",
+      "name": "mobile RU has no horizontal overflow",
+      "passed": true,
+      "detail": "{\"scroll\":390,\"inner\":390,\"body\":390}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:29.859Z"
+    },
+    {
+      "id": "T-05-mobile-kk",
+      "name": "mobile KK has no horizontal overflow",
+      "passed": true,
+      "detail": "{\"scroll\":390,\"inner\":390,\"body\":390}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:30.789Z"
+    },
+    {
+      "id": "T-06",
+      "name": "Language switch updates html lang, title, pressed state and preference",
+      "passed": true,
+      "detail": "{\"switchedRu\":{\"lang\":\"ru\",\"title\":\"Абу Нурбол — Информационные системы, КБТУ\",\"pressed\":\"true\"},\"switchedKk\":{\"lang\":\"kk\",\"title\":\"Абу Нұрбол — Ақпараттық жүйелер, ҚБТУ\",\"pressed\":\"true\",\"stored\":\"kk\"}}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:32.342Z"
+    },
+    {
+      "id": "T-07",
+      "name": "Every internal anchor points to an existing target",
+      "passed": true,
+      "detail": "36 anchors OK",
+      "severity": "major",
+      "at": "2026-12-06T14:30:33.290Z"
+    },
+    {
+      "id": "T-08",
+      "name": "Lightbox opens, advances, closes with Escape and restores focus",
+      "passed": true,
+      "detail": "{\"lightbox\":{\"hidden\":false,\"title\":\"Young Abai\",\"img\":\"assets/abai-theater.svg\",\"active\":\"lightbox-close\"},\"lightboxNext\":{\"title\":\"Barcelona since childhood\",\"count\":\"2 / 8\"},\"lightboxClosed\":{\"hidden\":true,\"activeTag\":\"BUTTON\",\"activeData\":\"abai-theater\"}}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:35.099Z"
+    },
+    {
+      "id": "T-09",
+      "name": "Mobile menu opens, locks scroll, closes with Escape",
+      "passed": true,
+      "detail": "{\"menuOpen\":{\"expanded\":\"true\",\"hidden\":false,\"bodyLocked\":true},\"menuClosed\":{\"expanded\":\"false\",\"hidden\":true}}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:36.512Z"
+    },
+    {
+      "id": "T-10-en",
+      "name": "EN empty form shows localized validation and focuses the first field",
+      "passed": true,
+      "detail": "{\"error\":\"Name is required.\",\"invalid\":\"true\",\"summary\":\"Please check the highlighted fields.\",\"summaryHidden\":false,\"activeId\":\"name\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:37.624Z"
+    },
+    {
+      "id": "T-10-ru",
+      "name": "RU empty form shows localized validation and focuses the first field",
+      "passed": true,
+      "detail": "{\"error\":\"Укажите имя.\",\"invalid\":\"true\",\"summary\":\"Проверьте выделенные поля.\",\"summaryHidden\":false,\"activeId\":\"name\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:39.053Z"
+    },
+    {
+      "id": "T-10-kk",
+      "name": "KK empty form shows localized validation and focuses the first field",
+      "passed": true,
+      "detail": "{\"error\":\"Атын жазыңыз.\",\"invalid\":\"true\",\"summary\":\"Белгіленген өрістерді тексеріңіз.\",\"summaryHidden\":false,\"activeId\":\"name\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:40.324Z"
+    },
+    {
+      "id": "T-11",
+      "name": "Valid form shows success and the direct contact address is exposed",
+      "passed": true,
+      "detail": "{\"success\":\"A draft opens in the email app. Review it there before sending. If nothing opens, write to\",\"contactHref\":\"mailto:n_abu@kbtu.kz?subject=Portfolio%20enquiry%20%E2%80%94%20Abu%20Nurbol\"}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:42.834Z"
+    },
+    {
+      "id": "T-12",
+      "name": "No uncaught page errors across the test run",
+      "passed": true,
+      "detail": "0 page errors",
+      "severity": "major",
+      "at": "2026-12-06T14:30:42.834Z"
+    },
+    {
+      "id": "T-13",
+      "name": "No browser console errors across the test run",
+      "passed": true,
+      "detail": "0 console errors",
+      "severity": "major",
+      "at": "2026-12-06T14:30:42.834Z"
+    },
+    {
+      "id": "T-14",
+      "name": "No-JS fallback notice is present",
+      "passed": true,
+      "detail": "true",
+      "severity": "major",
+      "at": "2026-12-06T14:30:42.835Z"
+    },
+    {
+      "id": "T-14b",
+      "name": "Short mobile viewport can scroll the menu and reach Contact",
+      "passed": true,
+      "detail": "{\"menuMetrics\":{\"clientHeight\":472,\"scrollHeight\":485,\"overflowY\":\"auto\"},\"shortMenu\":{\"hidden\":true,\"expanded\":\"false\",\"contactTop\":12.546875}}",
+      "severity": "major",
+      "at": "2026-12-06T14:30:44.581Z"
+    }
+  ]
+}

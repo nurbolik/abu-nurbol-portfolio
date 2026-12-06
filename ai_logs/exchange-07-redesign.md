@@ -118,3 +118,30 @@ theatre — and make it more attractive."
 | Decision | Change | Reason |
 |---|---|---|
 | Accepted | Colour portrait, theatre removed from About, stack card, new stats | My request; every new figure is countable on the page. |
+
+## Follow-up prompt 2 (same session, 20:17)
+
+(verbatim, Russian; sent with a screenshot of the Beyond gallery)
+
+> думаю можно было поменять эти фотографии на более интересные
+
+English translation (by the student): "I think these pictures could be replaced with more interesting ones."
+
+### Model response (changes applied)
+
+- The model did not use photos found online: the report and the gallery note state that no third-party images are
+  published. Instead it drew a new set of five original SVG illustrations in one consistent, polished style, with no
+  lettering inside the art (the old comic page had text that collided with the overlay captions):
+  a dombra in a stage spotlight between red curtains (theatre / Abai); a football on a mowed pitch in front of red-blue
+  stripes (Barcelona, no crest); a stadium at dusk under floodlights with blue and yellow stand lights (Ordabasy, no
+  crest); a four-panel comic page with a skyline, action burst, empty speech bubble and a red star over the moon
+  (no characters or logos); an open sketchbook with a graphite sphere, a perspective cube and a pencil.
+- Gallery shows the illustrations in colour by default (gentle zoom on hover); tiles slightly taller.
+- Alt text rewritten for all five images in en / ru / kk.
+- The model noted that the student's own photos would be the strongest option and that the README replacement
+  checklist still applies (theatre photo: crop or written consent).
+- Re-verified: 31/31 checks, axe 0 violations.
+
+| Decision | Change | Reason |
+|---|---|---|
+| Accepted | Five new original illustrations, colour gallery | More engaging; still original, no third-party faces or trademarks. |

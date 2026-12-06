@@ -25,7 +25,7 @@ InfinityFree URL is claimed. The release is ready for `htdocs`:
 See README.md -> "Deployment to InfinityFree" for the exact steps.
 
 3. FINAL SOURCE COMMIT
-Git commit (v3 site release): 318e71d67f2e2f58daefddb12ede6edfbbfd5726
+Git commit (v3 site release): 53f1332e0e5074bb5951a075e10f0f7aeff1e82d
 Previous release (v2 baseline): 63f21a75671195981fab50c06d645e325edebb13
 Repository: `02_Source.zip` includes the `.git/` folder of the v3 release, so
 the commit above can be checked with `git log`. A documentation-only commit

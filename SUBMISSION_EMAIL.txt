@@ -32,7 +32,7 @@ The package contains:
 Public preview (temporary, not the required InfinityFree host):
 https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en
 
-Final commit: 318e71d67f2e2f58daefddb12ede6edfbbfd5726
+Final commit: 53f1332e0e5074bb5951a075e10f0f7aeff1e82d
 
 Known limitations are stated in 04_Demo.txt and section 6 of the report,
 including the InfinityFree upload status, the photo slots that use original

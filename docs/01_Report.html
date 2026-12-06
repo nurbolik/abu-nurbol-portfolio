@@ -112,7 +112,7 @@
           <dt>Build</dt><dd>Static HTML5, CSS, vanilla JavaScript<br>KZ · RU · EN</dd>
           <dt>Verification</dt><dd>31 automated checks · axe-core 4.10.2 · 8 runs (light + dark) · contrast sweep</dd>
           <dt>Release status</dt><dd>Temporary public HTTPS preview live · InfinityFree upload open</dd>
-          <dt>Final commit</dt><dd><span class="mono">7567d5c831a1ce9c1ce74dbd964d378d3a2a8330</span><br><span class="small">v3 release · v2 baseline 63f21a7</span></dd>
+          <dt>Final commit</dt><dd><span class="mono">318e71d67f2e2f58daefddb12ede6edfbbfd5726</span><br><span class="small">v3 release · v2 baseline 63f21a7</span></dd>
         </dl>
       </div>
     </div>
@@ -485,7 +485,7 @@
   </div>
 
   <h3>Visual system (v3, “Monochrome”)</h3>
-  <p>Iteration 3 replaced the v2 paper-and-ink theme (cream paper, yellow highlight, serif display, monospace body) after the owner judged it not professional enough and asked for white and grey. The v3 system is defined entirely by CSS custom properties: white <code>#ffffff</code> and greys <code>#f6f6f6</code> / <code>#ededed</code> for surfaces, <code>#e6e6e6</code> hairlines, near-black <code>#0f0f0f</code> text and two secondary greys chosen to stay above 4.5:1. A neutral dark theme redefines the same tokens under <code>[data-theme="dark"]</code>. Type is self-hosted Inter in three weights; a monospace stack is kept only for small labels. Components use generous radii (10–36 px), a floating pill header with backdrop blur, bento-style cards and soft layered shadows. Motion is purposeful and short: the name rises in, the portrait reveals with a clip-path, cards fade up with a stagger, project images move from grayscale to colour on hover or focus, a 2 px bar shows scroll progress and the experience rail fills as the reader scrolls. Every animation is disabled by <code>prefers-reduced-motion</code>, and none of it runs without JavaScript, so the no-JS page is fully visible. Colour remains in the content itself — the portrait and the illustrations — rather than in the interface.</p>
+  <p>Iteration 3 replaced the v2 paper-and-ink theme (cream paper, yellow highlight, serif display, monospace body) after the owner judged it not professional enough and asked for white and grey. The v3 system is defined entirely by CSS custom properties: white <code>#ffffff</code> and greys <code>#f6f6f6</code> / <code>#ededed</code> for surfaces, <code>#e6e6e6</code> hairlines, near-black <code>#0f0f0f</code> text and two secondary greys chosen to stay above 4.5:1. A neutral dark theme redefines the same tokens under <code>[data-theme="dark"]</code>. Type is self-hosted Inter in three weights; a monospace stack is kept only for small labels. Components use generous radii (10–36 px), a floating pill header with backdrop blur, bento-style cards and soft layered shadows. Motion is purposeful and short: the name rises in, the portrait (always in full colour) reveals with a clip-path, cards fade up with a stagger, project images move from grayscale to colour on hover or focus, a 2 px bar shows scroll progress and the experience rail fills as the reader scrolls. Every animation is disabled by <code>prefers-reduced-motion</code>, and none of it runs without JavaScript, so the no-JS page is fully visible. Colour remains in the content itself — the portrait and the illustrations — rather than in the interface.</p>
 </section>
 
 <!-- ============================== UML ============================== -->
@@ -630,7 +630,7 @@
     <tr><td class="mono">T-14</td><td>NFR-02/04</td><td>Check no-JS notice and default visibility of content.</td><td>Notice present; reveal content visible when `.js` is absent.</td><td class="ok">Pass</td></tr>
     <tr><td class="mono">T-14b</td><td>NFR-01/02</td><td>390 × 568 viewport: open menu, scroll its own overflow, reach Contact.</td><td>Menu `overflow-y:auto` (505/515 px); Contact reached; menu closes.</td><td class="ok">Pass</td></tr>
     <tr><td class="mono">T-15</td><td>NFR-02</td><td>axe-core WCAG 2.1 A/AA + best-practice scan, light and dark themes.</td><td>8 runs (3 languages × 2 viewports + 2 dark-theme runs): 0 violations. axe lists `color-contrast` as incomplete where decorative pseudo-elements hide the background; resolved by T-16.</td><td class="ok">Pass</td></tr>
-    <tr><td class="mono">T-16</td><td>NFR-02</td><td>Computed contrast sweep of every visible text node, light and dark themes.</td><td>190 nodes per theme; minimum 5.56:1 (light), 6.54:1 (dark); 0 below threshold.</td><td class="ok">Pass</td></tr>
+    <tr><td class="mono">T-16</td><td>NFR-02</td><td>Computed contrast sweep of every visible text node, light and dark themes.</td><td>198 nodes per theme; minimum 5.56:1 (light), 6.54:1 (dark); 0 below threshold.</td><td class="ok">Pass</td></tr>
     <tr><td class="mono">T-17</td><td>NFR-02/03</td><td>Toggle dark theme, reload, toggle back.</td><td>`data-theme`, `aria-pressed` and stored value update; persists across reload.</td><td class="ok">Pass</td></tr>
     <tr><td class="mono">T-18</td><td>FR-08</td><td>Click Copy in RU; read clipboard and toast.</td><td>Clipboard = n_abu@kbtu.kz; toast “Адрес почты скопирован.” shown in a status region.</td><td class="ok">Pass</td></tr>
     <tr><td class="mono">T-19</td><td>NFR-07</td><td>Scroll to the end of the page.</td><td>Progress bar scaleX(1); back-to-top visible; header elevated; nav marks Contact.</td><td class="ok">Pass</td></tr>
@@ -758,7 +758,7 @@
   <h3>Final release identifiers</h3>
   <table>
     <tr><th style="width:28%">Field</th><th>Value</th></tr>
-    <tr><td>Final commit (v3 site release)</td><td class="mono">7567d5c831a1ce9c1ce74dbd964d378d3a2a8330</td></tr>
+    <tr><td>Final commit (v3 site release)</td><td class="mono">318e71d67f2e2f58daefddb12ede6edfbbfd5726</td></tr>
     <tr><td>Previous release (v2 baseline)</td><td class="mono">63f21a75671195981fab50c06d645e325edebb13</td></tr>
     <tr><td>Public HTTPS URL</td><td class="mono">https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en</td></tr>
     <tr><td>Release archive</td><td>`02_Source.zip` (includes the `.git` history of the v3 release)</td></tr>
@@ -817,7 +817,7 @@
     <tr><td>04</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Security/maintainability review</td><td>5 accepted, 1 corrected, 1 rejected. No XSS sink or secret found. Test hooks removed.</td></tr>
     <tr><td>05</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Debugging/layout review</td><td>Used to rebalance work cards/gallery and remove duplicated labels; re-tested at 1440/390.</td></tr>
     <tr><td>06</td><td>6 Dec 2026 · DeepSeek Harness</td><td>Independent first-visit/release review</td><td>Used as an AI proxy for peer review; human peer test remains outstanding.</td></tr>
-    <tr><td>07</td><td>6 Dec 2026 · Claude (Claude Opus 5.5)</td><td>Iteration-3 redesign: white/grey look, motion, modern features; full v2 package as context</td><td>Applied: new stylesheet, dark theme, motion, copy-email, teaser removal, new test suite. Problems found and fixed: D-07…D-10. Verified: 31/31 checks, axe 0 violations, contrast sweep.</td></tr>
+    <tr><td>07</td><td>6 Dec 2026 · Claude (Claude Opus 5.5)</td><td>Iteration-3 redesign: white/grey look, motion, modern features; full v2 package as context</td><td>Applied: new stylesheet, dark theme, motion, copy-email, teaser removal, new test suite; follow-up: colour portrait, theatre-free About section, toolbox card, count-up stats. Problems found and fixed: D-07…D-10. Verified: 31/31 checks, axe 0 violations, contrast sweep.</td></tr>
   </table>
   <p class="small"><strong>Tool disclosure:</strong> Bolt.new was not available with an authenticated session in this environment. Exchanges 01–06 were run in DeepSeek Harness and exchange 07 in Claude (Anthropic, Claude Opus 5.5); the output is plain static code and does not depend on the tool. Full prompts and responses are in <span class="mono">03_AI_Evidence.pdf</span> and <span class="mono">ai_logs/</span>.</p>
 

@@ -121,7 +121,7 @@ Latest local result (v3, 6 December 2026, Chromium 158 headless):
 - **31/31** checks passed (T-01 … T-21, per-language and per-viewport variants counted separately)
 - **0** uncaught page errors and **0** console errors
 - **0** axe-core violations across 8 runs (3 languages × 2 viewports + 2 dark-theme runs)
-- computed contrast sweep: 190 text nodes per theme, minimum 5.56:1 (light) and 6.54:1 (dark)
+- computed contrast sweep: 198 text nodes per theme, minimum 5.56:1 (light) and 6.54:1 (dark)
 - all images load with alt text; every internal anchor resolves; 244 translation keys per language, 0 missing/empty
 
 Artifacts: `evidence/test-results.json`, `evidence/axe-results.json`, `evidence/screenshots/`. The v2 results are kept as `evidence/v2-*.json` for comparison.

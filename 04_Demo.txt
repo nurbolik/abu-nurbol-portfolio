@@ -5,6 +5,7 @@ Prepared: 6 December 2026 (Asia/Qyzylorda) - updated for v3 redesign
 1. PUBLIC DEMO (HTTPS)
 Live InfinityFree deployment:
 https://abu-nurbol.42web.io/?lang=en
+GitHub repository: https://github.com/nurbolik/abu-nurbol-portfolio
 
 HTTPS is provided by InfinityFree's shared certificate. Open the address
 without `www`. The site was checked in KZ / RU / EN at 1440 x 1000 and

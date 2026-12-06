@@ -5,7 +5,6 @@ DO NOT SEND OR CC TO: z.aldamuratov@kbtu.kz
 
 ATTACHMENTS
   01_Report.pdf
-  02_Source.zip
   03_AI_Evidence.pdf
   04_Demo.txt
 
@@ -23,14 +22,17 @@ The package contains:
 - 01_Report.pdf — requirements, two-iteration backlog, privacy/ethics review,
   sitemap, desktop/mobile wireframes, two Mermaid UML views, two architecture
   decisions, traceability and test matrix, deployment evidence and reflection.
-- 02_Source.zip — complete static source, README.md, AGENTS.md, Mermaid and
-  wireframe sources, tests, AI logs and licence information.
+- GitHub repository — complete static source, README.md, AGENTS.md, Mermaid
+  and wireframe sources, tests, AI logs and licence information:
+  https://github.com/nurbolik/abu-nurbol-portfolio
 - 03_AI_Evidence.pdf — seven AI exchanges with evaluation.
 - 04_Demo.txt — public HTTPS preview, final commit identifier, known
   limitations and test credentials (none required).
 
 Live InfinityFree URL:
 https://abu-nurbol.42web.io/?lang=en
+GitHub repository:
+https://github.com/nurbolik/abu-nurbol-portfolio
 
 Final commit: 53f1332e0e5074bb5951a075e10f0f7aeff1e82d
 
@@ -44,4 +46,4 @@ Thank you for your time.
 Best regards,
 Abu Nurbol
 
-NOTE: Attach the four deliverables listed above and send from the student's own email address before the deadline.
+NOTE: Attach the three files listed above (01, 03, 04) and send from the student's own email address before the deadline.

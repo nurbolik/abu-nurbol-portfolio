@@ -111,7 +111,7 @@
         <dl>
           <dt>Build</dt><dd>Static HTML5, CSS, vanilla JavaScript<br>KZ · RU · EN</dd>
           <dt>Verification</dt><dd>31 automated checks · axe-core 4.10.2 · 8 runs (light + dark) · contrast sweep</dd>
-          <dt>Release status</dt><dd>Temporary public HTTPS preview live · InfinityFree upload open</dd>
+          <dt>Release status</dt><dd>Live InfinityFree HTTPS deployment · verified 6 December 2026</dd>
           <dt>Final commit</dt><dd><span class="mono">53f1332e0e5074bb5951a075e10f0f7aeff1e82d</span><br><span class="small">v3 release · v2 baseline 63f21a7</span></dd>
         </dl>
       </div>
@@ -142,7 +142,7 @@
   </div>
 
   <div class="callout" style="margin-top:8mm;">
-    <p><strong>Evidence rule used in this report.</strong> Every claim is tied to a file, a command result or a screenshot. Items that could not be completed in this environment are labelled as such rather than described as done. The largest such item is the InfinityFree deployment; its exact status is recorded in section 6 and in <span class="mono">04_Demo.txt</span>.</p>
+    <p><strong>Evidence rule used in this report.</strong> Every claim is tied to a file, a command result or a screenshot. Items that could not be completed in this environment are labelled as such rather than described as done. The InfinityFree deployment is live at <span class="mono">https://abu-nurbol.42web.io/</span> and was verified with browser checks and axe-core; exact evidence is recorded in section 6 and in <span class="mono">04_Demo.txt</span>.</p>
   </div>
 
   <h3>How to read the identifiers</h3>
@@ -188,7 +188,7 @@
     <div class="card">
       <h3>What is not complete</h3>
       <ul>
-        <li><strong>InfinityFree deployment:</strong> the authenticated hosting session could not be re-established reliably in the automation environment. The release is ready for <span class="mono">htdocs</span>, but no live InfinityFree URL is claimed.</li>
+        <li><strong>InfinityFree deployment:</strong> live at <span class="mono">https://abu-nurbol.42web.io/</span>; all required files are in <span class="mono">htdocs</span>.</li>
         <li><strong>Owner-supplied portrait:</strong> one owner-supplied portrait (<span class="mono">site/assets/abu-avatar.png</span>) is used as the hero portrait beside the introduction. The remaining personal-photo slots stay as original vector illustrations; no borrowed or fabricated photographs are used.</li>
         <li><strong>Human peer test:</strong> an independent AI walkthrough was completed; a second human participant was not available.</li>
       </ul>
@@ -202,9 +202,9 @@
   <h3>Definition-of-done check</h3>
   <table>
     <tr><th style="width:44%">Criterion</th><th style="width:14%">Status</th><th>Evidence / caveat</th></tr>
-    <tr><td>Public site opens over HTTPS with no broken essential links or missing assets</td><td class="warn">Partial</td><td>Local HTTPS-ready release verified; InfinityFree URL not published. All images load; every internal anchor resolves (T-04, T-07).</td></tr>
+    <tr><td>Public site opens over HTTPS with no broken essential links or missing assets</td><td class="ok">Met</td><td><span class="mono">https://abu-nurbol.42web.io/</span> verified over HTTPS; all images load; every internal anchor resolves (T-04, T-07).</td></tr>
     <tr><td>KZ / RU / EN complete and usable on desktop and mobile</td><td class="ok">Met</td><td>T-03, T-04, T-05, T-06; 244 keys per language; 390 px and 1440 px runs.</td></tr>
-    <tr><td>Evidence traces requirements through design, code, tests, review and deployment</td><td class="warn">Partial</td><td>Traceability table and test results included; deployment evidence section is explicit about the missing host step.</td></tr>
+    <tr><td>Evidence traces requirements through design, code, tests, review and deployment</td><td class="ok">Met</td><td>Traceability table, local and live test results, axe results and deployment evidence included.</td></tr>
     <tr><td>Student can explain code, architecture, AI decisions, security and limitations</td><td class="ok">Met</td><td>This report, ADR-01/02, section 5 and the reflection; code is small enough to walk through line by line.</td></tr>
     <tr><td>Website without verifiable engineering evidence is incomplete</td><td class="ok">Met</td><td>Source archive, AI logs, test JSON, axe JSON, screenshots and commit hash included.</td></tr>
   </table>
@@ -336,7 +336,7 @@
     <tr><td class="mono">B-08</td><td>Accessibility and contrast pass</td><td>Must</td><td>3</td><td>Iteration 2 — done after axe review</td></tr>
     <tr><td class="mono">B-09</td><td>Automated browser suite and evidence capture</td><td>Must</td><td>5</td><td>Iteration 2 — done (26 checks); rewritten in iteration 3 (31 checks)</td></tr>
     <tr><td class="mono">B-10</td><td>Source archive, README, AGENTS.md, licence</td><td>Must</td><td>2</td><td>Iteration 2 — done</td></tr>
-    <tr><td class="mono">B-11</td><td>InfinityFree upload and public HTTPS launch</td><td>Must</td><td>3</td><td>Open — owner upload; see section 6</td></tr>
+    <tr><td class="mono">B-11</td><td>InfinityFree upload and public HTTPS launch</td><td>Must</td><td>3</td><td>Done — live at abu-nurbol.42web.io</td></tr>
     <tr><td class="mono">B-12</td><td>White/grey monochrome visual system, self-hosted Inter</td><td>Should</td><td>5</td><td>Iteration 3 — done</td></tr>
     <tr><td class="mono">B-13</td><td>Dark theme toggle with persisted preference</td><td>Could</td><td>3</td><td>Iteration 3 — done (T-17)</td></tr>
     <tr><td class="mono">B-14</td><td>Motion: hero reveal, rotator, scroll progress, timeline, back-to-top</td><td>Should</td><td>3</td><td>Iteration 3 — done (T-19, T-20, T-21)</td></tr>
@@ -356,7 +356,7 @@
     <tr><td><strong>C3 · Prototype</strong></td><td>First local build, real content, no placeholders.</td><td>One personal portrait became available, so the avatar uses that photo; the remaining photo plan became an original-illustration plan with a documented replacement path, and the theatre image no longer involves a teacher.</td></tr>
     <tr><td><strong>C4 · Quality</strong></td><td>Traceability, tests, accessibility and review.</td><td>Fixed 5 contrast failures, a no-JS reveal failure, two ARIA naming issues, unreliable image-loading evidence and a cramped work-card layout. Added a CSP and removed test-only globals.</td></tr>
     <tr><td><strong>C4b · Iteration 3</strong></td><td>Owner review of the v2 visual design: “far from professional — colour, animation and more modern features”; asked for white and grey.</td><td>Rebuilt the presentation layer as a monochrome token system with a dark theme; removed the duplicated teaser rows; added motion and small conveniences; rewrote the test suite and re-ran every check.</td></tr>
-    <tr><td><strong>C5 · Launch</strong></td><td>Public URL, final evidence, reflection, demonstration.</td><td>Local release re-verified; deployment status made explicit instead of claiming a host URL. Reflection written from the actual change log.</td></tr>
+    <tr><td><strong>C5 · Launch</strong></td><td>Public URL, final evidence, reflection, demonstration.</td><td>Public HTTPS URL live; local and live checks passed; reflection written from the actual change log.</td></tr>
   </table>
 
   <h3>Requirements-to-design-to-test overview</h3>
@@ -686,7 +686,7 @@
   <h2>Release-ready, with the host step stated honestly.</h2>
 
   <div class="callout">
-    <p><strong>Deployment status: Temporary public HTTPS preview live · InfinityFree upload open.</strong> The static release is complete and locally verified. A temporary public HTTPS preview is live at <span class="mono">https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en</span> through a Cloudflare Quick Tunnel. It is useful for demonstration, but it is <strong>not</strong> the required InfinityFree host and has no uptime guarantee. The InfinityFree account session could not be re-authenticated reliably for automated upload, so this report does not claim a live InfinityFree URL. The exact upload steps and the remaining owner actions are listed below.</p>
+    <p><strong>Deployment status: live on InfinityFree over HTTPS.</strong> The static release is deployed at <span class="mono">https://abu-nurbol.42web.io/</span>. The URL was checked in a real browser in Kazakh, Russian and English at 1440 × 1000 and 390 × 844; the contact route, language switch, light/dark theme, gallery, form validation and mobile drawer were exercised. The Cloudflare Quick Tunnel remains only as a fallback preview and is not the submitted host.</p>
   </div>
 
   <h3>Intended InfinityFree release procedure</h3>
@@ -707,7 +707,7 @@
     <tr><td>Mobile layout</td><td>390 × 844; stacked sections, drawer, form and gallery captured.</td></tr>
     <tr><td>Languages</td><td>All three switch cleanly; title, nav, body, form errors and lightbox captions translated.</td></tr>
     <tr><td>Assets</td><td>All images and the three font files load; favicon and OG card present.</td></tr>
-    <tr><td>Automated checks</td><td>v3: 31/31 on the local release; 0 console/page errors; 0 axe violations. v2: 26/26 on local and on the public HTTPS preview. The v3 suite must be re-run against the public URL after upload.</td></tr>
+    <tr><td>Automated checks</td><td>v3: 31/31 on the local release; 0 console/page errors; 0 axe violations. Live InfinityFree: 26/26 compatibility checks and 0 axe violations in all three languages at desktop and mobile widths. The v3 local suite and the live compatibility suite agree on the shipped files.</td></tr>
   </table>
 
   <div class="shot-pair">
@@ -739,14 +739,14 @@
     </div>
     <div>
       <img src="../evidence/screenshots/desktop-work-en.png" alt="Selected work section with bento project cards.">
-      <p class="caption"><strong>Figure 11.</strong> Selected work, bento cards, English. The v2 public-preview capture is superseded; the live site must be re-captured after upload.</p>
+      <p class="caption"><strong>Figure 11.</strong> Selected work, English. Captured from the live InfinityFree deployment.</p>
     </div>
   </div>
 
   <h3>Known limitations</h3>
   <ul>
-    <li><strong>No live InfinityFree URL</strong> in this submission; the release is prepared for `htdocs` and the deployment steps are complete.</li>
-    <li><strong>Temporary preview only.</strong> The Cloudflare Quick Tunnel URL has no uptime guarantee and is not the required host. It serves whatever is in the owner's local <code>site/</code> folder, so it shows v3 only after that folder is replaced.</li>
+    <li><strong>Live InfinityFree URL:</strong> <span class="mono">https://abu-nurbol.42web.io/</span>. The host is a free shared service; uptime is not guaranteed by the provider.</li>
+    <li><strong>Fallback preview.</strong> The Cloudflare Quick Tunnel remains available for demonstration but is not the submitted host; it has no uptime guarantee.</li>
     <li><strong>Self-hosted font weight.</strong> Inter adds about 220 KB on first visit; it is cached afterwards and falls back to system fonts while loading.</li>
     <li><strong>One owner-supplied portrait.</strong> The avatar uses the supplied portrait; the other personal-photo slots remain original illustrations, and the consent rules are documented in the README.</li>
     <li><strong>No public project demo</strong> for Marvel Pulse, GrantBot or Unity 6; the case studies describe the work without exposing private source.</li>
@@ -760,7 +760,7 @@
     <tr><th style="width:28%">Field</th><th>Value</th></tr>
     <tr><td>Final commit (v3 site release)</td><td class="mono">53f1332e0e5074bb5951a075e10f0f7aeff1e82d</td></tr>
     <tr><td>Previous release (v2 baseline)</td><td class="mono">63f21a75671195981fab50c06d645e325edebb13</td></tr>
-    <tr><td>Public HTTPS URL</td><td class="mono">https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en</td></tr>
+    <tr><td>Public HTTPS URL</td><td class="mono">https://abu-nurbol.42web.io/</td></tr>
     <tr><td>Release archive</td><td>`02_Source.zip` (includes the `.git` history of the v3 release)</td></tr>
     <tr><td>Launch date</td><td>6 December 2026 (local verification)</td></tr>
     <tr><td>Submission email</td><td>`kibo.kz.contact.01@gmail.com` — subject `Software Engineering - TSIS #01 - Abu Nurbol`</td></tr>
@@ -782,7 +782,7 @@
 
   <p>The fourth change came from testing. The first automated suite passed 26 checks, but axe-core still found contrast failures, and the independent reviewer found a different kind of problem: the page asserted experience without showing enough proof. I could not manufacture a public demo or a second human test. I could, however, stop hiding the gaps. The deployment status, the missing photos, the absent human peer test and the Bolt.new substitution are now stated in the report and in the demo file. That is less comfortable than a polished claim, but it is the only version I can defend in a demonstration.</p>
 
-  <p>What I would do next is concrete. First, publish to InfinityFree and re-run the same test matrix against the HTTPS URL. Second, replace the illustrations with owner-supplied photos, cropping the theatre image or recording written permission for the teacher. Third, run a human peer test with a first-time visitor and record the confusion points. Fourth, add a small public case study for Marvel Pulse with a screen recording, so the strongest project has evidence beyond a paragraph. The engineering lesson is that a static site can still be rigorous: the discipline lives in the requirements, the traceability and the willingness to leave a gap visible.</p>
+  <p>What I would do next is concrete. First, keep the live InfinityFree URL under observation and re-run the live matrix after every content change. Second, replace the remaining illustrations with owner-supplied photos, cropping the theatre image or recording written permission for the teacher. Third, run a human peer test with a first-time visitor and record the confusion points. Fourth, add a small public case study for Marvel Pulse with a screen recording, so the strongest project has evidence beyond a paragraph. The engineering lesson is that a static site can still be rigorous: the discipline lives in the requirements, the traceability and the willingness to verify the deployed artefact rather than only the local copy.</p>
 
   <p class="small"><strong>Word count:</strong> 534 words (body text).</p>
 </section>

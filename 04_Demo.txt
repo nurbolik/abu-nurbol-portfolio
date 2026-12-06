@@ -3,26 +3,22 @@ Abu Nurbol — Information Systems, 3rd year, KBTU
 Prepared: 6 December 2026 (Asia/Qyzylorda) - updated for v3 redesign
 
 1. PUBLIC DEMO (HTTPS)
-Temporary public preview:
+Live InfinityFree deployment:
+https://abu-nurbol.42web.io/?lang=en
+
+HTTPS is provided by InfinityFree's shared certificate. Open the address
+without `www`. The site was checked in KZ / RU / EN at 1440 x 1000 and
+390 x 844. A Cloudflare Quick Tunnel is retained only as a fallback preview:
 https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en
 
-This is a live Cloudflare Quick Tunnel serving the static release from the
-project's local `site/` folder. The v2 release was tested through it at
-1440 x 1000 and 390 x 844 in KZ / RU / EN (evidence/v2-test-results-live.json).
-The v3 redesign is served once the local `site/` folder is replaced with the
-v3 files; re-run `python tests/run_checks.py <URL> live-` to record it.
+No paid hosting or domain was purchased.
 
-IMPORTANT: this is NOT the required InfinityFree deployment. The tunnel has
-no uptime guarantee and may expire when the session ends. The InfinityFree
-`htdocs` upload remains the open host step. No paid hosting or domain was
-purchased.
+2. INFINITYFREE URL
+https://abu-nurbol.42web.io/
 
-2. REQUIRED INFINITYFREE URL
-Not available at submission time. The authenticated InfinityFree account
-session could not be re-established reliably for an automated upload, so no
-InfinityFree URL is claimed. The release is ready for `htdocs`:
+Uploaded files in `htdocs`:
   index.html, styles.css, theme-init.js, translations.js, app.js, assets/
-See README.md -> "Deployment to InfinityFree" for the exact steps.
+  assets/fonts/ (Inter 400/500/600 + OFL licence)
 
 3. FINAL SOURCE COMMIT
 Git commit (v3 site release): 53f1332e0e5074bb5951a075e10f0f7aeff1e82d
@@ -38,7 +34,9 @@ the commit above can be checked with `git log`. A documentation-only commit
 No build step, package install or server runtime is required.
 
 5. VERIFICATION EVIDENCE (v3, local release, Chromium 158 headless)
-  - 31/31 checks passed (tests/run_checks.py).
+  - 31/31 checks passed locally (tests/run_checks.py).
+  - Live InfinityFree URL: 26/26 compatibility checks passed in a browser;
+    0 axe violations across three languages at desktop and mobile widths.
   - 0 uncaught page errors, 0 console errors.
   - 0 axe-core violations in 8 runs (3 languages x 2 viewports + 2 dark).
   - Computed contrast sweep: min 5.56:1 (light), 6.54:1 (dark).
@@ -53,8 +51,8 @@ None. The site has no login, account, database or authenticated area.
 No hosting, email or account passwords are included anywhere.
 
 7. KNOWN LIMITATIONS
-  - InfinityFree deployment is not completed; the public preview is a
-    temporary Cloudflare tunnel, not the required host.
+  - InfinityFree is a free shared host; uptime and response time are not
+    guaranteed by the provider.
   - One owner-supplied portrait is used as the hero portrait; the other
     six photo slots remain original vector illustrations. The README lists
     the exact replacement slots and the theatre consent/crop rule. No
@@ -68,8 +66,7 @@ No hosting, email or account passwords are included anywhere.
   - The self-hosted Inter font adds ~220 KB on first visit (cached later).
   - The deep KBTU contact page is the most likely link to rot; the direct
     institutional email is shown next to it.
-  - The public preview URL is temporary and should be replaced by the
-    InfinityFree HTTPS URL in the final submission.
+  - The Cloudflare Quick Tunnel remains a temporary fallback preview only.
 
 8. CONTACT ROUTE USED ON THE SITE
 Direct contact: n_abu@kbtu.kz

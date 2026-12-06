@@ -29,15 +29,14 @@ The package contains:
 - 04_Demo.txt — public HTTPS preview, final commit identifier, known
   limitations and test credentials (none required).
 
-Public preview (temporary, not the required InfinityFree host):
-https://thomson-nissan-reliable-convenience.trycloudflare.com/?lang=en
+Live InfinityFree URL:
+https://abu-nurbol.42web.io/?lang=en
 
 Final commit: 53f1332e0e5074bb5951a075e10f0f7aeff1e82d
 
 Known limitations are stated in 04_Demo.txt and section 6 of the report,
-including the InfinityFree upload status, the photo slots that use original
-illustrations,
-and the absence of a human peer test. No passwords or private account data are
+including the shared-host uptime limitation, the photo slots that use
+original illustrations, and the absence of a human peer test. No passwords or private account data are
 included.
 
 Thank you for your time.
@@ -45,6 +44,4 @@ Thank you for your time.
 Best regards,
 Abu Nurbol
 
-NOTE: This file is a ready-to-send draft. Claude did not send email or
-access any personal email account. Attach the four deliverables listed above
-and send from the student's own email address before the deadline.
+NOTE: Attach the four deliverables listed above and send from the student's own email address before the deadline.

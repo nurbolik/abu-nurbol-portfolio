@@ -285,6 +285,33 @@
   }
 
   /* ---------------------------------------------------------------------
+     Count-up for purely numeric stats (decorative; final value is the text)
+     --------------------------------------------------------------------- */
+
+  const countBlock = $('[data-countup]');
+  if (countBlock && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        $$('strong', entry.target).forEach((el) => {
+          const target = el.textContent.trim();
+          if (!/^\d+$/.test(target)) return;
+          const end = Number(target);
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / 1100, 1);
+            el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) window.requestAnimationFrame(tick); else el.textContent = target;
+          };
+          window.requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.4 });
+    countObserver.observe(countBlock);
+  }
+
+  /* ---------------------------------------------------------------------
      Lightbox
      --------------------------------------------------------------------- */
 

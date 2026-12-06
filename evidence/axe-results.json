@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:58:45.008877+00:00",
+  "generatedAt": "2026-12-06T15:11:59.831301+00:00",
   "axeVersion": "4.10.2",
   "runs": [
     {
@@ -10,7 +10,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 52
+          "nodes": 51
         }
       ],
       "passes": 49
@@ -23,7 +23,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 49
+          "nodes": 48
         }
       ],
       "passes": 49
@@ -36,7 +36,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 50
+          "nodes": 49
         }
       ],
       "passes": 49
@@ -49,7 +49,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 49
+          "nodes": 48
         }
       ],
       "passes": 49
@@ -62,7 +62,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 52
+          "nodes": 51
         }
       ],
       "passes": 49
@@ -75,7 +75,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 49
+          "nodes": 48
         }
       ],
       "passes": 49
@@ -88,7 +88,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 52
+          "nodes": 51
         }
       ],
       "passes": 49
@@ -101,7 +101,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 49
+          "nodes": 48
         }
       ],
       "passes": 49

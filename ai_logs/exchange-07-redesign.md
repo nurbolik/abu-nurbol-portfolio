@@ -43,7 +43,7 @@ report, AI evidence, demo file, README and AGENTS.md.
 | Dark mode | Neutral grey dark theme via `[data-theme="dark"]`; toggle button with `aria-pressed`; saved in `localStorage` (`sn-portfolio-theme`). `theme-init.js` applies it before first paint because the CSP forbids inline scripts. | NFR-02, NFR-04 |
 | Typography | Self-hosted Inter (Regular/Medium/SemiBold), Latin + Cyrillic subset in WOFF (~220 KB total), `font-display: swap`. Kazakh letters (ә ғ қ ң ө ұ ү һ і) render in the same face. | T5 (UTF-8 / Kazakh) |
 | Header | Floating "pill" header with glass blur, active-section highlight, 2 px scroll-progress bar, elevation on scroll. | NFR-07 |
-| Hero | Large name with rise-in animation, "Open to internships" status pill with pulse, rotating focus phrase (3 phrases × 3 languages, `aria-hidden`, stops under reduced motion), local Almaty time, portrait in a rounded frame (grayscale → colour on hover, clip-path reveal). | FR-01 |
+| Hero | Large name with rise-in animation, "Open to internships" status pill with pulse, rotating focus phrase (3 phrases × 3 languages, `aria-hidden`, stops under reduced motion), local Almaty time, portrait in a rounded frame (clip-path reveal; kept in full colour after the follow-up below). | FR-01 |
 | Content structure | Removed the duplicated "Selected work" teaser and "Snapshots" rows (the same items appear in Work and Beyond). Added a skills/interest marquee (decorative, `aria-hidden`). | NFR-07, maintainability |
 | Sections | Bento-style work cards with pointer spotlight, experience timeline that fills while scrolling, hover lift on course cards, dark/light goal cards, staggered reveal animations. | FR-04/05/06 |
 | Contact | Large email with a "Copy" button and a localized status toast; the plain `mailto:` link stays primary (this follows the correction recorded in exchange 04). | FR-08 |
@@ -91,3 +91,30 @@ report, AI evidence, demo file, README and AGENTS.md.
 
 The required accepted / corrected / rejected review evidence remains in exchange 04; this exchange is recorded as an
 implementation exchange. Any further edits I make to the AI-written copy before submission are my own responsibility.
+
+## Follow-up prompt (same session, 20:09)
+
+(verbatim, Russian; sent with two screenshots: the hero portrait and the "About" section)
+
+> мое фото оставь фиксированным цветным, и на втором фото не надо упоминать про театр и сделай более привлекательным
+
+English translation (by the student): "Keep my photo fixed in colour, and in the second screenshot do not mention the
+theatre — and make it more attractive."
+
+### Model response (changes applied)
+
+- Portrait: removed the grayscale filter; the photo is always in colour (gentle zoom on hover only).
+- "About" section, all three languages: new heading "Systems thinking, interfaces built for people." /
+  «Системное мышление и интерфейсы для людей.» / «Жүйелік ойлау және адамға арналған интерфейстер.»;
+  the third paragraph now describes the UNT Center work and the student's own products instead of the theatre role.
+- Stats: "1st — school theatre" and "∞ — continuous learning" replaced with verifiable figures from the page itself:
+  "4 projects in the portfolio" and "8 completed course areas". The first stat card is dark for emphasis and the
+  numbers count up when they scroll into view (skipped under reduced motion).
+- New "Toolbox" card with the technologies named in the coursework and projects: Python, Java, C++, SQL, JavaScript,
+  HTML & CSS, Unity 6 · C#, Git. No new skill is claimed beyond what the page already states.
+- Theatre remains only where the student placed it as a hobby and goal (Beyond, Goals).
+- Re-verified: 31/31 checks, axe 0 violations, contrast sweep 198 nodes per theme (min 5.56:1 / 6.54:1).
+
+| Decision | Change | Reason |
+|---|---|---|
+| Accepted | Colour portrait, theatre removed from About, stack card, new stats | My request; every new figure is countable on the page. |
